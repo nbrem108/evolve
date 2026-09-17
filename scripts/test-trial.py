@@ -1,9 +1,9 @@
 """Exercise the production reservation SQL against SQLite, without model calls."""
 import sqlite3, re, uuid, tempfile, concurrent.futures
 from pathlib import Path
-sql=re.search(r'reserveSql=`(.*?)`',Path('lib/evolve/trial.ts').read_text(),re.S).group(1)
+sql=re.search(r'reserveSql\s*=\s*`(.*?)`',Path('lib/evolve/trial.ts').read_text(),re.S).group(1)
 schema=Path('drizzle/0000_demonic_mentor.sql').read_text()
-with tempfile.TemporaryDirectory() as tmp:
+with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
  path=tmp+'/quota.db'
  db=sqlite3.connect(path); db.executescript(schema); db.close()
  def reserve(visitor,day='2026-09-17',cost=60,finish=True):
