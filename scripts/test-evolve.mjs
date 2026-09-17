@@ -126,6 +126,31 @@ test('none and unresolved forks are genuine final states', () => {
   assert.equal(e.resolveDecision(out).kind, 'none');
   out = e.selectPopulation([base('a'), base('b')], 6, 1, true);
   assert.equal(e.resolveDecision(out).kind, 'fork');
+  // A clear lead resolves to one answer even when the leader is uncertain.
+  out = e.selectPopulation(
+    [
+      base('a', { scores: { Feasibility: 90 }, uncertainty: 'high' }),
+      base('b', { scores: { Feasibility: 70 } }),
+    ],
+    6,
+    1,
+    true,
+  );
+  assert.equal(e.resolveDecision(out).kind, 'single');
+  // A narrow lead behind an unresolved constraint stays a fork.
+  out = e.selectPopulation(
+    [
+      base('a', {
+        scores: { Feasibility: 84 },
+        constraintChecks: [{ constraint: 'c', verdict: 'unknown', reason: 'untested' }],
+      }),
+      base('b', { scores: { Feasibility: 78 } }),
+    ],
+    6,
+    1,
+    true,
+  );
+  assert.equal(e.resolveDecision(out).kind, 'fork');
   out = e.selectPopulation(
     [base('a', { scores: { Feasibility: 90 } }), base('b', { scores: { Feasibility: 40 } })],
     6,

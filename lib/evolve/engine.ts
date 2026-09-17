@@ -160,12 +160,15 @@ export function selectPopulation(
     const a = eligible[0],
       b = eligible[1];
     chosen = a ? [a] : [];
+    // A fork must be earned: either the two are genuinely close, or a real
+    // unresolved question sits behind a merely narrow lead. A wide lead resolves
+    // to one candidate however uncertain the model says it is.
+    const gap = a && b ? a.selection - b.selection : Infinity;
+    const openQuestion = a?.uncertainty === 'high' || a?.constraintChecks?.some((x) => x.verdict === 'unknown');
     if (
       a &&
       b &&
-      (a.selection - b.selection <= 8 ||
-        a.uncertainty === 'high' ||
-        a.constraintChecks?.some((x) => x.verdict === 'unknown')) &&
+      (gap <= 4 || (gap <= 10 && openQuestion)) &&
       a.mechanism.trim().toLowerCase() !== b.mechanism.trim().toLowerCase()
     )
       chosen.push(b);
