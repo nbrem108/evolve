@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
  def reserve(visitor,day='2026-09-17',cost=60,finish=True):
   with sqlite3.connect(path,timeout=20) as c:
    ident=str(uuid.uuid4()); now=1000000
-   result=c.execute(sql,(ident,visitor,day,cost,now,cost,day,cost,visitor,day,visitor,now-300000)).fetchone()
+   result=c.execute(sql,(ident,visitor,day,cost,now,28,cost,1500,day,cost,1000,visitor,day,9,visitor,now-300000)).fetchone()
    if result and finish: c.execute('UPDATE trial_calls SET finished=1 WHERE id=?',(ident,))
    return bool(result)
  with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:

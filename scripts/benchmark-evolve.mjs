@@ -70,7 +70,7 @@ for (const item of cases) {
         `${item.id}: generation ${run.generation}, ${run.population.filter((c) => c.status !== 'die').length} retained, ~$${run.usage.cost.toFixed(3)}`,
       );
     }
-    if (run.decision.kind === 'single') {
+    if (run.decision.kind !== 'none') {
       run = await e.executeRun(run, 'compare', reason, (r) => {
         run = structuredClone(r);
       });

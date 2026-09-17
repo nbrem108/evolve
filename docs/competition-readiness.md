@@ -27,11 +27,11 @@ Do not promise universally better answers, AGI, verified business viability, or 
 | Gate | Current state | Evidence required before submission |
 |---|---|---|
 | Distinct working experience | Implemented | Inspect desktop and mobile flow with a real run |
-| Astra reasoning integration | Implemented, no configured API key | Complete and preserve live requests and usage |
+| Astra reasoning integration | Live pilot complete 15 Sep (4 runs, $9.15) | Done; see `experiments/results/2026-09-15-pilot-summary.md` |
 | Why ideas changed | Structured before/after, weakness, tradeoff, test | At least one meaningful model-generated mutation |
 | Failed-idea trait salvage | Ancestry retained and validated | Show a useful mechanism reaching a live descendant |
 | Honest convergence | Zero, one, or two final candidates supported | Preserve failed and unresolved runs in the pilot record |
-| Strong direct control | Implemented; output ceiling and actual cost separate | One paired live comparison with actual spend disclosed |
+| Strong direct control | Implemented; forks now compare their top-ranked branch | One paired live comparison with actual spend disclosed (not yet run) |
 | Method-concealed human review | Implemented | Record judgments from people who have not seen the lineage |
 | Access for judges | Current Site remains owner-private | Arrange an accessible review link before submission |
 | Launch date | September 18 verified | Schedule the Product Hunt launch explicitly |

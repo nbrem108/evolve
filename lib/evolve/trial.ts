@@ -3,17 +3,29 @@ import type { Reasoner } from './astra';
 
 // Reservations deliberately overestimate input tokens (UTF-8 bytes + overhead).
 // They are never refunded, including provider failures, so retries cannot bypass the pool.
-// Launch limits: 1,500 reserved cents total, 1,000/day, 9 calls/network/day,
-// and 28 total calls. Rates match the existing usage estimator; this is not billing reconciliation.
+// Launch limits come from runtime vars (defaults: 1,500 reserved cents total, 1,000/day,
+// 9 calls/network/day, 28 total calls). A full run is ~7 calls, so defaults allow ~3 public runs.
+// Rates match the existing usage estimator; this is not billing reconciliation.
 export const reserveSql = `INSERT INTO trial_calls (id, visitor, day, reserved_cents, started, finished)
  SELECT ?, ?, ?, ?, ?, 0
- WHERE (SELECT COUNT(*) FROM trial_calls) < 28
- AND (SELECT COALESCE(SUM(reserved_cents),0) FROM trial_calls) + ? <= 1500
- AND (SELECT COALESCE(SUM(reserved_cents),0) FROM trial_calls WHERE day = ?) + ? <= 1000
- AND (SELECT COUNT(*) FROM trial_calls WHERE visitor = ? AND day = ?) < 9
+ WHERE (SELECT COUNT(*) FROM trial_calls) < ?
+ AND (SELECT COALESCE(SUM(reserved_cents),0) FROM trial_calls) + ? <= ?
+ AND (SELECT COALESCE(SUM(reserved_cents),0) FROM trial_calls WHERE day = ?) + ? <= ?
+ AND (SELECT COUNT(*) FROM trial_calls WHERE visitor = ? AND day = ?) < ?
  AND NOT EXISTS (SELECT 1 FROM trial_calls WHERE visitor = ? AND finished = 0 AND started > ?)
  RETURNING id`;
 export class TrialError extends Error {}
+const vars = env as unknown as Record<string, string | undefined>;
+const limit = (name: string, fallback: number) => {
+  const n = Number(vars[name]);
+  return Number.isInteger(n) && n >= 0 ? n : fallback;
+};
+export const limits = () => ({
+  calls: limit('TRIAL_MAX_CALLS', 28),
+  cents: limit('TRIAL_MAX_CENTS', 1500),
+  dailyCents: limit('TRIAL_DAILY_CENTS', 1000),
+  perVisitor: limit('TRIAL_CALLS_PER_VISITOR', 9),
+});
 function database() {
   if (!env.DB) throw new TrialError('Live trials are temporarily unavailable. Try a free example.');
   return env.DB;
@@ -25,7 +37,8 @@ export async function trialAvailable() {
     )
     .bind(new Date().toISOString().slice(0, 10))
     .first<{ calls: number; total: number; today: number }>();
-  return !!row && row.calls < 28 && row.total < 1500 && row.today < 1000;
+  const l = limits();
+  return !!row && row.calls < l.calls && row.total < l.cents && row.today < l.dailyCents;
 }
 export function limitedReasoner(req: Request, secret: string, reason: Reasoner): Reasoner {
   return async (instructions, input, schema, options = {}) => {
@@ -51,16 +64,34 @@ export function limitedReasoner(req: Request, secret: string, reason: Reasoner):
     )
       .map((b) => b.toString(16).padStart(2, '0'))
       .join('');
+    const l = limits();
     const id = crypto.randomUUID(),
       now = Date.now(),
       day = new Date(now).toISOString().slice(0, 10);
     const row = await db
       .prepare(reserveSql)
-      .bind(id, visitor, day, reserved, now, reserved, day, reserved, visitor, day, visitor, now - 300000)
+      .bind(
+        id,
+        visitor,
+        day,
+        reserved,
+        now,
+        l.calls,
+        reserved,
+        l.cents,
+        day,
+        reserved,
+        l.dailyCents,
+        visitor,
+        day,
+        l.perVisitor,
+        visitor,
+        now - 300000,
+      )
       .first();
     if (!row)
       throw new TrialError(
-        'The live trial allowance is reached, or another call is still running on your network. Trials allow 9 AI calls per network per UTC day and share a limited launch pool. Your current results are preserved; free examples remain available.',
+        `The live trial allowance is reached, or another call is still running on your network. Trials allow ${l.perVisitor} AI calls per network per UTC day and share a limited launch pool. Your current results are preserved; free examples remain available.`,
       );
     try {
       return await reason(instructions, input, schema, { ...options, maxOutput });

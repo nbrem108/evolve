@@ -200,7 +200,7 @@ test('baseline and billed usage survive invalid-generation retry', async () => {
   const initial = e.blankRun('problem', [], '', 'live', 0);
   let recovery;
   const calls = [];
-  const reason = async (prompt, input) => {
+  const reason = async (prompt) => {
     calls.push(prompt);
     if (calls.length === 1) return { value: { answer: 'Original answer' }, usage };
     return { value: { bad: true }, usage };
@@ -275,6 +275,33 @@ test('strong direct comparison gets final constraints but no lineage or first in
   assert.equal(reviewInput.history, undefined);
   assert.equal(result.comparison.review.choice, 'tie');
   assert.equal(result.comparison.reviewUsage.calls, 1);
+});
+test('fork comparison uses the top-ranked branch and none cannot compare', async () => {
+  const u = { calls: 1, input: 10, output: 10, cost: 0.001 };
+  const mk = (kind) => {
+    const r = e.blankRun('problem', ['c'], 'success', 'live', 0);
+    r.generation = 6;
+    r.history = Array.from({ length: 6 }, () => []);
+    const low = base('low', { outcome: conclusion, selection: 40 }),
+      high = base('high', { outcome: { ...conclusion, experiment: 'high test' }, selection: 70 });
+    r.population = [low, high];
+    r.decision = {
+      kind,
+      candidateIds: kind === 'none' ? [] : [low.id, high.id],
+      explanation: 'x',
+      nextTest: 't',
+    };
+    return r;
+  };
+  const reason = async () => ({
+    value: { mechanism: 'direct', assumptions: ['a'], risks: ['r'], experiment: 't' },
+    usage: u,
+  });
+  const r = await e.executeRun(mk('fork'), 'compare', reason);
+  assert.equal(r.comparison.comparedId, 'high');
+  assert.equal(r.comparison.fromFork, true);
+  assert.equal(r.comparison.answers[r.comparison.evolvedLabel].experiment, 'high test');
+  await assert.rejects(() => e.executeRun(mk('none'), 'compare', reason), /nothing to compare/);
 });
 let failed = 0;
 for (const [name, fn] of tests) {

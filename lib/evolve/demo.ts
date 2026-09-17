@@ -412,7 +412,7 @@ export function demoStep(run: Run): Run {
       status: merged ? 'merge' : g >= 3 && i < 2 ? 'mutate' : i === count - 1 ? 'weaken' : 'survive',
       role: reframe ? 'reframe' : a.role,
       scores: Object.fromEntries(
-        dimensions.map((d, j) => [
+        dimensions.map((d) => [
           d,
           Math.min(
             91,

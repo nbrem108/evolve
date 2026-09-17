@@ -86,6 +86,8 @@ export type Comparison = {
   outputAllowance: number;
   scopeChanged: boolean;
   status: 'ready' | 'reviewed';
+  comparedId?: string;
+  fromFork?: boolean;
 };
 export type Run = {
   id: string;

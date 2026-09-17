@@ -17,9 +17,6 @@ import {
   Shield,
   Zap,
   Activity,
-  RotateCcw,
-  ChevronDown,
-  MoveRight,
   LoaderCircle,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -243,6 +240,7 @@ export default function Page() {
   const [newConstraint, setNewConstraint] = useState('');
   const [success, setSuccess] = useState('');
   const [available, setAvailable] = useState(false);
+  const [perVisitor, setPerVisitor] = useState(9);
   const [run, setRun] = useState<Run | null>(null);
   const [running, setRunning] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -263,8 +261,9 @@ export default function Page() {
     fetch('/api/evolve')
       .then((r) => r.json())
       .then((d) => {
-        const connected = (d as { available: boolean }).available;
+        const { available: connected, perVisitor } = d as { available: boolean; perVisitor?: number };
         setAvailable(connected);
+        if (perVisitor) setPerVisitor(perVisitor);
       })
       .catch(() => {});
   }, []);
@@ -493,7 +492,6 @@ export default function Page() {
     setCombine(null);
   }
   const living = run?.population.filter((c) => c.status !== 'die') ?? [];
-  const survivor = living[0];
   const latest = run?.events.at(-1);
   const inspected =
     selected && run ? (run.history.flat().find((c) => c.id === selected.id) ?? selected) : null;
@@ -642,8 +640,9 @@ export default function Page() {
               </Button>
             </div>
             <p className="trial-note">
-              Up to 9 AI calls per network each day, subject to a shared trial allowance. A full run usually
-              uses 7 calls. No API key needed. Keep this tab open; runs are not saved to an account.
+              Up to {perVisitor} AI calls per network each day, from a small shared launch pool that can run
+              out. A full run usually uses 7 calls. When it does, the authored examples still work. No API key
+              needed. Keep this tab open; runs are not saved to an account.
             </p>
             {error && (
               <p className="error" role="alert">

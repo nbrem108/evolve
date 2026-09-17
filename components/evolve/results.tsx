@@ -243,7 +243,7 @@ export function Evidence({
   const spend = comparableSpend(run);
   const demo = run.mode === 'demo';
   const final = run.generation === 6;
-  const canCompare = final && !demo && run.decision?.kind === 'single';
+  const canCompare = final && !demo && !!run.decision && run.decision.kind !== 'none';
   return (
     <div className="evidence">
       <div className="eyebrow">THE CLAIM, ON TRIAL</div>
@@ -299,13 +299,20 @@ export function Evidence({
             <p className="evidence-blocker">
               Complete the generations first. The original first instinct remains unchanged.
             </p>
-          ) : run.decision?.kind !== 'single' ? (
+          ) : run.decision?.kind === 'none' ? (
             <p className="evidence-blocker">
-              This run did not resolve to one answer. Retain that result and run the discriminating
-              experiments; do not select a convenient winner for the comparison.
+              No approach survived, so there is no evolved answer to compare. Test the blocking assumptions
+              instead.
             </p>
           ) : (
             <>
+              {run.decision?.kind === 'fork' && (
+                <p className="budget-note">
+                  This run ended in a fork. The comparison uses the branch ranked highest by the app’s
+                  selection score, fixed before any answer is seen. The other branch stays open and still
+                  needs its own experiment.
+                </p>
+              )}
               <p className="budget-note">
                 Direct answer: up to {comparisonBudget(run).toLocaleString()} output tokens, including
                 reasoning. At most approximately ${((comparisonBudget(run) * 50) / 1e6).toFixed(2)} in output
@@ -338,7 +345,11 @@ export function Evidence({
                   <span>{label}</span>
                   {comparison.revealed && (
                     <strong>
-                      {label === comparison.evolvedLabel ? 'EVOLVED APPROACH' : 'STRONG DIRECT ANSWER'}
+                      {label === comparison.evolvedLabel
+                        ? comparison.fromFork
+                          ? 'EVOLVED APPROACH (TOP FORK BRANCH)'
+                          : 'EVOLVED APPROACH'
+                        : 'STRONG DIRECT ANSWER'}
                     </strong>
                   )}
                 </div>

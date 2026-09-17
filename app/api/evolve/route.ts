@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-import { limitedReasoner, trialAvailable, TrialError } from '@/lib/evolve/trial';
+import { limitedReasoner, limits, trialAvailable, TrialError } from '@/lib/evolve/trial';
 import { Run, emptyUsage } from '@/lib/evolve/engine';
 import { createReasoner } from '@/lib/evolve/astra';
 import { executeRun, Action } from '@/lib/evolve/runner';
@@ -7,7 +7,11 @@ const key = () => (env as unknown as Record<string, string>).OPENAI_API_KEY;
 export async function GET() {
   try {
     return Response.json(
-      { available: !!key() && (await trialAvailable()), model: 'gpt-6-astra' },
+      {
+        available: !!key() && (await trialAvailable()),
+        perVisitor: limits().perVisitor,
+        model: 'gpt-6-astra',
+      },
       { headers: { 'Cache-Control': 'no-store' } },
     );
   } catch {

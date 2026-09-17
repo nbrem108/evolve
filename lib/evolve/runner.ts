@@ -180,12 +180,15 @@ export async function executeRun(
   if (action === 'compare') {
     if (state.generation !== 6 || state.mode !== 'live' || !state.decision)
       throw new Error('Complete a live experiment before running the direct comparison.');
-    if (state.decision.kind !== 'single')
+    if (state.decision.kind === 'none')
       throw new Error(
-        'A fair answer comparison needs one provisional approach. For unresolved or rejected populations, run the discriminating experiment first.',
+        'No approach survived, so there is nothing to compare. Test the blocking assumptions first.',
       );
     if (state.comparison) return state;
-    const winner = state.population.find((c) => c.id === state.decision!.candidateIds[0])!;
+    // A fork compares its top-ranked branch by the app's selection score, fixed before any answer is seen, so no one picks a convenient winner.
+    const winner = state.population
+      .filter((c) => state.decision!.candidateIds.includes(c.id))
+      .sort((a, b) => b.selection - a.selection)[0];
     const evolved: Answer = {
       mechanism: winner.mechanism,
       assumptions: winner.assumptions,
@@ -219,6 +222,8 @@ export async function executeRun(
       outputAllowance: allowance,
       scopeChanged: JSON.stringify(state.constraints) !== JSON.stringify(state.initialConstraints),
       status: 'ready',
+      comparedId: winner.id,
+      fromFork: state.decision.kind === 'fork',
     };
     state.events.push({
       generation: 6,
