@@ -21,3 +21,36 @@
 
 /* Public trial entry */
 .opening{margin-top:48px}.opening h1{font-size:clamp(38px,5.3vw,68px);letter-spacing:-2.6px;line-height:1.12}.opening h1 span{letter-spacing:-2.6px}.intro{font-size:18px;max-width:740px}.entry-demo{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:28px;padding:20px 0;border-block:1px solid var(--border)}.entry-demo strong{font-size:17px}.entry-demo p{font-size:14px;color:#aab09f;margin-top:4px}.entry-demo button{flex-shrink:0}.problem-box{margin-top:28px}.field-caption,.constraint-label{font-size:12px}.constraint{font-size:14px}.input-footer{font-size:12px}.success-field{display:block;margin-top:22px;font-size:15px}.success-field>span{color:#929b85;font-size:13px}.success-field input{margin-top:10px;font-size:16px}.trial-note{font-size:13px;color:#aab09f;margin-top:16px;line-height:1.65}.run-mode{font-size:14px}.how-it-works{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;padding-top:28px;border-top:1px solid var(--border)}.how-it-works span{color:#c4f76b;font-size:12px;letter-spacing:1px}.how-it-works h2{font-size:19px;margin:12px 0 8px;font-weight:500}.how-it-works p{font-size:15px;color:#aab09f}.eyebrow{font-size:12px}.evolve-button{white-space:normal}.entry-demo button{white-space:normal}.success-field input{width:100%}@media(max-width:600px){.opening{margin-top:32px}.opening h1,.opening h1 span{letter-spacing:-1.4px}.entry-demo{align-items:flex-start;flex-direction:column;gap:14px}.how-it-works{grid-template-columns:1fr;gap:24px}.launch-row{align-items:stretch;flex-direction:column;gap:18px}.launch-row .evolve-button{width:100%}.intro{font-size:16px}.input-footer{flex-wrap:wrap}.problem-input{font-size:20px!important}}
+.round-content{padding:32px 48px 60px}
+.view-blocks{display:flex;flex-direction:column;gap:34px;max-width:1080px}
+.block-heading h2{font-size:31px;letter-spacing:-1px;font-weight:500;margin-top:8px}
+.block-prose{color:#aab09f;font-size:15px;max-width:74ch}
+.block-callout{display:flex;gap:13px;padding:19px 22px;border:1px solid #414837;background:#171a14}
+.block-callout.risk{border-color:#6a5a2b;color:#e8d9a8}
+.block-callout.result{border-color:#4d6b2c}
+.block-callout svg{color:#c4f76b;flex-shrink:0}
+.block-grid-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:17px}
+.block-candidate{border:1px solid #2c3027;background:#151812;padding:19px;display:flex;flex-direction:column;gap:11px}
+.block-candidate.die{opacity:.55;border-style:dashed}
+.block-candidate h3{font-size:19px;font-weight:600}
+.block-candidate p{font-size:14px;color:#aab09f}
+.block-candidate button{margin-top:auto;align-self:flex-start}
+.block-compare{overflow-x:auto}
+.block-compare table{border-collapse:collapse;width:100%;font-size:14px}
+.block-compare th,.block-compare td{border:1px solid #2c3027;padding:12px 14px;text-align:left;vertical-align:top;color:#c4c9bb}
+.block-compare thead th{color:#f0f1e9;font-weight:600}
+.block-compare th[scope=row]{font:11px/1.5 'Courier New',monospace;letter-spacing:1.4px;color:#969e88;width:140px}
+.block-constraints,.block-scores,.block-lineage{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:22px}
+.block-constraints section,.block-scores section,.block-lineage section{border:1px solid #2c3027;padding:18px;background:#151812}
+.block-constraints h4,.block-scores h4,.block-lineage h4{font-size:15px;margin-bottom:11px}
+.block-lineage p{font-size:14px;color:#aab09f}
+.block-changes{display:flex;flex-direction:column;gap:16px}
+.block-shock{border:1px solid #6a5a2b;background:#1b1810;padding:24px}
+.block-shock h3{font-size:23px;margin:9px 0 13px}
+.block-fork{border-left:3px solid #c4f76b;padding-left:22px}
+.block-fork h3{font-size:22px;margin:9px 0 18px}
+@media (max-width:760px){.round-content{padding:24px 16px 48px}}
+.block-scores-wrap{display:flex;flex-direction:column;gap:14px}
+.block-scores .score-row i{flex:1;height:5px;background:#252a20;display:block}
+.block-scores .score-row b{display:block;height:100%;background:#c4f76b}
+.block-scores .score-row>span:last-child{width:32px;text-align:right}

@@ -328,6 +328,60 @@ test('fork comparison uses the top-ranked branch and none cannot compare', async
   assert.equal(r.comparison.answers[r.comparison.evolvedLabel].experiment, 'high test');
   await assert.rejects(() => e.executeRun(mk('none'), 'compare', reason), /nothing to compare/);
 });
+test('the view keeps only blocks this run can render', () => {
+  const pop = [
+    base('alpha', { changes: [{ parentId: 'x', weakness: 'w', before: 'b', after: 'a', tradeoff: 't', test: 'e' }] }),
+    base('beta', { outcome: conclusion }),
+  ];
+  const dims = ['Feasibility', 'Novelty', 'Constraints'];
+  const view = e.sanitizeView(
+    {
+      intent: 'Compare the two mechanisms',
+      blocks: [
+        { type: 'prose', text: 'Both survived the constraint pass.' },
+        { type: 'compareTable', candidateIds: ['alpha', 'beta', 'ghost'], rows: ['mechanism', 'assumptions'] },
+        { type: 'scoreBars', candidateIds: ['alpha'], dimensions: ['Feasibility', 'Invented dimension'] },
+        { type: 'changeList', candidateIds: ['beta'] },
+        { type: 'experimentCard', candidateId: 'alpha' },
+        { type: 'experimentCard', candidateId: 'beta' },
+        { type: 'candidateGrid', candidateIds: ['ghost'] },
+      ],
+    },
+    pop,
+    dims,
+  );
+  const types = view.blocks.map((b) => b.type);
+  assert.deepEqual(types, ['prose', 'compareTable', 'scoreBars', 'experimentCard']);
+  assert.deepEqual(view.blocks[1].candidateIds, ['alpha', 'beta'], 'unknown ids are dropped');
+  assert.deepEqual(view.blocks[2].dimensions, ['Feasibility'], 'invented dimensions are dropped');
+  assert.equal(view.blocks[3].candidateId, 'beta', 'only a candidate with an experiment renders one');
+  // Anything the registry does not define, and any view the reader cannot inspect, is refused.
+  assert.equal(e.sanitizeView({ intent: 'x', blocks: [{ type: 'rawHtml', text: '<script>x</script>' }] }, pop, dims), null);
+  assert.equal(e.sanitizeView({ intent: 'x', blocks: [{ type: 'prose', text: 'words only' }] }, pop, dims), null);
+  assert.equal(e.sanitizeView({ intent: 'x', blocks: [] }, pop, dims), null);
+  const fallback = e.defaultView(pop, dims);
+  assert.ok(fallback.blocks.some((b) => b.type === 'candidateGrid'));
+});
+test('a model view survives id assignment, and a bad one falls back', () => {
+  const run = e.blankRun('problem', ['c'], 'success', 'demo', 0);
+  run.dimensions = ['Feasibility', 'Novelty', 'Constraints'];
+  const pop = [base('alpha'), base('beta')];
+  // The model names candidates; the application assigns the ids after it replies.
+  const next = e.appendGeneration(run, pop, [], null, {
+    intent: 'Compare the two mechanisms',
+    blocks: [{ type: 'compareTable', candidateIds: ['Alpha', 'beta'], rows: ['mechanism'] }],
+  });
+  const view = next.views[0];
+  const ids = next.population.map((c) => c.id);
+  assert.equal(view.blocks[0].type, 'compareTable');
+  assert.deepEqual(view.blocks[0].candidateIds.slice().sort(), ids.slice().sort(), 'names resolved to real ids');
+  assert.ok(ids.every((id) => id && !['alpha', 'beta'].includes(id)), 'ids are assigned, not model-supplied');
+  const fallback = e.appendGeneration(run, [base('alpha'), base('beta')], [], null, {
+    intent: 'nope',
+    blocks: [{ type: 'candidateGrid', candidateIds: ['a candidate that does not exist'] }],
+  });
+  assert.ok(fallback.views[0].intent.startsWith('Default view'));
+});
 let failed = 0;
 for (const [name, fn] of tests) {
   try {

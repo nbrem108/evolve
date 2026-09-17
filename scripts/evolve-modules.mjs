@@ -12,18 +12,19 @@ async function transpile(names) {
       .transpileModule(source, {
         compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
       })
-      .outputText.replace(/from '\.\/(engine|astra|runner)'/g, "from './$1.mjs'");
+      .outputText.replace(/from '\.\/(engine|astra|runner|view)'/g, "from './$1.mjs'");
     await fs.writeFile(path.join(dir, name + '.mjs'), output);
   }
   return dir;
 }
 export async function loadEvolve() {
-  const dir = await transpile(['engine', 'demo', 'astra', 'runner']);
+  const dir = await transpile(['engine', 'demo', 'astra', 'runner', 'view']);
   const engine = await import(pathToFileURL(path.join(dir, 'engine.mjs')));
   const runner = await import(pathToFileURL(path.join(dir, 'runner.mjs')));
   const astra = await import(pathToFileURL(path.join(dir, 'astra.mjs')));
   const demo = await import(pathToFileURL(path.join(dir, 'demo.mjs')));
-  return { ...engine, ...runner, ...astra, ...demo };
+  const view = await import(pathToFileURL(path.join(dir, 'view.mjs')));
+  return { ...engine, ...runner, ...astra, ...demo, ...view };
 }
 export async function loadTrial() {
   return import(pathToFileURL(path.join(await transpile(['trial']), 'trial.mjs')));

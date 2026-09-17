@@ -26,6 +26,7 @@ import { Sheet, SheetContent, SheetTitle, SheetDescription } from '@/components/
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Run, Candidate, blankRun, phases, uid } from '@/lib/evolve/engine';
 import { Outcome, Evidence } from '@/components/evolve/results';
+import { ViewBlocks } from '@/components/evolve/blocks';
 import { presets, demoStep } from '@/lib/evolve/demo';
 function Mark() {
   return (
@@ -249,7 +250,7 @@ export default function Page() {
   const [info, setInfo] = useState(false);
   const [steer, setSteer] = useState('');
   const [steeringOpen, setSteeringOpen] = useState(false);
-  const [tab, setTab] = useState('lineage');
+  const [tab, setTab] = useState('round');
   const [focus, setFocus] = useState(1);
   const [speed, setSpeed] = useState(1);
   const [shock, setShock] = useState(false);
@@ -347,7 +348,7 @@ export default function Page() {
     );
     setRun(next);
     setRunning(true);
-    setTab('lineage');
+    setTab('round');
     setFocus(1);
     setNotice('');
     advance(next);
@@ -492,6 +493,8 @@ export default function Page() {
     setCombine(null);
   }
   const living = run?.population.filter((c) => c.status !== 'die') ?? [];
+  // The generation strip drives which round is on screen, so the view follows focus.
+  const view = run?.views?.[(focus || run.generation) - 1] ?? null;
   const latest = run?.events.at(-1);
   const inspected =
     selected && run ? (run.history.flat().find((c) => c.id === selected.id) ?? selected) : null;
@@ -740,6 +743,9 @@ export default function Page() {
           <Tabs value={tab} onValueChange={setTab} className="experiment-tabs">
             <div className="canvas-toolbar">
               <TabsList variant="line">
+                <TabsTrigger value="round" disabled={run.generation < 1}>
+                  This round
+                </TabsTrigger>
                 <TabsTrigger value="lineage">
                   <GitBranch />
                   Lineage
@@ -772,6 +778,15 @@ export default function Page() {
                 </span>
               </div>
             </div>
+            <TabsContent value="round" className="round-content">
+              {view ? (
+                <ViewBlocks view={view} run={run} inspect={inspect} />
+              ) : (
+                <div className="seeding">
+                  <p>The first generation is still forming.</p>
+                </div>
+              )}
+            </TabsContent>
             <TabsContent value="lineage" className={'map-content ' + (shock ? 'environmental' : '')}>
               {run.generation === 0 ? (
                 <div className="seeding">

@@ -1,3 +1,5 @@
+import { defaultView, sanitizeView, type View } from './view';
+
 export type Status = 'born' | 'survive' | 'weaken' | 'die' | 'mutate' | 'merge';
 export type Change = {
   parentId: string;
@@ -111,6 +113,8 @@ export type Run = {
   conclusion: Conclusion | null;
   steering: string[];
   dimensions: string[];
+  /** One model-chosen view per completed generation, index 0 = generation 1. */
+  views: View[];
 };
 export const dimensions = [
   'Feasibility',
@@ -246,6 +250,7 @@ export function blankRun(
     conclusion: null,
     steering: [],
     dimensions,
+    views: [],
   };
 }
 export function validateDescent(run: Run, candidates: Candidate[]) {
@@ -315,6 +320,8 @@ export function appendGeneration(
   candidates: Candidate[],
   events: Event[],
   conclusion: Conclusion | null = null,
+  /** The model's proposed layout, unvalidated. Sanitized here, once ids exist. */
+  proposedView: unknown = null,
 ): Run {
   const generation = run.generation + 1;
   if (run.mode === 'live') validateDescent(run, candidates);
@@ -335,6 +342,12 @@ export function appendGeneration(
     history: [...run.history, population],
     events: [...run.events, ...events],
     conclusion,
+    // Every generation carries a view; the model's own layout when it supplied a
+    // usable one, the default otherwise, so demo and live runs render the same way.
+    views: [
+      ...(run.views ?? []),
+      sanitizeView(proposedView, population, run.dimensions) ?? defaultView(population, run.dimensions),
+    ],
   };
   if (generation === 6) next.decision = resolveDecision(population);
   return next;
