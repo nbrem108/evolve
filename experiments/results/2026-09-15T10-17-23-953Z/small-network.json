@@ -1,0 +1,3376 @@
+{
+  "id": "ae8992a3-8ddf-45de-8314-a6b8398c7595",
+  "problem": "Design a social network for people who hate social media.",
+  "constraints": [
+    "No advertising revenue",
+    "Useful with only 20 participating users",
+    "Buildable by two people in eight weeks",
+    "No passive collection of personal data"
+  ],
+  "initialConstraints": [
+    "No advertising revenue",
+    "Useful with only 20 participating users",
+    "Buildable by two people in eight weeks",
+    "No passive collection of personal data"
+  ],
+  "success": "Identify a paid two-week pilot with observable usage and a clear reason to stop.",
+  "mode": "live",
+  "preset": -1,
+  "generation": 6,
+  "population": [
+    {
+      "outcome": {
+        "why": "Tests whether social-media avoiders will pay for finite collective agency rather than ongoing interaction. This is a pilot offer, not a secured customer.",
+        "ancestors": "The project-workspace lineage depended on weather-sensitive execution; the decision lineage risked producing votes without volunteers. Their combination remains unvalidated. The immediate parent was weakened because disruption could remove a consequential decision and immediate renewal occasion, not because a trial demonstrated failure.",
+        "inherited": "Authorized deliberation, explicit volunteer commitments, dissent summaries, and intentional dissolution.",
+        "assumptions": "A legitimate association still has a cleanup plan worth authorizing, a feasible budget, and 20 willing participants. Privacy-compatible infrastructure and affordable facilitation remain unresolved.",
+        "killer": "No meaningful decision or budget blocks launch. Coerced role acceptance, obsolete plans, excessive facilitation, or no repeat purchase can defeat the product even if voting thresholds pass. Privacy audit failure blocks accepting real users.",
+        "experiment": "Approach 10 association organizers over 14 days; stop recruitment if none accepts the $200 offer with 20 independent opt-ins and documented authority, quorum, and budget. Use one minimal workspace for a 14-day, 20-person paid pilot. Stop this version if fewer than 14 submit final positions, no plan is authorized, or fewer than four volunteers accept roles covering essential tasks. Record organizer and founder labor explicitly; stop expansion if founder operation exceeds six hours or the organizer does not purchase another $200 cycle by day 21. Distinguish no renewal occasion from price rejection, but neither permits expansion.",
+        "comparison": "Compared with the first-instinct favor board, this avoids dependence on repeated help matches but introduces governance, facilitation, and episodic purchasing risks. Authorization is not completed cleanup. No improvement has been measured.",
+        "improved": false
+      },
+      "name": "One Decision, Then Close",
+      "thesis": "A temporary network can sell a consequential group decision without demanding a permanent social presence.",
+      "mechanism": "A 20-member neighborhood association pays $200 for a two-week workspace to choose and authorize one cleanup plan. Before payment, it records decision authority, quorum, and a feasible budget. Members submit proposals, one response each, and a final position; the organizer publishes the selected plan and dissent summary. Volunteers explicitly accept bounded roles. Close on day 14 with user-requested export and disclosed deletion. Stop if fewer than 14 final positions are submitted, the agreed rules produce no authorized plan, or fewer than four members accept roles covering the plan's essential tasks. Do not expand unless the organizer purchases another $200 decision cycle.",
+      "assumptions": [
+        "A consequential, feasible decision survives the disruption.",
+        "Authority is legitimate and volunteer consent is independent.",
+        "A fixed workflow adds paid value beyond a poll and spreadsheet."
+      ],
+      "advantages": [
+        "Observable submitted decisions and commitments, not attention metrics.",
+        "No physical gathering is required to authorize a future plan.",
+        "Closure prevents indefinite participation demands."
+      ],
+      "vulnerabilities": [
+        "Authorization may conceal conflict or pressure.",
+        "Conditions may invalidate the plan before execution.",
+        "Human facilitation and episodic demand may undermine economics."
+      ],
+      "dependencies": [
+        "One paying association and 20 consenting members; none is yet secured.",
+        "Prepayment verification of decision scope, authority, quorum, and budget.",
+        "Shared privacy launch gate and explicitly recorded pilot labor.",
+        "Fixed stages and human summaries only; no secret ballots, general project management, or emergency response."
+      ],
+      "traits": [
+        "Consequential closure",
+        "Intentional dissolution",
+        "Explicit decision authority"
+      ],
+      "parents": [
+        "4a3e8e86-e00d-435a-831b-56d1e52b5ccf"
+      ],
+      "role": "contrarian",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "No advertising revenue",
+          "verdict": "met",
+          "reason": "Association workspace fees are the only planned revenue."
+        },
+        {
+          "constraint": "Useful with only 20 participating users",
+          "verdict": "unknown",
+          "reason": "One association could supply all necessary participants, but consequential utility is untested."
+        },
+        {
+          "constraint": "Buildable by two people in eight weeks",
+          "verdict": "met",
+          "reason": "The bounded proposal-response-position workflow, manual summary, export, and deletion fit the proposed schedule; this is a scope judgment."
+        },
+        {
+          "constraint": "No passive collection of personal data",
+          "verdict": "unknown",
+          "reason": "Application records are explicit submissions; hosting, authentication, payments, and backup behavior still require verification."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Twenty-person utility",
+          "score": 3,
+          "reason": "Conditional on a legitimate decision surviving disruption."
+        },
+        {
+          "dimension": "Eight-week delivery confidence",
+          "score": 4,
+          "reason": "Narrow stages, with meaningful permissions and deletion work."
+        },
+        {
+          "dimension": "Paid pilot decisiveness",
+          "score": 2,
+          "reason": "Clear authorization thresholds, but episodic demand confounds immediate renewal."
+        },
+        {
+          "dimension": "Relief from social-media burdens",
+          "score": 3,
+          "reason": "The workspace ends; consequential disagreement can still be stressful."
+        }
+      ],
+      "reasoning": "Retain the mechanism without claiming improvement. The cheapest test is a single paid decision cycle, not a general social platform. Compare organizer-recorded effort with its previous poll-and-spreadsheet process; that retrospective comparison is not causal proof.\n\nTwenty-person utility: Conditional on a legitimate decision surviving disruption.\nEight-week delivery confidence: Narrow stages, with meaningful permissions and deletion work.\nPaid pilot decisiveness: Clear authorization thresholds, but episodic demand confounds immediate renewal.\nRelief from social-media burdens: The workspace ends; consequential disagreement can still be stressful.",
+      "status": "survive",
+      "id": "f5f5a8f5-2e11-4029-9e7c-0552c5098835",
+      "generation": 6,
+      "similarity": 0.02857142857142857,
+      "selection": 2.7714285714285714,
+      "preserved": false,
+      "scores": {
+        "Twenty-person utility": 3,
+        "Eight-week delivery confidence": 4,
+        "Paid pilot decisiveness": 2,
+        "Relief from social-media burdens": 3
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    },
+    {
+      "outcome": {
+        "why": "Tests an independent need: company without conversation, useful exchange, or accountability. This is a recruitable paid offer, not demonstrated demand.",
+        "ancestors": "The quiet-company ancestor was eliminated by application selection, not an observed failed trial. Its unresolved weaknesses were decorative presence, uncertain concurrency, subsidies, and timer substitution. The immediate parent retained those risks under disrupted schedules.",
+        "inherited": "Low-disclosure companionship, deliberate presence submissions, no activity verification, and paid renewal beside a free timer.",
+        "assumptions": "Twenty remote workers can overlap, declared presence feels meaningful, and at least some payers value company rather than researcher attention or a timer.",
+        "killer": "Empty sessions, unconvincing names, courtesy receipts, subsidy dependence, or preference for a free timer can defeat demand. Adding surveillance would conflict with the product promise and could violate the privacy constraint; it is not a rescue. An unresolved privacy gate blocks launch.",
+        "experiment": "Invite 40 remote workers over 14 days using an explicit availability form; stop recruitment unless 20 opt in and ten prepay $12. Publish fixed slots from those volunteered choices before payment. Run one 20-person cohort for 14 days using reservations, check-ins, and optional receipts only. Stop if fewer than eight members submit receipts for three sessions or fewer than six explicitly report company worth paying for. Stop expansion if founder operation exceeds four recorded hours or fewer than five original payers buy another $12 company cycle by day 21 when a free solo timer is offered alongside it.",
+        "comparison": "Unlike the first-instinct favor board, this requires neither complementary skills nor asking for help. It instead depends on schedule overlap and an intangible companionship benefit. Receipts are weaker external-outcome evidence than completed favors; no superiority has been established.",
+        "improved": false
+      },
+      "name": "Company Without Conversation",
+      "thesis": "A small network may earn payment simply by making solitary work feel accompanied, without monitoring whether anyone works.",
+      "mechanism": "Twenty remote workers reserve fixed 45-minute silent sessions. Members explicitly check in, see chosen names of checked-in members, and optionally submit completion receipts. No cameras, microphones, chat, or activity detection. Ten members prepay $12 each for two weeks. Stop if fewer than eight members submit receipts for three sessions or fewer than six explicitly report company worth paying for. Offer another $12 cycle alongside a free solo timer and stop expansion if fewer than five original payers purchase the company option.",
+      "assumptions": [
+        "Declared presence supplies meaningful company without verification.",
+        "Disrupted workers can overlap at fixed times.",
+        "Some payers prefer the company option to a free timer."
+      ],
+      "advantages": [
+        "No publishing, conversational performance, or partner obligation.",
+        "No locality, existing friendship, or complementary expertise requirement.",
+        "Reservations and explicit submissions keep implementation narrow."
+      ],
+      "vulnerabilities": [
+        "Schedule fragmentation can leave rooms empty.",
+        "Names may add nothing beyond a timer.",
+        "Receipts do not prove continuous attendance, work, or improved productivity.",
+        "$120 gross pilot revenue leaves little room for support."
+      ],
+      "dependencies": [
+        "20 consenting remote workers and ten voluntary payers; none is yet secured.",
+        "Explicit availability, fixed reservations, chosen names, check-ins, and optional receipts.",
+        "Shared privacy launch gate and explicitly recorded pilot labor.",
+        "Displayed presence must be labeled self-declared, never inferred or verified."
+      ],
+      "traits": [
+        "Ambient companionship",
+        "Low-disclosure presence",
+        "No activity verification"
+      ],
+      "parents": [
+        "fd8497b5-1fc0-4bfd-afa1-d253e2611a59"
+      ],
+      "role": "contrarian",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "No advertising revenue",
+          "verdict": "met",
+          "reason": "Member cycle fees are the only planned revenue."
+        },
+        {
+          "constraint": "Useful with only 20 participating users",
+          "verdict": "unknown",
+          "reason": "Concurrency and perceived companionship remain untested within the fixed cohort."
+        },
+        {
+          "constraint": "Buildable by two people in eight weeks",
+          "verdict": "met",
+          "reason": "Reservations and explicit forms avoid media and sensing infrastructure; this is a scope judgment."
+        },
+        {
+          "constraint": "No passive collection of personal data",
+          "verdict": "unknown",
+          "reason": "Presence is deliberate, but infrastructure and payment telemetry remain unaudited."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Twenty-person utility",
+          "score": 2,
+          "reason": "Conditional on sufficient overlap despite disrupted schedules."
+        },
+        {
+          "dimension": "Eight-week delivery confidence",
+          "score": 5,
+          "reason": "Very narrow interface without media or activity detection."
+        },
+        {
+          "dimension": "Paid pilot decisiveness",
+          "score": 3,
+          "reason": "Renewal beside a free timer tests demand, but subsidies and temporary isolation complicate inference."
+        },
+        {
+          "dimension": "Relief from social-media burdens",
+          "score": 5,
+          "reason": "No content, conversation, or verified performance is required."
+        }
+      ],
+      "reasoning": "Retain unchanged as the companionship alternative to consequential coordination. Missing receipts fail the proposed usage gate but do not prove absence. Silence on optional feedback is not satisfaction.\n\nTwenty-person utility: Conditional on sufficient overlap despite disrupted schedules.\nEight-week delivery confidence: Very narrow interface without media or activity detection.\nPaid pilot decisiveness: Renewal beside a free timer tests demand, but subsidies and temporary isolation complicate inference.\nRelief from social-media burdens: No content, conversation, or verified performance is required.",
+      "status": "survive",
+      "id": "12a88630-b2f5-47b3-af47-08c62f0bdc1e",
+      "generation": 6,
+      "similarity": 0.02857142857142857,
+      "selection": 3.5214285714285714,
+      "preserved": false,
+      "scores": {
+        "Twenty-person utility": 2,
+        "Eight-week delivery confidence": 5,
+        "Paid pilot decisiveness": 3,
+        "Relief from social-media burdens": 5
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    }
+  ],
+  "history": [
+    [
+      {
+        "outcome": null,
+        "name": "One Good Ask",
+        "thesis": "People may dislike broadcasting themselves but still pay for dependable help from a small trusted group.",
+        "mechanism": "Twenty members submit one specific request per week. Others deliberately claim requests; requesters mark them resolved. No feed, profiles, likes, or unsolicited messages. Pilot: one existing community pays $100 for two weeks. Stop if fewer than six requests are resolved or fewer than four different members provide help.",
+        "assumptions": [
+          "The group has complementary skills and enough existing trust.",
+          "A community organizer will pay to improve mutual assistance."
+        ],
+        "advantages": [
+          "Value comes from completed help rather than attention.",
+          "Request and resolution submissions provide observable usage."
+        ],
+        "vulnerabilities": [
+          "A few generous members may do all the work.",
+          "Requests may be too sensitive to share."
+        ],
+        "dependencies": [
+          "One organizer able to recruit 20 members",
+          "Simple request board and payment link"
+        ],
+        "traits": [
+          "Reciprocity",
+          "Bounded participation"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Revenue is the organizer's pilot fee."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Twenty can supply sufficient help, but skill overlap and willingness need testing."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Scope is authentication, requests, claims, resolution, and billing; matching stays manual."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "met",
+            "reason": "Only deliberately submitted requests, claims, and resolutions are retained under the shared privacy baseline."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Assumes a complementary, trusted group; no large audience is necessary."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "A small workflow with manual administration."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 5,
+            "reason": "A named buyer and completed-help threshold expose weak demand quickly."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 4,
+            "reason": "Removes performance metrics, but reciprocity can create obligation."
+          }
+        ],
+        "reasoning": "Tests whether practical reciprocity, rather than social content, is the missing product.\n\nTwenty-person utility: Assumes a complementary, trusted group; no large audience is necessary.\nEight-week delivery confidence: A small workflow with manual administration.\nPaid pilot decisiveness: A named buyer and completed-help threshold expose weak demand quickly.\nRelief from social-media burdens: Removes performance metrics, but reciprocity can create obligation.",
+        "status": "born",
+        "id": "c93c2969-d8f3-4b6d-972f-9cd3c8cbfbe5",
+        "generation": 1,
+        "similarity": 0.15,
+        "selection": 0.9000000000000004,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 5,
+          "Relief from social-media burdens": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Sunday Packet",
+        "thesis": "The problem may be frequency and performance pressure, not a lack of interest in friends.",
+        "mechanism": "Twenty existing friends can submit one short update weekly. A private, finite packet appears on Sunday; responses are private notes, never public scores. Pilot: ten members prepay $8 each for two weeks, covering the whole group. Use optional, deliberate 'this helped me feel connected' receipts. Stop if fewer than eight members contribute in both weeks or fewer than six submit a positive receipt.",
+        "assumptions": [
+          "Existing friends want lightweight asynchronous contact.",
+          "A subset will subsidize access for the group."
+        ],
+        "advantages": [
+          "Predictable endpoint and low notification load.",
+          "No discovery, recommendation, or audience-building machinery."
+        ],
+        "vulnerabilities": [
+          "Could merely duplicate a group email.",
+          "Submission expectations may become another chore."
+        ],
+        "dependencies": [
+          "An intact friendship group",
+          "Private packet page and opt-in delivery"
+        ],
+        "traits": [
+          "Slow publishing",
+          "Finite consumption"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Members fund the pilot directly."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "A closed friendship group is sufficient structurally; actual connection benefits remain untested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Weekly submissions, packet assembly, and private responses form a narrow MVP."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "met",
+            "reason": "No open tracking or read receipts; usage evidence comes from submissions and voluntary feedback."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Existing relationships supply relevance, assuming enough people write."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Scheduled publishing is straightforward at this scale."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 3,
+            "reason": "Payment is clear, but two editions give limited evidence of durable value."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "A finite weekly object replaces feeds and visible popularity."
+          }
+        ],
+        "reasoning": "Separates distaste for social-media tempo from distaste for social connection.\n\nTwenty-person utility: Existing relationships supply relevance, assuming enough people write.\nEight-week delivery confidence: Scheduled publishing is straightforward at this scale.\nPaid pilot decisiveness: Payment is clear, but two editions give limited evidence of durable value.\nRelief from social-media burdens: A finite weekly object replaces feeds and visible popularity.",
+        "status": "born",
+        "id": "8b3bf84c-74a5-415d-ae05-8f32500b5ee7",
+        "generation": 1,
+        "similarity": 0.15,
+        "selection": 0.6500000000000004,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 3,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Borrowing Shelf",
+        "thesis": "A local network can earn its place by replacing purchases with trusted borrowing.",
+        "mechanism": "Twenty neighbors deliberately list items they will lend and make time-bounded reservations. Owners approve handoffs; borrowers submit return confirmations. Pilot: a resident association pays $120 for two weeks. Stop if fewer than five loans are completed across at least four households, or any unresolved loss makes the group unwilling to continue.",
+        "assumptions": [
+          "Participants live close enough for convenient exchanges.",
+          "They own useful items and accept peer-to-peer lending risk."
+        ],
+        "advantages": [
+          "Concrete economic benefit",
+          "No content treadmill"
+        ],
+        "vulnerabilities": [
+          "Damage and liability disputes",
+          "Twenty inventories may not match current needs"
+        ],
+        "dependencies": [
+          "One dense residential community",
+          "Clear lending terms and a human dispute contact"
+        ],
+        "traits": [
+          "Asset sharing",
+          "Local trust"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "The association pays a software pilot fee."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Utility depends on local inventory diversity and timely demand."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Listings, reservations, and confirmations only; no insurance, deposits, or delivery service."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "met",
+            "reason": "Items and transactions are user-submitted; no location sensing or address import."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 3,
+            "reason": "Assumes sufficient nearby supply-demand matches."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 4,
+            "reason": "Software is small; dispute handling adds operational work."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 4,
+            "reason": "Completed loans are observable, although demand can be episodic."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "Interactions have tangible purposes and clear endings."
+          }
+        ],
+        "reasoning": "Tests whether useful shared assets can sustain a network without social publishing.\n\nTwenty-person utility: Assumes sufficient nearby supply-demand matches.\nEight-week delivery confidence: Software is small; dispute handling adds operational work.\nPaid pilot decisiveness: Completed loans are observable, although demand can be episodic.\nRelief from social-media burdens: Interactions have tangible purposes and clear endings.",
+        "status": "born",
+        "id": "97a77d3d-9b7c-43c4-9d46-3b6e5269be90",
+        "generation": 1,
+        "similarity": 0.08695652173913043,
+        "selection": 1.9130434782608696,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 3,
+          "Eight-week delivery confidence": 4,
+          "Paid pilot decisiveness": 4,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Promise Pairs",
+        "thesis": "Some social-media avoiders want supportive accountability without public self-improvement theater.",
+        "mechanism": "Twenty participants form ten manually matched pairs around one chosen habit. Each submits a commitment, two weekly check-ins, and optional partner acknowledgment. No streaks or rankings. Pilot: each participant pays $10 for two weeks. Stop if fewer than six pairs complete both weekly cycles or fewer than half the participants request another paid cycle.",
+        "assumptions": [
+          "Mutual witnessing improves follow-through.",
+          "Participants can tolerate a small, explicit obligation."
+        ],
+        "advantages": [
+          "Works at pair scale",
+          "Clear recurring purchase unit"
+        ],
+        "vulnerabilities": [
+          "Dropouts harm partners",
+          "Can produce guilt rather than support"
+        ],
+        "dependencies": [
+          "Recruitment around one nonclinical habit",
+          "Manual pairing and rematching"
+        ],
+        "traits": [
+          "Dyadic support",
+          "Explicit commitment"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Participants buy a two-week cycle."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Pairs need no wider network, but matching quality and perceived benefit require testing."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Manual matching plus commitments and check-ins avoids algorithmic matching and chat infrastructure."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "met",
+            "reason": "Progress is self-reported; no wearable, calendar, or activity integrations."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 5,
+            "reason": "Ten independent pairs can produce value without network growth."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Minimal forms and pair permissions suffice."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 5,
+            "reason": "Individual payment, cycle completion, and continuation requests are explicit."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 3,
+            "reason": "Private interaction removes performance pressure but retains obligation."
+          }
+        ],
+        "reasoning": "Tests social support as a service rather than social expression as entertainment.\n\nTwenty-person utility: Ten independent pairs can produce value without network growth.\nEight-week delivery confidence: Minimal forms and pair permissions suffice.\nPaid pilot decisiveness: Individual payment, cycle completion, and continuation requests are explicit.\nRelief from social-media burdens: Private interaction removes performance pressure but retains obligation.",
+        "status": "born",
+        "id": "425bd1a7-f1ea-4a7f-ad50-98ef5539bd34",
+        "generation": 1,
+        "similarity": 0.047619047619047616,
+        "selection": 3.357142857142857,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 5,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 5,
+          "Relief from social-media burdens": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Decision Table",
+        "thesis": "People who reject online debate may still pay for bounded, consequential group deliberation.",
+        "mechanism": "A 20-member club submits proposals on one real decision. Members provide one reasoned response, revise proposals once, and cast an explicit final vote. The organizer publishes the decision and dissent summary. Pilot: the club pays $150 for two weeks. Stop if fewer than 14 members submit a final position or the organizer cannot act on the result.",
+        "assumptions": [
+          "The group has a genuine decision due within two weeks.",
+          "Its organizer has authority and accepts minority dissent."
+        ],
+        "advantages": [
+          "Replaces endless discussion with closure",
+          "An organizational buyer has a practical budget rationale"
+        ],
+        "vulnerabilities": [
+          "Poor governance cannot be fixed by software",
+          "Votes may hide unresolved conflict"
+        ],
+        "dependencies": [
+          "A club with a scheduled decision",
+          "Human facilitation and agreed decision rules"
+        ],
+        "traits": [
+          "Deliberation",
+          "Consequential closure"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "The club pays per decision cycle."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Twenty is a workable deliberative group; usefulness depends on a legitimate decision process."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "A fixed proposal-response-vote workflow with human summaries limits scope."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "met",
+            "reason": "Only submitted proposals, responses, and votes are stored; no behavioral influence profiles."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "A small club has enough perspectives without requiring a public audience."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 4,
+            "reason": "Permissions and vote handling require care, but the workflow is bounded."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 5,
+            "reason": "A paid decision with a deadline provides a clear outcome."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 4,
+            "reason": "Removes endless debate, though conflict remains possible."
+          }
+        ],
+        "reasoning": "Asks whether the missing social product is collective agency, not more conversation.\n\nTwenty-person utility: A small club has enough perspectives without requiring a public audience.\nEight-week delivery confidence: Permissions and vote handling require care, but the workflow is bounded.\nPaid pilot decisiveness: A paid decision with a deadline provides a clear outcome.\nRelief from social-media burdens: Removes endless debate, though conflict remains possible.",
+        "status": "born",
+        "id": "593d452f-6481-47e7-9b2d-3ae5e43e47ce",
+        "generation": 1,
+        "similarity": 0.1,
+        "selection": 1.8499999999999996,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 4,
+          "Paid pilot decisiveness": 5,
+          "Relief from social-media burdens": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Network That Ends",
+        "thesis": "Contrarian: retention may be the wrong objective; the best network dissolves after accomplishing a shared task.",
+        "mechanism": "Twenty people join a two-week neighborhood project with explicit roles, milestones, and a closing date. The workspace closes at the deadline, with optional user-requested export and deletion. Pilot: a project organizer pays $200 to coordinate one cleanup or repair event. Stop the product direction if the project misses its agreed deliverable or the organizer reports no coordination improvement over its previous method.",
+        "assumptions": [
+          "Temporary projects have enough coordination pain to justify payment.",
+          "Organizers will buy repeated short-lived workspaces despite low member retention."
+        ],
+        "advantages": [
+          "Successful exit is built into the product",
+          "No need to manufacture ongoing engagement"
+        ],
+        "vulnerabilities": [
+          "May be a project tool rather than a social network",
+          "Acquisition costs recur with each organizer"
+        ],
+        "dependencies": [
+          "One bounded project with 20 recruits",
+          "Organizer-defined deliverable and retrospective"
+        ],
+        "traits": [
+          "Intentional dissolution",
+          "Outcome over retention"
+        ],
+        "parents": [],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Organizers pay for temporary workspaces."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Twenty may be ample for one project, but task suitability and coordination savings are untested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Roles, milestones, explicit completion, export, and scheduled deletion form the MVP."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "met",
+            "reason": "Only volunteered roles and task updates are retained; closure applies a disclosed deletion policy."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Value depends on task fit rather than audience size."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 4,
+            "reason": "Small project workflow; reliable deletion needs explicit implementation."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 5,
+            "reason": "Payment and a dated deliverable make failure visible without retention metrics."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "The product promises to stop demanding attention."
+          }
+        ],
+        "reasoning": "Challenges the assumption that a successful social network should remain active indefinitely.\n\nTwenty-person utility: Value depends on task fit rather than audience size.\nEight-week delivery confidence: Small project workflow; reliable deletion needs explicit implementation.\nPaid pilot decisiveness: Payment and a dated deliverable make failure visible without retention metrics.\nRelief from social-media burdens: The product promises to stop demanding attention.",
+        "status": "born",
+        "id": "176bf818-1009-41fa-889e-60156f167585",
+        "generation": 1,
+        "similarity": 0.07407407407407407,
+        "selection": 2.7222222222222223,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 4,
+          "Paid pilot decisiveness": 5,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Meet, Then Leave",
+        "thesis": "Reframe: users may need dependable in-person company, not another digital social space.",
+        "mechanism": "Twenty local adults deliberately submit availability and activity preferences. A human host arranges four five-person walks or café meetings each week; the website only handles choices and confirmations. Pilot: participants pay $15 each for two weeks, excluding personal food costs. Attendees voluntarily confirm attendance afterward. Stop if fewer than 12 attend once or fewer than eight choose a second meeting.",
+        "assumptions": [
+          "The core unmet need is offline connection.",
+          "People will pay for curation rather than digital features."
+        ],
+        "advantages": [
+          "No online feed to maintain",
+          "Can test the need before substantial software development"
+        ],
+        "vulnerabilities": [
+          "Local recruitment and no-shows may dominate",
+          "Host labor may make the economics unattractive"
+        ],
+        "dependencies": [
+          "A walkable locality and public meeting places",
+          "Human host, safety expectations, and cancellation policy"
+        ],
+        "traits": [
+          "Offline-first",
+          "Concierge validation"
+        ],
+        "parents": [],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Participants pay the curation fee; venues provide no sponsorship."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Twenty can populate small meetings, but schedule compatibility and comfort are unresolved."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Manual scheduling and a simple confirmation site avoid marketplace infrastructure."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "met",
+            "reason": "Preferences and attendance are volunteered; no GPS, contact import, or calendar scraping."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Small gatherings need few people, assuming compatible schedules."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "The pilot is primarily a bounded human service."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 5,
+            "reason": "Upfront purchases and deliberate repeat bookings directly test the proposition."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "Digital interaction exists only to enable leaving the screen."
+          }
+        ],
+        "reasoning": "Directly asks whether designing a social network is solving the wrong problem.\n\nTwenty-person utility: Small gatherings need few people, assuming compatible schedules.\nEight-week delivery confidence: The pilot is primarily a bounded human service.\nPaid pilot decisiveness: Upfront purchases and deliberate repeat bookings directly test the proposition.\nRelief from social-media burdens: Digital interaction exists only to enable leaving the screen.",
+        "status": "born",
+        "id": "221003bc-d39f-4e3c-a584-f6e982b6d389",
+        "generation": 1,
+        "similarity": 0.045454545454545456,
+        "selection": 3.659090909090909,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 5,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Quiet Company",
+        "thesis": "Ambient companionship may be valuable even when users want neither conversation nor content.",
+        "mechanism": "Twenty remote workers reserve fixed 45-minute silent work sessions. Each explicitly checks in, sees only the chosen names of other checked-in members, and optionally submits a completion receipt. No cameras, microphones, chat, or live activity detection. Pilot: ten members pay $12 each for two weeks. Stop if fewer than eight members complete three sessions or fewer than six report that company was worth paying for.",
+        "assumptions": [
+          "Declared co-presence provides value without video verification.",
+          "Enough participants can use the same few time slots."
+        ],
+        "advantages": [
+          "Minimal self-disclosure",
+          "No content production or conversational obligation"
+        ],
+        "vulnerabilities": [
+          "Presence can feel artificial or untrustworthy",
+          "Time-zone fragmentation can leave empty sessions"
+        ],
+        "dependencies": [
+          "A cohort with overlapping work hours",
+          "Simple reservation and explicit check-in interface"
+        ],
+        "traits": [
+          "Ambient companionship",
+          "Low-disclosure presence"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Member fees fund access."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "A few concurrent members could suffice, but schedule overlap and perceived presence need testing."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Reservations and explicit attendance replace video, chat, and automated presence systems."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "met",
+            "reason": "No keystroke, device, camera, or online-status sensing; users explicitly submit every presence record."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 3,
+            "reason": "Concurrency, rather than membership alone, determines value."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "A lightweight scheduling and check-in product."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 4,
+            "reason": "Repeated session receipts are observable, but usefulness remains self-reported."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "Eliminates publishing, conversation, and surveillance-based presence."
+          }
+        ],
+        "reasoning": "Tests an independent possibility: people want company without interaction.\n\nTwenty-person utility: Concurrency, rather than membership alone, determines value.\nEight-week delivery confidence: A lightweight scheduling and check-in product.\nPaid pilot decisiveness: Repeated session receipts are observable, but usefulness remains self-reported.\nRelief from social-media burdens: Eliminates publishing, conversation, and surveillance-based presence.",
+        "status": "born",
+        "id": "9caa34d1-375a-4307-ac87-704fe38dda66",
+        "generation": 1,
+        "similarity": 0.08695652173913043,
+        "selection": 2.1630434782608696,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 3,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 4,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Office Hours Exchange",
+        "thesis": "Help may work better when members offer bounded capacity before anyone risks asking.",
+        "mechanism": "Twenty members of an existing freelancer group voluntarily offer one 20-minute help slot and a narrow topic. Members privately book a slot; both parties explicitly confirm completion. No public requests, reciprocity scores, or messaging. The organizer prepays $100 for a two-week pilot. Stop if fewer than six sessions finish, fewer than four people provide help, or more than two providers explicitly report unwanted obligation.",
+        "assumptions": [
+          "Members can recognize useful expertise from short offers.",
+          "Declared availability reduces asking anxiety without merely moving pressure onto providers."
+        ],
+        "advantages": [
+          "Capacity is bounded before requests arrive.",
+          "Private booking avoids broadcasting a problem."
+        ],
+        "vulnerabilities": [
+          "Offers may not match actual needs.",
+          "Providers may feel pressured by the organizer to volunteer."
+        ],
+        "dependencies": [
+          "One paying freelancer-group organizer and 20 consenting members",
+          "Offer form, private booking permissions, and completion form"
+        ],
+        "traits": [
+          "Reciprocity",
+          "Bounded participation",
+          "Supply-first matching"
+        ],
+        "parents": [
+          "c93c2969-d8f3-4b6d-972f-9cd3c8cbfbe5"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Only the organizer's pilot fee funds the service."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Supply-first matching may reduce friction, but expertise-demand overlap is untested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Scoped to offers, bookings, permissions, and confirmations; no calendar integration or chat."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Application records are deliberate submissions; hosting and payment telemetry still require an audit."
+          }
+        ],
+        "changes": [
+          {
+            "parentId": "c93c2969-d8f3-4b6d-972f-9cd3c8cbfbe5",
+            "weakness": "Public asking exposes sensitive needs, while open-ended requests concentrate labor.",
+            "before": "Twenty members submit one specific request per week. Others deliberately claim requests; requesters mark them resolved. No feed, profiles, likes, or unsolicited messages. Pilot: one existing community pays $100 for two weeks. Stop if fewer than six requests are resolved or fewer than four different members provide help.",
+            "after": "Twenty members of an existing freelancer group voluntarily offer one 20-minute help slot and a narrow topic. Members privately book a slot; both parties explicitly confirm completion. No public requests, reciprocity scores, or messaging. The organizer prepays $100 for a two-week pilot. Stop if fewer than six sessions finish, fewer than four people provide help, or more than two providers explicitly report unwanted obligation.",
+            "tradeoff": "Reduces open-ended obligations but can conceal unmet needs and exclude asynchronous help.",
+            "test": "Count offered, booked, and mutually confirmed slots from explicit submissions; collect a voluntary provider burden response. Treat the changed mechanism as unvalidated."
+          }
+        ],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Assumes enough complementary expertise; capacity rather than audience drives value."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 4,
+            "reason": "Small workflow, but private booking and infrastructure privacy need verification."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 5,
+            "reason": "A specific buyer and completed exchanges create a bounded test."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 4,
+            "reason": "Less public exposure, although volunteering can become another expectation."
+          }
+        ],
+        "reasoning": "Tests practical assistance against the possibility that users want no additional social obligations. Capacity-first matching is a hypothesis, not an improvement demonstrated over the parent.\n\nTwenty-person utility: Assumes enough complementary expertise; capacity rather than audience drives value.\nEight-week delivery confidence: Small workflow, but private booking and infrastructure privacy need verification.\nPaid pilot decisiveness: A specific buyer and completed exchanges create a bounded test.\nRelief from social-media burdens: Less public exposure, although volunteering can become another expectation.",
+        "status": "mutate",
+        "id": "35260064-13ce-4810-a411-74aa334968f7",
+        "generation": 2,
+        "similarity": 0.06896551724137931,
+        "selection": 2.594827586206897,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 4,
+          "Paid pilot decisiveness": 5,
+          "Relief from social-media burdens": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Private Promise Cycle",
+        "thesis": "A small explicit obligation may be desirable when it purchases support rather than an audience.",
+        "mechanism": "Twenty participants form ten manually matched pairs around one chosen nonclinical habit. Each submits a commitment, two weekly check-ins, and optional partner acknowledgment. No streaks or rankings. Each pays $10 for two weeks. Stop if fewer than six pairs complete both weekly cycles or fewer than ten participants request another paid cycle. Also offer an actual $10 next-cycle purchase; distinguish purchases from requests.",
+        "assumptions": [
+          "Participants value mutual witnessing rather than merely responding to researcher attention.",
+          "Paired obligations remain supportive when one member misses a check-in."
+        ],
+        "advantages": [
+          "Value can arise in a single pair.",
+          "Individual payment avoids organizer-subsidy ambiguity."
+        ],
+        "vulnerabilities": [
+          "One dropout harms another participant.",
+          "Courtesy check-ins can resemble success without helping."
+        ],
+        "dependencies": [
+          "20 willing paying participants around one habit",
+          "Private pair pages and a manual rematching policy"
+        ],
+        "traits": [
+          "Dyadic support",
+          "Explicit commitment"
+        ],
+        "parents": [
+          "425bd1a7-f1ea-4a7f-ad50-98ef5539bd34"
+        ],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Participants buy cycles directly."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Pair-scale operation is plausible; supportive effects and matching quality are untested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Forms and pair permissions suffice; matching remains manual."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Only volunteered commitments and check-ins are intended; infrastructure telemetry has not been audited."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 5,
+            "reason": "Assumes compatible pairs; no broader inventory or local density is needed."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Very narrow software scope with bounded manual pairing."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 4,
+            "reason": "Completion and purchases are explicit, but two weeks cannot establish habit improvement."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 3,
+            "reason": "Eliminates public performance but deliberately retains obligation."
+          }
+        ],
+        "reasoning": "Retains the parent mechanism. Strong workflow completion would not establish that users feel better; actual continuation purchases and voluntary burden feedback challenge that interpretation.\n\nTwenty-person utility: Assumes compatible pairs; no broader inventory or local density is needed.\nEight-week delivery confidence: Very narrow software scope with bounded manual pairing.\nPaid pilot decisiveness: Completion and purchases are explicit, but two weeks cannot establish habit improvement.\nRelief from social-media burdens: Eliminates public performance but deliberately retains obligation.",
+        "status": "survive",
+        "id": "366a2a1f-7884-41f6-9dec-2aa0eeb9a312",
+        "generation": 2,
+        "similarity": 0.06060606060606061,
+        "selection": 2.7954545454545454,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 5,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 4,
+          "Relief from social-media burdens": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Two Sundays",
+        "thesis": "Some avoiders still want relationship updates; productivity tools may solve the wrong problem for them.",
+        "mechanism": "Twenty existing friends may submit one short update each week. A private finite packet appears on Sunday, with private replies and no public scores. Ten members prepay $8 each for the two-week group pilot. Collect optional deliberate connection receipts, never reading telemetry. Stop if fewer than eight members contribute in both weeks or fewer than six submit positive receipts. Ask payers whether they would instead use an ordinary group email, and offer the same-price next cycle.",
+        "assumptions": [
+          "Existing friends want to write updates without public performance.",
+          "A bounded packet adds enough value beyond email to justify subsidizing friends."
+        ],
+        "advantages": [
+          "Preserves social expression rather than replacing it with tasks.",
+          "No concurrency or locality requirement."
+        ],
+        "vulnerabilities": [
+          "Two editions provide weak evidence of sustained demand.",
+          "A free email routine could deliver the same benefit."
+        ],
+        "dependencies": [
+          "An intact 20-person friendship group",
+          "Private publishing and reply permissions"
+        ],
+        "traits": [
+          "Slow publishing",
+          "Finite consumption"
+        ],
+        "parents": [
+          "8b3bf84c-74a5-415d-ae05-8f32500b5ee7"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Ten voluntary payments fund access for the group."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Existing relationships supply relevance, but participation and added value remain unknown."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Two scheduled editions and private notes require no recommendation or discovery system."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "No opens, reads, or clicks will be measured; delivery and hosting providers still need review."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Assumes existing friends find each other's updates relevant."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Finite publishing is technically narrow."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 2,
+            "reason": "Subsidies and two editions make courtesy participation difficult to distinguish from demand."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 4,
+            "reason": "Finite consumption helps, but writing can still feel performative."
+          }
+        ],
+        "reasoning": "Weakened by substitution risk, not eliminated: it independently tests whether the actual need is keeping up with friends rather than coordinating useful work.\n\nTwenty-person utility: Assumes existing friends find each other's updates relevant.\nEight-week delivery confidence: Finite publishing is technically narrow.\nPaid pilot decisiveness: Subsidies and two editions make courtesy participation difficult to distinguish from demand.\nRelief from social-media burdens: Finite consumption helps, but writing can still feel performative.",
+        "status": "weaken",
+        "id": "022b0907-dcdb-4802-8cdf-65d930eb74ad",
+        "generation": 2,
+        "similarity": 0.07142857142857142,
+        "selection": 2.0357142857142856,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 2,
+          "Relief from social-media burdens": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Deadline Commons",
+        "thesis": "A network can succeed by becoming unnecessary after a shared result.",
+        "mechanism": "Twenty people join one two-week neighborhood cleanup project with explicit roles, milestones, and a closing date. An organizer prepays $200 and defines the deliverable before launch. Members deliberately submit task completions. The workspace closes on day 14 with user-requested export and disclosed deletion. Stop if the agreed deliverable is missed or the organizer reports no coordination improvement over its previous method. The organizer manually records coordination time and chasing messages for comparison with its previous comparable event.",
+        "assumptions": [
+          "A recurring organizer experiences coordination pain not already solved by a checklist.",
+          "Users value closure despite the loss of persistent community space."
+        ],
+        "advantages": [
+          "Successful exit is an intended outcome.",
+          "A real deliverable prevents engagement from becoming the objective."
+        ],
+        "vulnerabilities": [
+          "Weather or attendance can determine project success independently of the product.",
+          "An energetic organizer may explain all apparent value."
+        ],
+        "dependencies": [
+          "An organizer with a comparable previous event",
+          "Role board, explicit completion forms, and tested export/deletion"
+        ],
+        "traits": [
+          "Intentional dissolution",
+          "Outcome over retention"
+        ],
+        "parents": [
+          "176bf818-1009-41fa-889e-60156f167585"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "A workspace fee is the only revenue."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Task fit and coordination savings, not membership scale, remain to be tested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "A fixed task workflow is small; backup retention and deletion tests are included in scope."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Task updates and organizer tallies are explicit; infrastructure logging and backup behavior require verification."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Assumes a project appropriately sized for 20 people."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 4,
+            "reason": "Simple coordination software, with nontrivial deletion obligations."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 4,
+            "reason": "Payment and closure are clear; causal attribution remains weak."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "Participation ends rather than becoming a retention target."
+          }
+        ],
+        "reasoning": "Preserves an independent objection to the premise: a persistent social network might be the wrong product. Compare against the organizer's existing method, not against doing nothing.\n\nTwenty-person utility: Assumes a project appropriately sized for 20 people.\nEight-week delivery confidence: Simple coordination software, with nontrivial deletion obligations.\nPaid pilot decisiveness: Payment and closure are clear; causal attribution remains weak.\nRelief from social-media burdens: Participation ends rather than becoming a retention target.",
+        "status": "survive",
+        "id": "4052eed8-e37c-4fe4-8285-a121c3c91f93",
+        "generation": 2,
+        "similarity": 0.03125,
+        "selection": 3.5,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 4,
+          "Paid pilot decisiveness": 4,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Standing Walk Tables",
+        "thesis": "Predictable offline appointments may replace expensive personalized social curation.",
+        "mechanism": "Publish four fixed weekly public-place walks, each capped at five adults. Twenty local participants select a recurring slot before paying $15 each for two weeks; reject unsupported schedules rather than custom-match them. A consenting participant in each group receives a simple convening checklist; founders do not attend routinely. Participants explicitly confirm attendance afterward. Stop if fewer than 12 report attending once, fewer than eight report attending both weeks, or founder coordination exceeds six self-recorded hours over the pilot.",
+        "assumptions": [
+          "Enough people accept fixed slots rather than individualized scheduling.",
+          "Peer conveners can create a welcoming meeting without a professional host."
+        ],
+        "advantages": [
+          "Tests whether offline contact is the real product.",
+          "Bounds concierge labor instead of hiding it."
+        ],
+        "vulnerabilities": [
+          "Peer conveners may cancel or perform substantial unpaid labor.",
+          "Fixed schedules exclude otherwise interested users."
+        ],
+        "dependencies": [
+          "20 local paying adults with compatible slots",
+          "Four willing conveners, public routes, and conduct/cancellation procedures"
+        ],
+        "traits": [
+          "Offline-first",
+          "Concierge validation",
+          "Fixed-slot self-selection"
+        ],
+        "parents": [
+          "221003bc-d39f-4e3c-a584-f6e982b6d389"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Participant fees only; no venue sponsorship or commissions."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Four groups are structurally possible, but slot compatibility and peer reliability are untested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Slot selection and confirmations are small; no routing, recommendation engine, or custom matching."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "No location sensing or calendar import; registration and payment infrastructure need telemetry review."
+          }
+        ],
+        "changes": [
+          {
+            "parentId": "221003bc-d39f-4e3c-a584-f6e982b6d389",
+            "weakness": "Personalized scheduling and founder hosting could make an attractive pilot operationally unsustainable.",
+            "before": "Twenty local adults deliberately submit availability and activity preferences. A human host arranges four five-person walks or café meetings each week; the website only handles choices and confirmations. Pilot: participants pay $15 each for two weeks, excluding personal food costs. Attendees voluntarily confirm attendance afterward. Stop if fewer than 12 attend once or fewer than eight choose a second meeting.",
+            "after": "Publish four fixed weekly public-place walks, each capped at five adults. Twenty local participants select a recurring slot before paying $15 each for two weeks; reject unsupported schedules rather than custom-match them. A consenting participant in each group receives a simple convening checklist; founders do not attend routinely. Participants explicitly confirm attendance afterward. Stop if fewer than 12 report attending once, fewer than eight report attending both weeks, or founder coordination exceeds six self-recorded hours over the pilot.",
+            "tradeoff": "Reduces personalized service while transferring responsibility to peers and narrowing accessible schedules.",
+            "test": "Record explicit bookings, attendance submissions, founder labor, and voluntary convener labor reports; ask conveners whether they would repeat without compensation."
+          }
+        ],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 3,
+            "reason": "Fixed slots could fragment even a willing local cohort."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "The interface is minimal; human reliability is the main uncertainty."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 5,
+            "reason": "Upfront payments, repeated attendance, and a labor ceiling expose distinct failure modes."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "The digital product exists only to arrange leaving it."
+          }
+        ],
+        "reasoning": "Tests a materially different delivery mechanism, not a proven cost improvement. Founder time saved is irrelevant if unwilling volunteers absorb the same burden.\n\nTwenty-person utility: Fixed slots could fragment even a willing local cohort.\nEight-week delivery confidence: The interface is minimal; human reliability is the main uncertainty.\nPaid pilot decisiveness: Upfront payments, repeated attendance, and a labor ceiling expose distinct failure modes.\nRelief from social-media burdens: The digital product exists only to arrange leaving it.",
+        "status": "mutate",
+        "id": "0fea0c3d-0c9f-4c77-8ae1-f3a7c479cfa7",
+        "generation": 2,
+        "similarity": 0.07142857142857142,
+        "selection": 2.7857142857142856,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 3,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 5,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Declared Company",
+        "thesis": "People may pay for low-disclosure company without conversation, accountability, or content.",
+        "mechanism": "Twenty remote workers reserve fixed 45-minute silent sessions. Each deliberately checks in, sees only chosen names of checked-in members, and may submit a completion receipt. No cameras, microphones, chat, or activity detection. Ten members prepay $12 each for two weeks. Stop if fewer than eight members submit receipts for three sessions or fewer than six explicitly report that company was worth paying for. Ask receipt submitters whether they experienced company or merely used a timer; offer payers another $12 cycle.",
+        "assumptions": [
+          "Declared presence feels socially meaningful without verification.",
+          "Enough participants share the published session times."
+        ],
+        "advantages": [
+          "Minimal disclosure and no conversational obligation.",
+          "Independent of friendship, practical exchange, and offline proximity."
+        ],
+        "vulnerabilities": [
+          "Displayed names may feel artificial.",
+          "Receipts cannot establish continuous attendance and must not be described as doing so."
+        ],
+        "dependencies": [
+          "20 remote workers with overlapping hours",
+          "Reservation, explicit check-in, and receipt forms"
+        ],
+        "traits": [
+          "Ambient companionship",
+          "Low-disclosure presence"
+        ],
+        "parents": [
+          "9caa34d1-375a-4307-ac87-704fe38dda66"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Member fees alone fund the pilot."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Concurrency and perceived companionship remain unresolved."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "A fixed schedule and deliberate presence submissions avoid realtime media infrastructure."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Presence is never inferred; server, hosting, and payment telemetry still need auditing."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 3,
+            "reason": "Assumes enough simultaneous participation to feel accompanied."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Very small interface without sensing or media systems."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 3,
+            "reason": "Submitted receipts are observable, but company versus timer value remains ambiguous."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "No publishing, conversation, visible performance, or surveillance."
+          }
+        ],
+        "reasoning": "Retain for another test because its core assumption differs from the higher-scoring coordination branches. Do not add surveillance to resolve uncertain attendance.\n\nTwenty-person utility: Assumes enough simultaneous participation to feel accompanied.\nEight-week delivery confidence: Very small interface without sensing or media systems.\nPaid pilot decisiveness: Submitted receipts are observable, but company versus timer value remains ambiguous.\nRelief from social-media burdens: No publishing, conversation, visible performance, or surveillance.",
+        "status": "survive",
+        "id": "51eb87e4-3ced-48cb-b21b-6e34c30a1b61",
+        "generation": 2,
+        "similarity": 0.07142857142857142,
+        "selection": 2.2857142857142856,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 3,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 3,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Bounded Help Desk",
+        "thesis": "A small trusted network can sell access to useful help, provided participation does not become coerced generosity.",
+        "mechanism": "Twenty freelancers voluntarily publish a narrow topic and at most one 20-minute help slot. Members privately book; both parties explicitly confirm completion. No public requests, scores, or messaging. One group organizer prepays $100 for two weeks. Stop if fewer than six sessions are mutually confirmed, fewer than four members provide help, or more than two providers report unwanted obligation. Offer the organizer another $100 cycle; do not expand without a purchase.",
+        "assumptions": [
+          "Twenty members have complementary needs and expertise.",
+          "The organizer values coordination enough to pay without pressuring providers."
+        ],
+        "advantages": [
+          "Bounded supply makes the obligation visible before booking.",
+          "Mutual confirmations are stronger usage evidence than page visits."
+        ],
+        "vulnerabilities": [
+          "Low reported burden may reflect reluctance to criticize the organizer.",
+          "$100 leaves little room for recruitment, support, and paid founder labor.",
+          "An existing booking form may be an adequate substitute."
+        ],
+        "dependencies": [
+          "A paying freelancer-group organizer and 20 independently consenting members",
+          "Private offers, reservations, completion forms, and shared privacy gate"
+        ],
+        "traits": [
+          "Supply-first matching",
+          "Bounded participation",
+          "Private assistance"
+        ],
+        "parents": [
+          "35260064-13ce-4810-a411-74aa334968f7"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Organizer fees are the sole planned revenue."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Expertise-demand overlap within the fixed cohort is untested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "The scoped MVP contains forms, private permissions, reservations, and explicit confirmations."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Deliberate submissions are specified, but the shared infrastructure and payment audit has not occurred."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Assumes complementary expertise rather than audience growth."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 4,
+            "reason": "Narrow workflow; private access and telemetry controls still need verification."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 4,
+            "reason": "Clear payment and exchange thresholds; organizer subsidy can mask member indifference."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 4,
+            "reason": "Removes broadcasting but could preserve social debt."
+          }
+        ],
+        "reasoning": "Retains supply-first matching, with a stronger commercial continuation gate. Compare against the organizer's current booking method. Successful unpaid help is not itself evidence of a viable software business.\n\nTwenty-person utility: Assumes complementary expertise rather than audience growth.\nEight-week delivery confidence: Narrow workflow; private access and telemetry controls still need verification.\nPaid pilot decisiveness: Clear payment and exchange thresholds; organizer subsidy can mask member indifference.\nRelief from social-media burdens: Removes broadcasting but could preserve social debt.",
+        "status": "survive",
+        "id": "e4f67430-58ff-4dc4-9570-d12e9c17fcc7",
+        "generation": 3,
+        "similarity": 0.14814814814814814,
+        "selection": 0.44444444444444464,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 4,
+          "Paid pilot decisiveness": 4,
+          "Relief from social-media burdens": 4
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Witnessed Fortnight",
+        "thesis": "Some avoiders want chosen accountability, not freedom from every social obligation.",
+        "mechanism": "Twenty participants pay $10 each for two weeks and form ten manually matched pairs around one nonclinical habit. Each submits a commitment and two check-ins per week; partner acknowledgment is optional. No rankings or streaks. Stop if fewer than six pairs complete both weekly cycles or fewer than ten participants request another paid cycle. Offer an actual $10 renewal and stop expansion if fewer than six purchase. Collect optional private burden feedback and allow exit without an explanation.",
+        "assumptions": [
+          "Partner witnessing adds value beyond a private reminder.",
+          "Participants can decline or exit without guilt being reinforced by the service."
+        ],
+        "advantages": [
+          "Utility can arise in a single pair.",
+          "Individual purchases separate demand from organizer subsidy."
+        ],
+        "vulnerabilities": [
+          "Dropout costs fall partly on the remaining partner.",
+          "Check-in compliance does not establish improved habits.",
+          "Manual matching and rematching may consume the $200 gross revenue."
+        ],
+        "dependencies": [
+          "20 paying participants around one nonclinical habit",
+          "Pair permissions, manual rematching, voluntary burden form, and shared privacy gate"
+        ],
+        "traits": [
+          "Dyadic support",
+          "Explicit commitment",
+          "Individual payment"
+        ],
+        "parents": [
+          "366a2a1f-7884-41f6-9dec-2aa0eeb9a312"
+        ],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Participants purchase cycles directly."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Pair-scale operation is plausible; perceived support and compatibility remain untested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Manual pairing and private forms avoid matching algorithms and chat infrastructure."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Progress is explicitly submitted; infrastructure collection remains subject to the shared launch gate."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 5,
+            "reason": "Assumes ten viable pairs; additional network density is unnecessary."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "The software workflow is especially small."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 4,
+            "reason": "Actual renewal tests demand, but two weeks cannot validate habit outcomes."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 3,
+            "reason": "Privacy removes public performance, not interpersonal pressure."
+          }
+        ],
+        "reasoning": "An unchanged mechanism with tighter measurement. Compare with a private checklist and existing partner messaging; do not describe the pilot as demonstrating behavioral improvement.\n\nTwenty-person utility: Assumes ten viable pairs; additional network density is unnecessary.\nEight-week delivery confidence: The software workflow is especially small.\nPaid pilot decisiveness: Actual renewal tests demand, but two weeks cannot validate habit outcomes.\nRelief from social-media burdens: Privacy removes public performance, not interpersonal pressure.",
+        "status": "survive",
+        "id": "c36da7d4-b2a4-4838-b2db-4835a208f4e0",
+        "generation": 3,
+        "similarity": 0.13793103448275862,
+        "selection": 0.9396551724137931,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 5,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 4,
+          "Relief from social-media burdens": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Friends Without a Feed",
+        "thesis": "Replacing friendship with productivity may solve the wrong problem; finite personal updates deserve an independent test.",
+        "mechanism": "Twenty existing friends may submit one short update weekly. A private Sunday packet permits private replies but has no public scores or reading telemetry. Ten members prepay $8 each for the two-week group pilot. Stop if fewer than eight members contribute in both weeks or fewer than six deliberately submit positive connection receipts. Offer a second $8 cycle and stop expansion if fewer than five original payers purchase; explicitly present ordinary group email as a free alternative.",
+        "assumptions": [
+          "Friends want asynchronous personal expression without a feed.",
+          "Packaging and permissions add value beyond an email routine."
+        ],
+        "advantages": [
+          "Tests relationship maintenance rather than practical coordination.",
+          "No locality or simultaneous attendance requirement."
+        ],
+        "vulnerabilities": [
+          "$80 gross revenue may not cover even modest support.",
+          "Subsidizing friends obscures individual willingness to pay.",
+          "Two editions and courtesy receipts are weak evidence of lasting connection."
+        ],
+        "dependencies": [
+          "One intact friendship group and ten voluntary payers",
+          "Finite publishing, private replies, and shared privacy gate"
+        ],
+        "traits": [
+          "Slow publishing",
+          "Finite consumption",
+          "Personal expression"
+        ],
+        "parents": [
+          "022b0907-dcdb-4802-8cdf-65d930eb74ad"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Voluntary member payments fund the group."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Existing relationships supply possible relevance, not demonstrated utility."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Two editions and private responses require no discovery or recommendation engine."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Reading measurement is excluded; hosting and optional delivery still require audit."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Assumes relevant updates within existing relationships."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Finite publishing is a narrow implementation."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 2,
+            "reason": "Renewal helps, but subsidies and two publishing opportunities limit inference."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 4,
+            "reason": "Consumption ends, although contributing may remain performative."
+          }
+        ],
+        "reasoning": "Weakened by economics and substitution risk, not a known constraint violation. Preserve because friendship maintenance depends on different assumptions from task completion and accountability.\n\nTwenty-person utility: Assumes relevant updates within existing relationships.\nEight-week delivery confidence: Finite publishing is a narrow implementation.\nPaid pilot decisiveness: Renewal helps, but subsidies and two publishing opportunities limit inference.\nRelief from social-media burdens: Consumption ends, although contributing may remain performative.",
+        "status": "die",
+        "id": "173cf9cd-dd94-42e0-a41e-768c8d812006",
+        "generation": 3,
+        "similarity": 0.12,
+        "selection": 0.8700000000000001,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 2,
+          "Relief from social-media burdens": 4
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      },
+      {
+        "outcome": null,
+        "name": "Decide and Dissolve",
+        "thesis": "A temporary network may earn payment by converting disagreement into authorized commitments, then closing.",
+        "mechanism": "A 20-member neighborhood association pays $200 for a two-week workspace to choose and authorize one cleanup plan. Before payment, it records decision authority, quorum, and a feasible budget. Members submit proposals, one response each, and a final position; the organizer publishes the selected plan and dissent summary. Volunteers explicitly accept bounded roles. Close on day 14 with user-requested export and disclosed deletion. Stop if fewer than 14 final positions are submitted, the agreed rules produce no authorized plan, or fewer than four members accept roles covering the plan's essential tasks. Do not expand unless the organizer purchases another $200 decision cycle.",
+        "assumptions": [
+          "The costly bottleneck is reaching legitimate commitments rather than tracking tasks.",
+          "The association has genuine authority and a second decision worth purchasing."
+        ],
+        "advantages": [
+          "Salvages consequential deliberation from the inactive Decision Table branch.",
+          "Removes weather-dependent event execution from the software's primary success gate.",
+          "Intentional closure remains part of the promise."
+        ],
+        "vulnerabilities": [
+          "Quorum can legitimize a decision without resolving conflict.",
+          "Facilitation can make $200 economically inadequate.",
+          "A poll plus spreadsheet may perform equally well."
+        ],
+        "dependencies": [
+          "A legitimate association with 20 consenting participants and agreed decision rules",
+          "Proposal-response-vote workflow, role acceptance, human summary, tested deletion, and shared privacy gate"
+        ],
+        "traits": [
+          "Intentional dissolution",
+          "Deliberation",
+          "Consequential closure",
+          "Bounded commitments"
+        ],
+        "parents": [
+          "4052eed8-e37c-4fe4-8285-a121c3c91f93",
+          "593d452f-6481-47e7-9b2d-3ae5e43e47ce"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "The association pays per temporary decision cycle."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Decision legitimacy and commitment quality, not audience size, determine utility."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "One fixed workflow and human summaries fit the scope; secret ballots and general project management are excluded."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Only submitted positions and commitments are intended; infrastructure behavior has not been verified."
+          }
+        ],
+        "changes": [
+          {
+            "parentId": "4052eed8-e37c-4fe4-8285-a121c3c91f93",
+            "weakness": "Cleanup execution is heavily confounded by weather and attendance, while task tracking may not address the true coordination bottleneck.",
+            "before": "Twenty people join one two-week neighborhood cleanup project with explicit roles, milestones, and a closing date. An organizer prepays $200 and defines the deliverable before launch. Members deliberately submit task completions. The workspace closes on day 14 with user-requested export and disclosed deletion. Stop if the agreed deliverable is missed or the organizer reports no coordination improvement over its previous method. The organizer manually records coordination time and chasing messages for comparison with its previous comparable event.",
+            "after": "A 20-member neighborhood association pays $200 for a two-week workspace to choose and authorize one cleanup plan. Before payment, it records decision authority, quorum, and a feasible budget. Members submit proposals, one response each, and a final position; the organizer publishes the selected plan and dissent summary. Volunteers explicitly accept bounded roles. Close on day 14 with user-requested export and disclosed deletion. Stop if fewer than 14 final positions are submitted, the agreed rules produce no authorized plan, or fewer than four members accept roles covering the plan's essential tasks. Do not expand unless the organizer purchases another $200 decision cycle.",
+            "tradeoff": "Tests authorized coordination more directly but no longer tests completed neighborhood improvement.",
+            "test": "Compare submitted positions, accepted essential roles, organizer-recorded chasing time, and actual renewal with the association's previous decision method; collect voluntary dissent feedback."
+          },
+          {
+            "parentId": "593d452f-6481-47e7-9b2d-3ae5e43e47ce",
+            "weakness": "A vote and actionable result can still leave all implementation labor to the organizer.",
+            "before": "A 20-member club submits proposals on one real decision. Members provide one reasoned response, revise proposals once, and cast an explicit final vote. The organizer publishes the decision and dissent summary. Pilot: the club pays $150 for two weeks. Stop if fewer than 14 members submit a final position or the organizer cannot act on the result.",
+            "after": "A 20-member neighborhood association pays $200 for a two-week workspace to choose and authorize one cleanup plan. Before payment, it records decision authority, quorum, and a feasible budget. Members submit proposals, one response each, and a final position; the organizer publishes the selected plan and dissent summary. Volunteers explicitly accept bounded roles. Close on day 14 with user-requested export and disclosed deletion. Stop if fewer than 14 final positions are submitted, the agreed rules produce no authorized plan, or fewer than four members accept roles covering the plan's essential tasks. Do not expand unless the organizer purchases another $200 decision cycle.",
+            "tradeoff": "Adds an execution-readiness gate and automatic closure, but raises social-obligation risk and implementation scope.",
+            "test": "Check whether at least four distinct volunteers freely accept the essential roles; privately ask whether the organizer pressured acceptance. Treat this merge as unvalidated."
+          }
+        ],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Assumes a legitimate, appropriately sized decision-making group."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 4,
+            "reason": "Fixed stages remain manageable; access control and deletion add work."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 4,
+            "reason": "Payment, decision, commitments, and renewal are observable; realized project benefit is not."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 4,
+            "reason": "The workspace closes, but consequential disagreement can still be stressful."
+          }
+        ],
+        "reasoning": "Challenges whether a persistent social network is needed at all. The merge hypothesizes that governance plus voluntary commitments addresses a different bottleneck from task tracking; it is not a measured improvement.\n\nTwenty-person utility: Assumes a legitimate, appropriately sized decision-making group.\nEight-week delivery confidence: Fixed stages remain manageable; access control and deletion add work.\nPaid pilot decisiveness: Payment, decision, commitments, and renewal are observable; realized project benefit is not.\nRelief from social-media burdens: The workspace closes, but consequential disagreement can still be stressful.",
+        "status": "merge",
+        "id": "9796b5a3-27fb-4256-be1f-37ac108d80bc",
+        "generation": 3,
+        "similarity": 0.06896551724137931,
+        "selection": 2.344827586206897,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 4,
+          "Paid pilot decisiveness": 4,
+          "Relief from social-media burdens": 4
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Leave-Screen Walk Club",
+        "thesis": "The desired product may be dependable offline company, with software limited to arranging it.",
+        "mechanism": "Publish four fixed weekly public-place walks capped at five adults each. Twenty local participants select a recurring slot and pay $15 each for two weeks. A freely consenting participant convenes each group using a checklist; founders do not routinely attend. Participants deliberately report attendance. Stop if fewer than 12 report attending once, fewer than eight report both weeks, founder coordination exceeds six self-recorded hours, or any group lacks a willing convener for week two. Offer another $15 cycle and stop expansion if fewer than eight purchase.",
+        "assumptions": [
+          "A local cohort accepts the same four schedules.",
+          "Convening is genuinely light and voluntary rather than hidden unpaid hosting."
+        ],
+        "advantages": [
+          "Repeat attendance tests offline demand without online engagement metrics.",
+          "Fixed slots constrain personalized scheduling labor."
+        ],
+        "vulnerabilities": [
+          "$300 gross revenue may disappear when founder and convener labor are priced.",
+          "Fixed routes and schedules can exclude interested participants.",
+          "Safety incidents and cancellations require human response."
+        ],
+        "dependencies": [
+          "20 local paying adults and four independently willing conveners",
+          "Public routes, conduct and cancellation procedures, attendance forms, and shared privacy gate"
+        ],
+        "traits": [
+          "Offline-first",
+          "Fixed-slot self-selection",
+          "Bounded digital interaction"
+        ],
+        "parents": [
+          "0fea0c3d-0c9f-4c77-8ae1-f3a7c479cfa7"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Participant fees only; no venue commissions or sponsorship."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Local schedule compatibility and reliable peer convening remain untested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Slot booking and confirmations are small; custom matching and founder-led events are excluded."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "No location sensing is planned; registration and payment telemetry still require review."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 3,
+            "reason": "Assumes enough compatible schedules within one locality."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Minimal software; operational reliability is the larger uncertainty."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 5,
+            "reason": "Individual payment, repeat attendance reports, renewal, and labor ceilings expose distinct failures."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "Digital use ends at arranging in-person contact."
+          }
+        ],
+        "reasoning": "Retains peer-convened fixed slots. Test against self-organized free walks. Founder time savings do not count as economic success if unwilling volunteers absorb the work.\n\nTwenty-person utility: Assumes enough compatible schedules within one locality.\nEight-week delivery confidence: Minimal software; operational reliability is the larger uncertainty.\nPaid pilot decisiveness: Individual payment, repeat attendance reports, renewal, and labor ceilings expose distinct failures.\nRelief from social-media burdens: Digital use ends at arranging in-person contact.",
+        "status": "survive",
+        "id": "96fe030b-7eb5-4cc8-b779-81cbb7457392",
+        "generation": 3,
+        "similarity": 0.06896551724137931,
+        "selection": 2.844827586206897,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 3,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 5,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Company Without Proof",
+        "thesis": "Declared co-presence may be worth paying for even without conversation, accountability, or verified activity.",
+        "mechanism": "Twenty remote workers reserve fixed 45-minute silent sessions. Members explicitly check in, see chosen names of checked-in members, and optionally submit completion receipts. No cameras, microphones, chat, or activity detection. Ten members prepay $12 each for two weeks. Stop if fewer than eight members submit receipts for three sessions or fewer than six explicitly report company worth paying for. Offer another $12 cycle alongside a free solo timer and stop expansion if fewer than five original payers purchase the company option.",
+        "assumptions": [
+          "Declared presence adds value beyond a timer without requiring surveillance.",
+          "Twenty members share enough session times to avoid empty rooms."
+        ],
+        "advantages": [
+          "Tests companionship independently of friendship, local proximity, and useful exchange.",
+          "No requirement to disclose work content or perform socially."
+        ],
+        "vulnerabilities": [
+          "Names may feel artificial or merely decorative.",
+          "Receipts establish submissions, not continuous attendance.",
+          "$120 gross revenue offers little allowance for support or acquisition."
+        ],
+        "dependencies": [
+          "20 remote workers with overlapping hours and ten payers",
+          "Reservations, explicit presence forms, receipt forms, and shared privacy gate"
+        ],
+        "traits": [
+          "Ambient companionship",
+          "Low-disclosure presence",
+          "No activity verification"
+        ],
+        "parents": [
+          "51eb87e4-3ced-48cb-b21b-6e34c30a1b61"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Member cycle fees are the only planned revenue."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Concurrency and perceived companionship have not been established."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Explicit check-ins avoid media infrastructure and automated presence detection."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "The application avoids sensing; shared infrastructure and payment behavior remain unaudited."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 3,
+            "reason": "Assumes adequate simultaneous participation."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Reservations and deliberate submissions form a small implementation."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 3,
+            "reason": "Paid choice against a free timer helps, but self-selection and subsidies limit attribution."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "Neither content production nor verified performance is required."
+          }
+        ],
+        "reasoning": "Preserve this uncertain independent branch. The timer comparison challenges whether any network is necessary; uncertain presence must not be resolved by adding passive sensing.\n\nTwenty-person utility: Assumes adequate simultaneous participation.\nEight-week delivery confidence: Reservations and deliberate submissions form a small implementation.\nPaid pilot decisiveness: Paid choice against a free timer helps, but self-selection and subsidies limit attribution.\nRelief from social-media burdens: Neither content production nor verified performance is required.",
+        "status": "die",
+        "id": "3f3b750b-bc37-426e-a377-69e0cc35d36c",
+        "generation": 3,
+        "similarity": 0.14814814814814814,
+        "selection": 0.44444444444444464,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 3,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 3,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Private Help Reservations",
+        "thesis": "People who reject social publishing may still value a private route to bounded, practical assistance.",
+        "mechanism": "Twenty freelancers voluntarily publish a narrow topic and at most one 20-minute help slot. Members privately book; both parties explicitly confirm completion. No public requests, scores, or messaging. One group organizer prepays $100 for two weeks. Stop if fewer than six sessions are mutually confirmed, fewer than four members provide help, or more than two providers report unwanted obligation. Offer the organizer another $100 cycle; do not expand without a purchase.",
+        "assumptions": [
+          "The fixed cohort contains timely expertise-demand matches.",
+          "An organizer buys coordination rather than access to unpaid member labor."
+        ],
+        "advantages": [
+          "Explicit capacity limits exposure to open-ended requests.",
+          "Mutual completion submissions provide observable exchange evidence."
+        ],
+        "vulnerabilities": [
+          "Organizer pressure can contaminate participation and burden feedback.",
+          "A free booking form may be sufficient.",
+          "The $100 fee leaves little room for service labor."
+        ],
+        "dependencies": [
+          "One prepaid organizer and 20 independently consenting freelancers",
+          "Private reservations and completion forms",
+          "Population-wide privacy and labor gates"
+        ],
+        "traits": [
+          "Supply-first matching",
+          "Private assistance",
+          "Bounded participation"
+        ],
+        "parents": [
+          "e4f67430-58ff-4dc4-9570-d12e9c17fcc7"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Only organizer cycle fees are planned."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Sufficient expertise-demand overlap has not been demonstrated."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Forms, permissions, reservations, and confirmations constitute a bounded MVP."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Deliberate submissions are specified; infrastructure and payment collection remain unaudited."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Assumes complementary expertise within an existing trusted group."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 4,
+            "reason": "Small workflow, conditional on privacy-compatible infrastructure."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 4,
+            "reason": "Completion and renewal gates are explicit; organizer subsidy limits inference."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 4,
+            "reason": "Removes broadcasting, but generosity can become social debt."
+          }
+        ],
+        "reasoning": "Retain unchanged as the practical-exchange comparator. Ask the organizer to document its previous booking method and coordination labor. Successful help without paid renewal supports community assistance, not necessarily a software business.\n\nTwenty-person utility: Assumes complementary expertise within an existing trusted group.\nEight-week delivery confidence: Small workflow, conditional on privacy-compatible infrastructure.\nPaid pilot decisiveness: Completion and renewal gates are explicit; organizer subsidy limits inference.\nRelief from social-media burdens: Removes broadcasting, but generosity can become social debt.",
+        "status": "die",
+        "id": "6e94c295-796e-490c-a766-7a1517295bdd",
+        "generation": 4,
+        "similarity": 0.05263157894736842,
+        "selection": 3.5789473684210527,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 4,
+          "Paid pilot decisiveness": 4,
+          "Relief from social-media burdens": 4
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      },
+      {
+        "outcome": null,
+        "name": "Chosen Accountability Pairs",
+        "thesis": "A deliberately chosen interpersonal obligation may be valuable rather than something the product must eliminate.",
+        "mechanism": "Twenty participants pay $10 each for two weeks and form ten manually matched pairs around one nonclinical habit. Each submits a commitment and two check-ins per week; partner acknowledgment is optional. No rankings or streaks. Stop if fewer than six pairs complete both weekly cycles or fewer than ten participants request another paid cycle. Offer an actual $10 renewal and stop expansion if fewer than six purchase. Collect optional private burden feedback and allow exit without an explanation.",
+        "assumptions": [
+          "Witnessing contributes something beyond a checklist or private reminder.",
+          "Missed check-ins do not turn support into guilt."
+        ],
+        "advantages": [
+          "Individual payment avoids organizer-subsidy ambiguity.",
+          "Utility does not require a large network."
+        ],
+        "vulnerabilities": [
+          "Partner dropout creates an asymmetric cost.",
+          "Check-in compliance is not evidence of improved habits.",
+          "Manual rematching can consume the revenue."
+        ],
+        "dependencies": [
+          "20 paying adults pursuing one nonclinical habit",
+          "Private pair pages and manual rematching",
+          "Population-wide privacy and labor gates"
+        ],
+        "traits": [
+          "Dyadic support",
+          "Explicit commitment",
+          "Individual payment"
+        ],
+        "parents": [
+          "c36da7d4-b2a4-4838-b2db-4835a208f4e0"
+        ],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Participant cycle purchases are the only planned revenue."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Pair-scale operation is feasible, but compatibility and perceived support remain untested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Manual pairing and private submission forms avoid chat and matching infrastructure."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Progress is submitted deliberately; hosting, authentication, and payments still need audit."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 5,
+            "reason": "Assumes compatible pairs; wider network density is unnecessary."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Very narrow application scope with manual operations."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 4,
+            "reason": "Individual renewal is observable, but habit improvement remains outside the pilot's inference."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 3,
+            "reason": "Public performance disappears while interpersonal obligation remains."
+          }
+        ],
+        "reasoning": "Keep this unchanged to challenge the new pooled-session branch: asynchronous continuity may matter more than dropout resilience. Present a free checklist at renewal. Compare voluntary burden reports without interpreting silence as satisfaction.\n\nTwenty-person utility: Assumes compatible pairs; wider network density is unnecessary.\nEight-week delivery confidence: Very narrow application scope with manual operations.\nPaid pilot decisiveness: Individual renewal is observable, but habit improvement remains outside the pilot's inference.\nRelief from social-media burdens: Public performance disappears while interpersonal obligation remains.",
+        "status": "survive",
+        "id": "6fcf1c4d-5b5a-4184-93a6-eb58dbf5af43",
+        "generation": 4,
+        "similarity": 0.05714285714285714,
+        "selection": 3.7928571428571427,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 5,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 4,
+          "Relief from social-media burdens": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Authorized Exit Workspace",
+        "thesis": "A network can sell legitimate collective action with a definite ending, rather than ongoing engagement.",
+        "mechanism": "A 20-member neighborhood association pays $200 for a two-week workspace to choose and authorize one cleanup plan. Before payment, it records decision authority, quorum, and a feasible budget. Members submit proposals, one response each, and a final position; the organizer publishes the selected plan and dissent summary. Volunteers explicitly accept bounded roles. Close on day 14 with user-requested export and disclosed deletion. Stop if fewer than 14 final positions are submitted, the agreed rules produce no authorized plan, or fewer than four members accept roles covering the plan's essential tasks. Do not expand unless the organizer purchases another $200 decision cycle.",
+        "assumptions": [
+          "The association has legitimate authority and a real decision due.",
+          "Deliberation and commitment, not execution logistics, are the bottleneck.",
+          "Another decision justifies a repeat purchase."
+        ],
+        "advantages": [
+          "A consequential result replaces attention metrics.",
+          "Closure limits persistent participation demands."
+        ],
+        "vulnerabilities": [
+          "Formal authorization can coexist with coercion or unresolved dissent.",
+          "Facilitation may dominate software value.",
+          "A successful one-off decision may have no immediate renewal occasion."
+        ],
+        "dependencies": [
+          "One prepaid association with 20 consenting members and agreed rules",
+          "Fixed decision stages, human summary, role acceptance, and deletion",
+          "Population-wide privacy and labor gates"
+        ],
+        "traits": [
+          "Intentional dissolution",
+          "Deliberation",
+          "Consequential closure"
+        ],
+        "parents": [
+          "9796b5a3-27fb-4256-be1f-37ac108d80bc"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "The association pays per workspace."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Decision legitimacy and commitment quality require a real cohort test."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Fixed stages and human summaries fit the scope; secret ballots and general project management are excluded."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Submitted positions are explicit, but infrastructure collection and deletion behavior remain unverified."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Assumes a legitimate decision appropriately sized for the group."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 4,
+            "reason": "A bounded workflow is manageable; permissions and deletion need testing."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 3,
+            "reason": "Authorization is observable, but episodic demand makes immediate renewal a potentially misleading gate."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 4,
+            "reason": "The workspace ends, although consequential disagreement remains demanding."
+          }
+        ],
+        "reasoning": "Weaken on commercial interpretation, not on a known constraint failure. Compare with the association's previous poll-and-spreadsheet process. Record absent renewal occasions separately from refusal to pay; either still blocks expansion under the retained gate.\n\nTwenty-person utility: Assumes a legitimate decision appropriately sized for the group.\nEight-week delivery confidence: A bounded workflow is manageable; permissions and deletion need testing.\nPaid pilot decisiveness: Authorization is observable, but episodic demand makes immediate renewal a potentially misleading gate.\nRelief from social-media burdens: The workspace ends, although consequential disagreement remains demanding.",
+        "status": "weaken",
+        "id": "b4027ea3-0e78-4f4e-a822-1e10920a7875",
+        "generation": 4,
+        "similarity": 0,
+        "selection": 3.75,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 4,
+          "Paid pilot decisiveness": 3,
+          "Relief from social-media burdens": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Recurring Public Walks",
+        "thesis": "Dependable offline company may be the product; the online network should do almost nothing else.",
+        "mechanism": "Publish four fixed weekly public-place walks capped at five adults each. Twenty local participants select a recurring slot and pay $15 each for two weeks. A freely consenting participant convenes each group using a checklist; founders do not routinely attend. Participants deliberately report attendance. Stop if fewer than 12 report attending once, fewer than eight report both weeks, founder coordination exceeds six self-recorded hours, or any group lacks a willing convener for week two. Offer another $15 cycle and stop expansion if fewer than eight purchase.",
+        "assumptions": [
+          "Twenty local adults accept the fixed schedules.",
+          "Convening stays light, safe, and genuinely voluntary."
+        ],
+        "advantages": [
+          "Repeat attendance reports test offline use rather than screen engagement.",
+          "Fixed slots bound scheduling work."
+        ],
+        "vulnerabilities": [
+          "Unpaid conveners can conceal poor economics.",
+          "Weather, accessibility, and cancellations affect participation.",
+          "Members may rationally switch to free self-organized walks."
+        ],
+        "dependencies": [
+          "20 paying local adults and four willing participant-conveners",
+          "Public routes, conduct rules, cancellation and incident procedures",
+          "Population-wide privacy and labor gates"
+        ],
+        "traits": [
+          "Offline-first",
+          "Fixed-slot self-selection",
+          "Bounded digital interaction"
+        ],
+        "parents": [
+          "96fe030b-7eb5-4cc8-b779-81cbb7457392"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Only participant fees are planned; no venue payments or sponsorship."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Schedule overlap and dependable convening have not been established."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Booking and attendance forms are small; custom scheduling and founder hosting are excluded."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "No location sensing is planned; registration and payment infrastructure remain unaudited."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 3,
+            "reason": "Assumes local schedule compatibility within the fixed cohort."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Minimal software, with operational rather than technical uncertainty."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 5,
+            "reason": "Payment, repeat attendance reports, renewal, and a labor ceiling expose distinct failures."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "Digital interaction stops after arranging physical company."
+          }
+        ],
+        "reasoning": "First recruitment test under current judgments, not a validated winner. Ask conveners privately for time spent and willingness to repeat. Compare renewal with an explicitly offered free self-organized walk; free continuation would validate connection more than the paid product.\n\nTwenty-person utility: Assumes local schedule compatibility within the fixed cohort.\nEight-week delivery confidence: Minimal software, with operational rather than technical uncertainty.\nPaid pilot decisiveness: Payment, repeat attendance reports, renewal, and a labor ceiling expose distinct failures.\nRelief from social-media burdens: Digital interaction stops after arranging physical company.",
+        "status": "survive",
+        "id": "98e9d5da-2b73-4270-8b1c-c6da64ed1b69",
+        "generation": 4,
+        "similarity": 0.09090909090909091,
+        "selection": 3.7727272727272725,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 3,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 5,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Silent Commitment Tables",
+        "thesis": "Scheduled group witnessing may supply accountability without making one person responsible for a partner's continuity.",
+        "mechanism": "Twenty remote workers pay $10 each for two weeks and self-select one of four fixed five-person tables offering two 45-minute silent work sessions weekly. At each session, members deliberately submit a brief intention and may submit an end receipt; only chosen names and that session's submissions are visible to table members. No cameras, chat, activity sensing, streaks, or partner chasing. Close each session page afterward. Stop if fewer than 12 members submit intention-and-end receipts for at least three sessions, more than two report unwanted pressure, or founder coordination exceeds four recorded hours. Offer a free solo timer alongside a $10 renewal; stop expansion if fewer than eight purchase.",
+        "assumptions": [
+          "Group witnessing provides value beyond a timer without verified presence.",
+          "Fixed tables tolerate absences better than pairs without feeling impersonal.",
+          "Twenty workers can share four published schedules."
+        ],
+        "advantages": [
+          "Salvages low-disclosure companionship from an eliminated branch.",
+          "No single partner is responsible for another member's continuity.",
+          "Individual payment removes the ambient-company ancestor's subsidy ambiguity."
+        ],
+        "vulnerabilities": [
+          "Scheduling introduces a constraint absent from asynchronous pairs.",
+          "Intentions may reintroduce performance pressure.",
+          "Receipts show submissions, not continuous work or improved productivity."
+        ],
+        "dependencies": [
+          "20 paying remote workers with overlapping hours",
+          "Fixed reservations, table permissions, deliberate submissions, and page closure",
+          "Population-wide privacy and labor gates"
+        ],
+        "traits": [
+          "Pooled witnessing",
+          "Low-disclosure presence",
+          "Explicit commitment",
+          "Individual payment"
+        ],
+        "parents": [
+          "c36da7d4-b2a4-4838-b2db-4835a208f4e0",
+          "3f3b750b-bc37-426e-a377-69e0cc35d36c"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Participants purchase two-week cycles directly."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Table attendance overlap and meaningful witnessing are untested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Reservations and scoped submission pages require no media or presence-detection infrastructure."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "All work and presence records are deliberate submissions; infrastructure still requires audit."
+          }
+        ],
+        "changes": [
+          {
+            "parentId": "c36da7d4-b2a4-4838-b2db-4835a208f4e0",
+            "weakness": "Dyadic continuity makes one member's dropout costly to a specific partner.",
+            "before": "Twenty participants pay $10 each for two weeks and form ten manually matched pairs around one nonclinical habit. Each submits a commitment and two check-ins per week; partner acknowledgment is optional. No rankings or streaks. Stop if fewer than six pairs complete both weekly cycles or fewer than ten participants request another paid cycle. Offer an actual $10 renewal and stop expansion if fewer than six purchase. Collect optional private burden feedback and allow exit without an explanation.",
+            "after": "Twenty remote workers pay $10 each for two weeks and self-select one of four fixed five-person tables offering two 45-minute silent work sessions weekly. At each session, members deliberately submit a brief intention and may submit an end receipt; only chosen names and that session's submissions are visible to table members. No cameras, chat, activity sensing, streaks, or partner chasing. Close each session page afterward. Stop if fewer than 12 members submit intention-and-end receipts for at least three sessions, more than two report unwanted pressure, or founder coordination exceeds four recorded hours. Offer a free solo timer alongside a $10 renewal; stop expansion if fewer than eight purchase.",
+            "tradeoff": "Pools continuity risk but sacrifices asynchronous flexibility and stable one-to-one support.",
+            "test": "Compare completion submissions, rematching or coordination labor, optional burden reports, and paid renewal with the unchanged pair branch. Separately report schedule-related refusals."
+          },
+          {
+            "parentId": "3f3b750b-bc37-426e-a377-69e0cc35d36c",
+            "weakness": "Displayed names may feel decorative, while subsidized access obscures individual demand.",
+            "before": "Twenty remote workers reserve fixed 45-minute silent sessions. Members explicitly check in, see chosen names of checked-in members, and optionally submit completion receipts. No cameras, microphones, chat, or activity detection. Ten members prepay $12 each for two weeks. Stop if fewer than eight members submit receipts for three sessions or fewer than six explicitly report company worth paying for. Offer another $12 cycle alongside a free solo timer and stop expansion if fewer than five original payers purchase the company option.",
+            "after": "Twenty remote workers pay $10 each for two weeks and self-select one of four fixed five-person tables offering two 45-minute silent work sessions weekly. At each session, members deliberately submit a brief intention and may submit an end receipt; only chosen names and that session's submissions are visible to table members. No cameras, chat, activity sensing, streaks, or partner chasing. Close each session page afterward. Stop if fewer than 12 members submit intention-and-end receipts for at least three sessions, more than two report unwanted pressure, or founder coordination exceeds four recorded hours. Offer a free solo timer alongside a $10 renewal; stop expansion if fewer than eight purchase.",
+            "tradeoff": "Adds purposeful witnessing and direct purchases, but increases disclosure and participation burden.",
+            "test": "Offer renewal beside the free timer and collect an optional account of whether intentions, familiar names, or timing supplied value. Do not infer continuous attendance from receipts."
+          }
+        ],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 3,
+            "reason": "Assumes sufficient concurrency; pooled membership does not guarantee occupied sessions."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "A fixed schedule and explicit forms keep software narrow."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 4,
+            "reason": "Individual renewal against a free substitute is clear; the causal contribution of witnessing remains uncertain."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 4,
+            "reason": "Avoids surveillance and partner chasing but adds scheduled commitments."
+          }
+        ],
+        "reasoning": "An untested merge, not a measured improvement. It preserves the eliminated ancestor's no-verification principle while replacing passive company with pooled, session-bounded witnessing. Its concurrency risk differs from the pair branch's dropout risk.\n\nTwenty-person utility: Assumes sufficient concurrency; pooled membership does not guarantee occupied sessions.\nEight-week delivery confidence: A fixed schedule and explicit forms keep software narrow.\nPaid pilot decisiveness: Individual renewal against a free substitute is clear; the causal contribution of witnessing remains uncertain.\nRelief from social-media burdens: Avoids surveillance and partner chasing but adds scheduled commitments.",
+        "status": "die",
+        "id": "36bbdf93-7a38-4df7-851c-460ba03bb496",
+        "generation": 4,
+        "similarity": 0.09090909090909091,
+        "selection": 3.2727272727272725,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 3,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 4,
+          "Relief from social-media burdens": 4
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Asynchronous Witness Circle",
+        "thesis": "Private pair support may survive disruption better than scheduled gatherings, provided accountability does not become guilt.",
+        "mechanism": "Twenty participants pay $10 each for two weeks and form ten manually matched pairs around one nonclinical habit. Each submits a commitment and two check-ins per week; partner acknowledgment is optional. No rankings or streaks. Stop if fewer than six pairs complete both weekly cycles or fewer than ten participants request another paid cycle. Offer an actual $10 renewal and stop expansion if fewer than six purchase. Collect optional private burden feedback and allow exit without an explanation.",
+        "assumptions": [
+          "Participants still want a nonclinical habit commitment during disruption.",
+          "Asynchronous witnessing adds value beyond a free checklist."
+        ],
+        "advantages": [
+          "No locality or simultaneous attendance requirement.",
+          "Individual purchases expose demand without organizer subsidy."
+        ],
+        "vulnerabilities": [
+          "Disrupted routines may amplify guilt and partner dropout.",
+          "Submitted check-ins do not demonstrate habit improvement."
+        ],
+        "dependencies": [
+          "20 consenting paying adults",
+          "Private pair forms and bounded manual rematching",
+          "Shared privacy and labor launch gates"
+        ],
+        "traits": [
+          "Dyadic support",
+          "Asynchronous continuity",
+          "Individual payment"
+        ],
+        "parents": [
+          "6fcf1c4d-5b5a-4184-93a6-eb58dbf5af43"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Participant cycle fees are the sole revenue."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Pair-scale delivery is possible; supportive value under disrupted routines is untested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Manual matching and private forms retain the narrow implementation."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Check-ins are deliberate; infrastructure and payment collection require verification."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Assumes compatible partners retain capacity despite disruption."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Small unchanged workflow, conditional on the privacy gate."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 4,
+            "reason": "Explicit completion and renewal thresholds remain interpretable as demand, not habit efficacy."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 2,
+            "reason": "Crisis-related missed commitments could intensify interpersonal pressure."
+          }
+        ],
+        "reasoning": "Retain the mechanism, but increase uncertainty under the shock. First conditional recruitment choice because it avoids both locality and concurrency. Present a free checklist at renewal; record optional burden feedback without treating silence as approval.\n\nTwenty-person utility: Assumes compatible partners retain capacity despite disruption.\nEight-week delivery confidence: Small unchanged workflow, conditional on the privacy gate.\nPaid pilot decisiveness: Explicit completion and renewal thresholds remain interpretable as demand, not habit efficacy.\nRelief from social-media burdens: Crisis-related missed commitments could intensify interpersonal pressure.",
+        "status": "die",
+        "id": "acf0fba2-eb0e-4b13-9102-1f47df24bc6b",
+        "generation": 5,
+        "similarity": 0.25,
+        "selection": 1.75,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 4,
+          "Relief from social-media burdens": 2
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      },
+      {
+        "outcome": null,
+        "name": "Future Cleanup Decision Room",
+        "thesis": "A finite decision network might remain useful when physical execution is postponed, but only if the decision is still consequential.",
+        "mechanism": "A 20-member neighborhood association pays $200 for a two-week workspace to choose and authorize one cleanup plan. Before payment, it records decision authority, quorum, and a feasible budget. Members submit proposals, one response each, and a final position; the organizer publishes the selected plan and dissent summary. Volunteers explicitly accept bounded roles. Close on day 14 with user-requested export and disclosed deletion. Stop if fewer than 14 final positions are submitted, the agreed rules produce no authorized plan, or fewer than four members accept roles covering the plan's essential tasks. Do not expand unless the organizer purchases another $200 decision cycle.",
+        "assumptions": [
+          "A post-restriction cleanup remains worth authorizing now.",
+          "The association retains a feasible budget and legitimate authority."
+        ],
+        "advantages": [
+          "Authorization need not require an outdoor meeting.",
+          "Closure prevents indefinite crisis discussion."
+        ],
+        "vulnerabilities": [
+          "Changing conditions can make the selected plan obsolete.",
+          "A crisis can concentrate authority and pressure volunteers.",
+          "Renewal may lack a legitimate immediate occasion."
+        ],
+        "dependencies": [
+          "One prepaid association with 20 consenting members",
+          "Reconfirmed feasible budget and decision scope before payment",
+          "Shared privacy and labor launch gates"
+        ],
+        "traits": [
+          "Consequential closure",
+          "Intentional dissolution",
+          "Explicit decision authority"
+        ],
+        "parents": [
+          "b4027ea3-0e78-4f4e-a822-1e10920a7875"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Only association workspace fees are planned."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "An authorized group could benefit, but the shock may remove the relevant decision."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Fixed stages and human summaries exclude general project management and emergency response."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Positions are submitted explicitly; hosting, payments, and deletion remain unaudited."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 3,
+            "reason": "Assumes a meaningful decision survives the disruption."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 4,
+            "reason": "Workflow remains bounded; permissions and deletion require care."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 2,
+            "reason": "Emergency conditions and episodic purchasing weaken interpretation of authorization and renewal."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 3,
+            "reason": "Finite deliberation helps, but consequential disagreement may become more stressful."
+          }
+        ],
+        "reasoning": "Weaken without inventing a constraint failure. Reconfirm the parent's prepayment prerequisites; if the decision or budget disappears, do not launch. Planning is not evidence of completed cleanup or emergency-response capability.\n\nTwenty-person utility: Assumes a meaningful decision survives the disruption.\nEight-week delivery confidence: Workflow remains bounded; permissions and deletion require care.\nPaid pilot decisiveness: Emergency conditions and episodic purchasing weaken interpretation of authorization and renewal.\nRelief from social-media burdens: Finite deliberation helps, but consequential disagreement may become more stressful.",
+        "status": "weaken",
+        "id": "4a3e8e86-e00d-435a-831b-56d1e52b5ccf",
+        "generation": 5,
+        "similarity": 0,
+        "selection": 3,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 3,
+          "Eight-week delivery confidence": 4,
+          "Paid pilot decisiveness": 2,
+          "Relief from social-media burdens": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Outdoor Appointment Stress Control",
+        "thesis": "Offline-first connection has a hard environmental dependency that minimal software cannot remove.",
+        "mechanism": "Publish four fixed weekly public-place walks capped at five adults each. Twenty local participants select a recurring slot and pay $15 each for two weeks. A freely consenting participant convenes each group using a checklist; founders do not routinely attend. Participants deliberately report attendance. Stop if fewer than 12 report attending once, fewer than eight report both weeks, founder coordination exceeds six self-recorded hours, or any group lacks a willing convener for week two. Offer another $15 cycle and stop expansion if fewer than eight purchase.",
+        "assumptions": [
+          "Public outdoor gatherings are available and safe throughout the purchased cycle."
+        ],
+        "advantages": [
+          "Preserves a clear offline outcome rather than substituting screen engagement.",
+          "Its environmental failure is visible before accepting payment."
+        ],
+        "vulnerabilities": [
+          "The shock removes the service's essential delivery setting.",
+          "Indoor or remote substitutions would test a different promise."
+        ],
+        "dependencies": [
+          "Safe public outdoor routes",
+          "20 local paying adults and four willing conveners",
+          "Shared privacy and labor launch gates"
+        ],
+        "traits": [
+          "Offline-first",
+          "Fixed-slot self-selection",
+          "Bounded coordination"
+        ],
+        "parents": [
+          "98e9d5da-2b73-4270-8b1c-c6da64ed1b69"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [
+          "Under the stipulated shock, outdoor gatherings are prohibited for the entire pilot; the purchased walking service cannot be delivered. Eliminate from this launch."
+        ],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Only participant fees are proposed."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Twenty-person utility remains untested; the known failure is unavailable outdoor delivery, not cohort size."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "The booking software remains small despite the operational impossibility."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "No location sensing is planned, but infrastructure privacy is unverified."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 1,
+            "reason": "No walking utility can be delivered under the stipulated restrictions."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Software buildability does not rescue an unavailable physical service."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 1,
+            "reason": "A paid usage test must not launch when delivery is known to be impossible."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "The intended experience avoids screen burdens, but this attraction cannot override the fatal flaw."
+          }
+        ],
+        "reasoning": "Keep the unchanged mechanism as a population stress control, not a survivor recommendation. Do not collect payment. The fatal flaw eliminates this launch regardless of scores; retain its fixed-slot and bounded-labor traits in ancestry for future conditions.\n\nTwenty-person utility: No walking utility can be delivered under the stipulated restrictions.\nEight-week delivery confidence: Software buildability does not rescue an unavailable physical service.\nPaid pilot decisiveness: A paid usage test must not launch when delivery is known to be impossible.\nRelief from social-media burdens: The intended experience avoids screen burdens, but this attraction cannot override the fatal flaw.",
+        "status": "die",
+        "id": "6e3f0c5c-9399-4481-b9cc-c304d3858925",
+        "generation": 5,
+        "similarity": 0,
+        "selection": 3,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 1,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 1,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Rejected for an explicit constraint violation or fatal flaw. Its useful traits remain available."
+      },
+      {
+        "outcome": null,
+        "name": "Finite Friendship Dispatch",
+        "thesis": "Relationship maintenance without tasks or simultaneous attendance deserves another test when physical connection becomes unavailable.",
+        "mechanism": "Twenty existing friends may submit one short update weekly. A private Sunday packet permits private replies but has no public scores or reading telemetry. Ten members prepay $8 each for the two-week group pilot. Stop if fewer than eight members contribute in both weeks or fewer than six deliberately submit positive connection receipts. Offer a second $8 cycle and stop expansion if fewer than five original payers purchase; explicitly present ordinary group email as a free alternative.",
+        "assumptions": [
+          "Friends want finite personal updates during disruption.",
+          "Private packaging adds paid value beyond group email."
+        ],
+        "advantages": [
+          "No physical venue, shared schedule, or useful-task requirement.",
+          "Salvages personal expression from an eliminated ancestor."
+        ],
+        "vulnerabilities": [
+          "Crisis-driven interest may not persist.",
+          "Subsidies and courtesy receipts obscure individual demand.",
+          "Two editions provide little evidence of durable value."
+        ],
+        "dependencies": [
+          "An intact 20-person friendship group and ten voluntary payers",
+          "Private packet and reply permissions",
+          "Shared privacy and labor launch gates"
+        ],
+        "traits": [
+          "Slow publishing",
+          "Finite consumption",
+          "Personal expression"
+        ],
+        "parents": [
+          "173cf9cd-dd94-42e0-a41e-768c8d812006"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Voluntary member fees fund the group."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Existing relationships supply potential relevance, not validated benefit."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Finite publishing and private replies remain a narrow MVP."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Reading telemetry is excluded; delivery and hosting require audit."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 4,
+            "reason": "Assumes friends seek asynchronous connection while gatherings are unavailable."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Small publishing workflow with no discovery system."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 2,
+            "reason": "Free substitution, subsidized access, and temporary demand remain substantial confounds."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 4,
+            "reason": "Consumption ends, although writing personal updates may still feel performative."
+          }
+        ],
+        "reasoning": "Revive the dead ancestor unchanged, not as a claimed improvement. The shock gives its independent asynchronous friendship mechanism a reason for another test. Paid renewal against explicitly offered group email remains mandatory.\n\nTwenty-person utility: Assumes friends seek asynchronous connection while gatherings are unavailable.\nEight-week delivery confidence: Small publishing workflow with no discovery system.\nPaid pilot decisiveness: Free substitution, subsidized access, and temporary demand remain substantial confounds.\nRelief from social-media burdens: Consumption ends, although writing personal updates may still feel performative.",
+        "status": "die",
+        "id": "7cfb6344-d552-41f1-99b4-48483c7fff4d",
+        "generation": 5,
+        "similarity": 0.25,
+        "selection": 1.75,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 4,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 2,
+          "Relief from social-media burdens": 4
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      },
+      {
+        "outcome": null,
+        "name": "Unverified Quiet Sessions",
+        "thesis": "Company without conversation could replace some lost contact, but disrupted schedules may prevent even a small network from feeling occupied.",
+        "mechanism": "Twenty remote workers reserve fixed 45-minute silent sessions. Members explicitly check in, see chosen names of checked-in members, and optionally submit completion receipts. No cameras, microphones, chat, or activity detection. Ten members prepay $12 each for two weeks. Stop if fewer than eight members submit receipts for three sessions or fewer than six explicitly report company worth paying for. Offer another $12 cycle alongside a free solo timer and stop expansion if fewer than five original payers purchase the company option.",
+        "assumptions": [
+          "Declared presence supplies meaningful company without verification.",
+          "Disrupted workers can still overlap at the fixed session times."
+        ],
+        "advantages": [
+          "No content production, partner obligation, or physical proximity.",
+          "Salvages low-disclosure companionship from an eliminated ancestor."
+        ],
+        "vulnerabilities": [
+          "School closures can fragment availability.",
+          "Displayed names may add nothing beyond a timer.",
+          "Receipts do not establish continuous attendance."
+        ],
+        "dependencies": [
+          "20 remote workers with overlapping availability and ten payers",
+          "Reservations and explicit presence forms",
+          "Shared privacy and labor launch gates"
+        ],
+        "traits": [
+          "Ambient companionship",
+          "Low-disclosure presence",
+          "No activity verification"
+        ],
+        "parents": [
+          "3f3b750b-bc37-426e-a377-69e0cc35d36c"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Member cycle fees are the only revenue."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Useful concurrency and perceived companionship remain unresolved."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Reservations and deliberate submissions avoid media and sensing infrastructure."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Presence is explicit, but infrastructure and payment telemetry remain unaudited."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 2,
+            "reason": "Assumes enough schedule overlap despite school and workplace disruption."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "The unchanged application remains technically narrow."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 3,
+            "reason": "Renewal against a free timer tests demand, but subsidies and temporary isolation complicate attribution."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "No publishing, conversation, or verified performance is required."
+          }
+        ],
+        "reasoning": "Restore as an uncertain comparison branch, while weakening its concurrency assumption. Compare its scheduled company with asynchronous pairs and friendship packets. Do not repair uncertain attendance through surveillance.\n\nTwenty-person utility: Assumes enough schedule overlap despite school and workplace disruption.\nEight-week delivery confidence: The unchanged application remains technically narrow.\nPaid pilot decisiveness: Renewal against a free timer tests demand, but subsidies and temporary isolation complicate attribution.\nRelief from social-media burdens: No publishing, conversation, or verified performance is required.",
+        "status": "weaken",
+        "id": "fd8497b5-1fc0-4bfd-afa1-d253e2611a59",
+        "generation": 5,
+        "similarity": 0.03571428571428571,
+        "selection": 3.4642857142857144,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 2,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 3,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ],
+    [
+      {
+        "outcome": {
+          "why": "Tests whether social-media avoiders will pay for finite collective agency rather than ongoing interaction. This is a pilot offer, not a secured customer.",
+          "ancestors": "The project-workspace lineage depended on weather-sensitive execution; the decision lineage risked producing votes without volunteers. Their combination remains unvalidated. The immediate parent was weakened because disruption could remove a consequential decision and immediate renewal occasion, not because a trial demonstrated failure.",
+          "inherited": "Authorized deliberation, explicit volunteer commitments, dissent summaries, and intentional dissolution.",
+          "assumptions": "A legitimate association still has a cleanup plan worth authorizing, a feasible budget, and 20 willing participants. Privacy-compatible infrastructure and affordable facilitation remain unresolved.",
+          "killer": "No meaningful decision or budget blocks launch. Coerced role acceptance, obsolete plans, excessive facilitation, or no repeat purchase can defeat the product even if voting thresholds pass. Privacy audit failure blocks accepting real users.",
+          "experiment": "Approach 10 association organizers over 14 days; stop recruitment if none accepts the $200 offer with 20 independent opt-ins and documented authority, quorum, and budget. Use one minimal workspace for a 14-day, 20-person paid pilot. Stop this version if fewer than 14 submit final positions, no plan is authorized, or fewer than four volunteers accept roles covering essential tasks. Record organizer and founder labor explicitly; stop expansion if founder operation exceeds six hours or the organizer does not purchase another $200 cycle by day 21. Distinguish no renewal occasion from price rejection, but neither permits expansion.",
+          "comparison": "Compared with the first-instinct favor board, this avoids dependence on repeated help matches but introduces governance, facilitation, and episodic purchasing risks. Authorization is not completed cleanup. No improvement has been measured.",
+          "improved": false
+        },
+        "name": "One Decision, Then Close",
+        "thesis": "A temporary network can sell a consequential group decision without demanding a permanent social presence.",
+        "mechanism": "A 20-member neighborhood association pays $200 for a two-week workspace to choose and authorize one cleanup plan. Before payment, it records decision authority, quorum, and a feasible budget. Members submit proposals, one response each, and a final position; the organizer publishes the selected plan and dissent summary. Volunteers explicitly accept bounded roles. Close on day 14 with user-requested export and disclosed deletion. Stop if fewer than 14 final positions are submitted, the agreed rules produce no authorized plan, or fewer than four members accept roles covering the plan's essential tasks. Do not expand unless the organizer purchases another $200 decision cycle.",
+        "assumptions": [
+          "A consequential, feasible decision survives the disruption.",
+          "Authority is legitimate and volunteer consent is independent.",
+          "A fixed workflow adds paid value beyond a poll and spreadsheet."
+        ],
+        "advantages": [
+          "Observable submitted decisions and commitments, not attention metrics.",
+          "No physical gathering is required to authorize a future plan.",
+          "Closure prevents indefinite participation demands."
+        ],
+        "vulnerabilities": [
+          "Authorization may conceal conflict or pressure.",
+          "Conditions may invalidate the plan before execution.",
+          "Human facilitation and episodic demand may undermine economics."
+        ],
+        "dependencies": [
+          "One paying association and 20 consenting members; none is yet secured.",
+          "Prepayment verification of decision scope, authority, quorum, and budget.",
+          "Shared privacy launch gate and explicitly recorded pilot labor.",
+          "Fixed stages and human summaries only; no secret ballots, general project management, or emergency response."
+        ],
+        "traits": [
+          "Consequential closure",
+          "Intentional dissolution",
+          "Explicit decision authority"
+        ],
+        "parents": [
+          "4a3e8e86-e00d-435a-831b-56d1e52b5ccf"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Association workspace fees are the only planned revenue."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "One association could supply all necessary participants, but consequential utility is untested."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "The bounded proposal-response-position workflow, manual summary, export, and deletion fit the proposed schedule; this is a scope judgment."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Application records are explicit submissions; hosting, authentication, payments, and backup behavior still require verification."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 3,
+            "reason": "Conditional on a legitimate decision surviving disruption."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 4,
+            "reason": "Narrow stages, with meaningful permissions and deletion work."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 2,
+            "reason": "Clear authorization thresholds, but episodic demand confounds immediate renewal."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 3,
+            "reason": "The workspace ends; consequential disagreement can still be stressful."
+          }
+        ],
+        "reasoning": "Retain the mechanism without claiming improvement. The cheapest test is a single paid decision cycle, not a general social platform. Compare organizer-recorded effort with its previous poll-and-spreadsheet process; that retrospective comparison is not causal proof.\n\nTwenty-person utility: Conditional on a legitimate decision surviving disruption.\nEight-week delivery confidence: Narrow stages, with meaningful permissions and deletion work.\nPaid pilot decisiveness: Clear authorization thresholds, but episodic demand confounds immediate renewal.\nRelief from social-media burdens: The workspace ends; consequential disagreement can still be stressful.",
+        "status": "survive",
+        "id": "f5f5a8f5-2e11-4029-9e7c-0552c5098835",
+        "generation": 6,
+        "similarity": 0.02857142857142857,
+        "selection": 2.7714285714285714,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 3,
+          "Eight-week delivery confidence": 4,
+          "Paid pilot decisiveness": 2,
+          "Relief from social-media burdens": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": {
+          "why": "Tests an independent need: company without conversation, useful exchange, or accountability. This is a recruitable paid offer, not demonstrated demand.",
+          "ancestors": "The quiet-company ancestor was eliminated by application selection, not an observed failed trial. Its unresolved weaknesses were decorative presence, uncertain concurrency, subsidies, and timer substitution. The immediate parent retained those risks under disrupted schedules.",
+          "inherited": "Low-disclosure companionship, deliberate presence submissions, no activity verification, and paid renewal beside a free timer.",
+          "assumptions": "Twenty remote workers can overlap, declared presence feels meaningful, and at least some payers value company rather than researcher attention or a timer.",
+          "killer": "Empty sessions, unconvincing names, courtesy receipts, subsidy dependence, or preference for a free timer can defeat demand. Adding surveillance would conflict with the product promise and could violate the privacy constraint; it is not a rescue. An unresolved privacy gate blocks launch.",
+          "experiment": "Invite 40 remote workers over 14 days using an explicit availability form; stop recruitment unless 20 opt in and ten prepay $12. Publish fixed slots from those volunteered choices before payment. Run one 20-person cohort for 14 days using reservations, check-ins, and optional receipts only. Stop if fewer than eight members submit receipts for three sessions or fewer than six explicitly report company worth paying for. Stop expansion if founder operation exceeds four recorded hours or fewer than five original payers buy another $12 company cycle by day 21 when a free solo timer is offered alongside it.",
+          "comparison": "Unlike the first-instinct favor board, this requires neither complementary skills nor asking for help. It instead depends on schedule overlap and an intangible companionship benefit. Receipts are weaker external-outcome evidence than completed favors; no superiority has been established.",
+          "improved": false
+        },
+        "name": "Company Without Conversation",
+        "thesis": "A small network may earn payment simply by making solitary work feel accompanied, without monitoring whether anyone works.",
+        "mechanism": "Twenty remote workers reserve fixed 45-minute silent sessions. Members explicitly check in, see chosen names of checked-in members, and optionally submit completion receipts. No cameras, microphones, chat, or activity detection. Ten members prepay $12 each for two weeks. Stop if fewer than eight members submit receipts for three sessions or fewer than six explicitly report company worth paying for. Offer another $12 cycle alongside a free solo timer and stop expansion if fewer than five original payers purchase the company option.",
+        "assumptions": [
+          "Declared presence supplies meaningful company without verification.",
+          "Disrupted workers can overlap at fixed times.",
+          "Some payers prefer the company option to a free timer."
+        ],
+        "advantages": [
+          "No publishing, conversational performance, or partner obligation.",
+          "No locality, existing friendship, or complementary expertise requirement.",
+          "Reservations and explicit submissions keep implementation narrow."
+        ],
+        "vulnerabilities": [
+          "Schedule fragmentation can leave rooms empty.",
+          "Names may add nothing beyond a timer.",
+          "Receipts do not prove continuous attendance, work, or improved productivity.",
+          "$120 gross pilot revenue leaves little room for support."
+        ],
+        "dependencies": [
+          "20 consenting remote workers and ten voluntary payers; none is yet secured.",
+          "Explicit availability, fixed reservations, chosen names, check-ins, and optional receipts.",
+          "Shared privacy launch gate and explicitly recorded pilot labor.",
+          "Displayed presence must be labeled self-declared, never inferred or verified."
+        ],
+        "traits": [
+          "Ambient companionship",
+          "Low-disclosure presence",
+          "No activity verification"
+        ],
+        "parents": [
+          "fd8497b5-1fc0-4bfd-afa1-d253e2611a59"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No advertising revenue",
+            "verdict": "met",
+            "reason": "Member cycle fees are the only planned revenue."
+          },
+          {
+            "constraint": "Useful with only 20 participating users",
+            "verdict": "unknown",
+            "reason": "Concurrency and perceived companionship remain untested within the fixed cohort."
+          },
+          {
+            "constraint": "Buildable by two people in eight weeks",
+            "verdict": "met",
+            "reason": "Reservations and explicit forms avoid media and sensing infrastructure; this is a scope judgment."
+          },
+          {
+            "constraint": "No passive collection of personal data",
+            "verdict": "unknown",
+            "reason": "Presence is deliberate, but infrastructure and payment telemetry remain unaudited."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Twenty-person utility",
+            "score": 2,
+            "reason": "Conditional on sufficient overlap despite disrupted schedules."
+          },
+          {
+            "dimension": "Eight-week delivery confidence",
+            "score": 5,
+            "reason": "Very narrow interface without media or activity detection."
+          },
+          {
+            "dimension": "Paid pilot decisiveness",
+            "score": 3,
+            "reason": "Renewal beside a free timer tests demand, but subsidies and temporary isolation complicate inference."
+          },
+          {
+            "dimension": "Relief from social-media burdens",
+            "score": 5,
+            "reason": "No content, conversation, or verified performance is required."
+          }
+        ],
+        "reasoning": "Retain unchanged as the companionship alternative to consequential coordination. Missing receipts fail the proposed usage gate but do not prove absence. Silence on optional feedback is not satisfaction.\n\nTwenty-person utility: Conditional on sufficient overlap despite disrupted schedules.\nEight-week delivery confidence: Very narrow interface without media or activity detection.\nPaid pilot decisiveness: Renewal beside a free timer tests demand, but subsidies and temporary isolation complicate inference.\nRelief from social-media burdens: No content, conversation, or verified performance is required.",
+        "status": "survive",
+        "id": "12a88630-b2f5-47b3-af47-08c62f0bdc1e",
+        "generation": 6,
+        "similarity": 0.02857142857142857,
+        "selection": 3.5214285714285714,
+        "preserved": false,
+        "scores": {
+          "Twenty-person utility": 2,
+          "Eight-week delivery confidence": 5,
+          "Paid pilot decisiveness": 3,
+          "Relief from social-media burdens": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ]
+  ],
+  "events": [
+    {
+      "type": "generation",
+      "title": "Eight independent first-generation mechanisms",
+      "detail": "Scores use a shared 1–5 scale, higher is better, and are assumption-dependent judgments—not evidence. All pilots require payment before starting; inability to recruit the stated paying cohort within a two-week sales window stops that pilot. Shared privacy baseline: retain only deliberately submitted service records, disclose their use, disable analytics, access/IP logging, tracking pixels, and vendor telemetry, and use explicitly initiated checkout without behavioral tracking. Verify infrastructure compliance before launch. Pilot observations use submitted actions, never inferred attention. Counterbranches test whether enduring networks—or digital social spaces at all—are the correct problem.",
+      "generation": 1,
+      "candidateIds": []
+    },
+    {
+      "type": "joint_test_plan",
+      "title": "Generation 2: compare mechanisms before building",
+      "detail": "No pilots have run, buyers are not secured, and scores are assumption-dependent judgments. Joint review of all eight ancestors favors retaining six distinct needs: help, accountability, friendship updates, temporary coordination, offline contact, and ambient company. Borrowing Shelf is deferred for episodic inventory demand and dispute burden; Decision Table for governance dependence and weaker fit to voluntary connection—not because either violates a constraint. Give all six descendants the same seven-day recruitment test: approach three qualified organizers or cohort sources per branch, disclose the exact paid offer and stop rules, and record only deliberately supplied responses. No paid commitment from these prospects means stop this recruitment route, not proof of universal absence of demand. Select one funded, consenting 20-person cohort for the first two-week pilot rather than building six products. Before launch, audit access logs, error reporting, email tracking, payment telemetry, and backups; remove passive personal-data collection or block launch while compliance remains unknown. Use a shared forms-and-permissions shell, manual operations, and no discovery/feed/chat. Compare payment conversion, breadth of submitted usage, explicit burden feedback, founder labor, and actual continuation purchases using only the four established dimensions. Missing receipts do not prove nonattendance, but cannot satisfy receipt-based gates. Passing two weeks warrants another test, not a scale claim.",
+      "generation": 2,
+      "candidateIds": []
+    },
+    {
+      "type": "population_test_plan",
+      "title": "Generation 3: compare six needs, not six engagement loops",
+      "detail": "No pilot, buyer, privacy audit, or improvement is validated. Scores are assumption-dependent judgments on the four established dimensions. Test all six offers in the same recruitment window using separate suitable cohorts, each capped at 20 participants; do not compare raw enrollment across unlike audiences. Record only explicit opt-ins, payment commitments, and volunteered reasons for choosing the offer over its stated free substitute. No paid commitment by the recruitment deadline means that branch does not launch. Before live collection, inspect browser requests, server/proxy/CDN logs, error reporting, delivery tracking, and payment-provider behavior using synthetic records. Disable passive personal-data collection; consent alone does not convert passive collection into an explicit submission. An unresolved audit blocks launch without being labeled a proven violation; a confirmed unavoidable violation eliminates the implementation. Use weeks 1–2 for offer testing and privacy gates, weeks 3–5 for one selected MVP, weeks 6–7 for its paid fortnight, and week 8 for renewal and deletion checks. The team should not promise six simultaneous builds. Provisionally prioritize Decide and Dissolve if a legitimate buyer exists, while preserving the offline and ambient branches for independent tests. Across the population, use each branch's preregistered stop rules, voluntary burden reports, and actual renewal—not visits or inferred attendance. Missing receipts are missing evidence, not proof of nonattendance. Founders and willing conveners explicitly log labor; price all operating labor at an illustrative $30/hour and subtract fees, refunds, and hosting. Report acquisition/build costs separately. Negative operating contribution blocks expansion at the tested price, not necessarily the entire hypothesis. A paid fortnight establishes feasibility and initial demand, not durable benefit or profitability.",
+      "generation": 3,
+      "candidateIds": []
+    },
+    {
+      "type": "population_test_plan",
+      "title": "Test five mechanisms against payment, substitutes, burden, and privacy",
+      "detail": "No pilot or buyer is yet validated; all scores are assumption-dependent judgments. Test all five offers in one recruitment round with equal founder-hour outreach budgets, disclosed prices, a free substitute, and a 20-user cap. Record deliberate acceptances, refusals, and actual prepayments; no tracking pixels or click analytics. Failure to secure the required payer and cohort within ten recruitment days stops that offer for this round, not the underlying hypothesis forever. Do not divide one 20-person cohort among five products or require two founders to operate five pilots concurrently. Stage paid two-week pilots sequentially, refunding offers that cannot launch. Before collecting participant data, audit hosting, access logs, authentication, error reporting, backups, and payment-provider telemetry; disable passive personal-data collection, test permissions and deletion, and block launch while compliance is unknown. Two-person delivery plan: weeks 1–2 recruitment and privacy gate, weeks 3–5 one selected workflow, week 6 permissions/deletion rehearsal, weeks 7–8 its paid pilot. Apply every candidate's stated stopping rule without threshold changes. Compare completed deliberate submissions, actual renewal, optional burden feedback with its response count, and manually recorded founder/volunteer labor. Price labor at a declared rate before launch and report recurring delivery economics separately from development costs. Compare each branch with its own free substitute; heterogeneous cohorts and tiny samples cannot establish a causal league table. Shared risks are courteous participation, recruitment cost, and privacy infrastructure; distinct risks are expertise overlap, dyadic dropout, governance legitimacy, local convening, and scheduled concurrency.",
+      "generation": 4,
+      "candidateIds": []
+    },
+    {
+      "type": "shock",
+      "title": "Fourteen-day smoke emergency removes outdoor contact",
+      "detail": "Hypothetical stress test, not observed evidence: immediately before payment, severe wildfire smoke prohibits outdoor gatherings across the pilot locality for 14 days; schools close and remote workers face unpredictable care duties. Internet and payment access remain available. Walks are eliminated for this launch. Decision workspaces must reconfirm a meaningful future cleanup decision and budget. Pairs retain asynchronous access but risk increased guilt. Friendship packets avoid scheduling dependencies; quiet sessions face reduced concurrency. Test all five against this same scenario and their existing thresholds before selecting a build. In week one, present priced offers and free substitutes to separate eligible cohorts; do not split one 20-person cohort across products. No cohort is currently secured. Launch at most one two-week pilot after securing its full cohort and payer commitments. Audit hosting, authentication, payments, logs, and backups before collecting personal data; unresolved passive collection blocks launch, while confirmed noncompliance eliminates the implementation. Use only deliberate submissions for usage evidence. Founders manually record recruitment and operating time; seek voluntary organizer and convener time reports. Retain existing labor ceilings and require an explicit labor budget before payment for branches without one. Freeze stop rules before launch, report nonresponses separately, and distinguish crisis demand from durable demand. All scores are assumption-dependent judgments, not results.",
+      "generation": 5,
+      "candidateIds": []
+    },
+    {
+      "type": "final_comparison",
+      "title": "Two conditional pilots; neither validated",
+      "detail": "Scores are assumption-dependent judgments, not evidence. For either candidate: weeks 1–2 recruit and audit, weeks 3–4 build, weeks 5–6 run the paid pilot, week 7 offer renewal, week 8 close or address findings. Before payment or real-user access, conduct a one-day synthetic test with three accounts plus provider-policy review covering hosting, authentication, payments, logs, backups, export, and deletion. Exclude analytics, tracking pixels, fingerprinting, identifying access logs, and unrequested behavioral telemetry. Stop launch on any unexplained passive personal-data collection; replace or reconfigure the component and retest. Disclose necessary deliberately supplied payment records and retention exceptions rather than promising blanket deletion. Count only submitted actions; record founder labor explicitly. The labor ceilings and recruitment gates are proposed operational tests, not measured improvements. Either, both, or neither candidate may pass.",
+      "generation": 6,
+      "candidateIds": []
+    },
+    {
+      "generation": 6,
+      "type": "resolution",
+      "title": "Two approaches remain.",
+      "detail": "Two different approaches remain plausible. Their evaluated tradeoffs or unresolved assumptions do not justify a single winner.",
+      "candidateIds": [
+        "f5f5a8f5-2e11-4029-9e7c-0552c5098835",
+        "12a88630-b2f5-47b3-af47-08c62f0bdc1e"
+      ]
+    }
+  ],
+  "baseline": "## Recommendation: build a small-group favor board, not a feed\n\nAn invite-only website for **20 members of one coworking space** to ask for small, practical help: borrow a monitor cable, get ten minutes of spreadsheet advice, or find someone to review a proposal.\n\nIts promise: **“Get help from people nearby, then close the tab.”**\n\n### How it works\n- A member posts a request with a deadline and an estimated effort, normally under 20 minutes.\n- Another member selects **“I can help.”** The two arrange details through contact information they explicitly choose to share.\n- The requester marks it **completed, no longer needed, or unanswered**. Requests expire after seven days.\n- The home screen shows only open requests. No public profiles beyond a chosen name, follower counts, likes, recommendations, infinite scrolling, or engagement streaks.\n- Notifications are optional and limited to responses to a member’s own requests. No “we miss you” messages.\n\n**Mechanism:** replace attention-seeking posts with finite exchanges that produce an external benefit. Existing proximity and trust make a group of 20 potentially sufficient; the product does not need a large network or strangers’ content.\n\n### Revenue and first paid pilot\n**Buyer:** an independent coworking operator with at least 20 willing members. The operator pays; members participate free. The business value to test is easier member-to-member assistance—not an unproven claim about retention.\n\nOffer one operator a **$100, two-week pilot**, paid before launch, for 20 named, consenting participants. Offer continuation at **$50 per month**. These are test prices, not validated market rates.\n\nRecruit through direct outreach to ten suitable operators. Require payment and 20 opt-ins before starting. If none commits within two weeks, stop development and revisit the buyer or problem. This is a concrete pilot offer, not an already secured customer.\n\n### Observe useful exchanges, not attention\nTell participants exactly which submitted actions are retained: posting, accepting, and closing requests. Use those records to count outcomes; do not track browsing, time spent, location, contacts, or email opens. Disable analytics and avoid retaining identifying access logs. Delete pilot content after the trial unless participants explicitly choose to continue.\n\nSet these **proposed go/no-go thresholds before launch**:\n- At least 10 of 20 members post or accept a request.\n- At least six requests are marked completed by their requesters, spanning at least four distinct pairs.\n- At least three completions happen in week two without individual organizer prompting.\n- The operator pays for the next month.\n\nIf any threshold fails, stop this version rather than adding engagement features. Repeated reminders and founder-arranged matches do not count as organic usefulness.\n\n### Eight-week scope for two builders\nWeeks 1–2: recruit and secure payment. Weeks 3–4: build invitations, authentication, request/accept/close actions, optional transactional email, and deletion controls. Weeks 5–6: run the pilot. Weeks 7–8: fix operational problems and test renewal—or shut it down.\n\n**Key caveat:** people may dislike social media without needing another destination. If their existing group chat handles these requests just as well, this product has no compelling advantage. The paid renewal and unprompted second-week exchanges are the strongest early reasons to keep going.",
+  "usage": {
+    "calls": 7,
+    "input": 97131,
+    "output": 29884,
+    "cost": 2.4655099999999996
+  },
+  "baselineUsage": {
+    "calls": 1,
+    "input": 120,
+    "output": 1028,
+    "cost": 0.0526
+  },
+  "evolutionUsage": {
+    "calls": 6,
+    "input": 97011,
+    "output": 28856,
+    "cost": 2.4129099999999997
+  },
+  "controlUsage": {
+    "calls": 0,
+    "input": 0,
+    "output": 0,
+    "cost": 0
+  },
+  "decision": {
+    "kind": "fork",
+    "candidateIds": [
+      "f5f5a8f5-2e11-4029-9e7c-0552c5098835",
+      "12a88630-b2f5-47b3-af47-08c62f0bdc1e"
+    ],
+    "explanation": "Two different approaches remain plausible. Their evaluated tradeoffs or unresolved assumptions do not justify a single winner.",
+    "nextTest": "One Decision, Then Close: Approach 10 association organizers over 14 days; stop recruitment if none accepts the $200 offer with 20 independent opt-ins and documented authority, quorum, and budget. Use one minimal workspace for a 14-day, 20-person paid pilot. Stop this version if fewer than 14 submit final positions, no plan is authorized, or fewer than four volunteers accept roles covering essential tasks. Record organizer and founder labor explicitly; stop expansion if founder operation exceeds six hours or the organizer does not purchase another $200 cycle by day 21. Distinguish no renewal occasion from price rejection, but neither permits expansion.\n\nCompany Without Conversation: Invite 40 remote workers over 14 days using an explicit availability form; stop recruitment unless 20 opt in and ten prepay $12. Publish fixed slots from those volunteered choices before payment. Run one 20-person cohort for 14 days using reservations, check-ins, and optional receipts only. Stop if fewer than eight members submit receipts for three sessions or fewer than six explicitly report company worth paying for. Stop expansion if founder operation exceeds four recorded hours or fewer than five original payers buy another $12 company cycle by day 21 when a free solo timer is offered alongside it."
+  },
+  "comparison": null,
+  "conclusion": null,
+  "steering": [],
+  "dimensions": [
+    "Twenty-person utility",
+    "Eight-week delivery confidence",
+    "Paid pilot decisiveness",
+    "Relief from social-media burdens"
+  ]
+}

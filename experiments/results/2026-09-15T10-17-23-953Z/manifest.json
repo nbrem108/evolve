@@ -1,0 +1,54 @@
+{
+  "startedAt": "2026-09-15T10:17:23.954Z",
+  "model": "gpt-6-astra",
+  "rubric": [
+    "Satisfies the explicit constraints without hiding a violation",
+    "Explains a plausible causal mechanism and its assumptions",
+    "Identifies concrete failure modes and tradeoffs",
+    "Proposes an inexpensive falsifiable experiment with an explicit stopping threshold"
+  ],
+  "maxUsd": 15,
+  "records": [
+    {
+      "caseId": "small-network",
+      "file": "experiments/results/2026-09-15T10-17-23-953Z/small-network.json",
+      "completed": true,
+      "error": null,
+      "decision": "fork",
+      "spendComparison": null,
+      "heldOutChallenge": "Only four of the first twenty invited users participate. Identify exactly what value remains and what revenue assumption fails.",
+      "review": null,
+      "reportedCost": 2.4655099999999996
+    },
+    {
+      "caseId": "food-waste",
+      "file": "experiments/results/2026-09-15T10-17-23-953Z/food-waste.json",
+      "completed": false,
+      "error": "A claimed mutation or crossbreed did not change its mechanism.",
+      "decision": null,
+      "spendComparison": null,
+      "heldOutChallenge": "Receipt data is incomplete and a household changes its diet halfway through the pilot. What observable result would reject the mechanism?",
+      "review": null,
+      "reportedCost": 1.9617
+    },
+    {
+      "caseId": "quiet-news",
+      "file": "experiments/results/2026-09-15T10-17-23-953Z/quiet-news.json",
+      "completed": true,
+      "error": null,
+      "decision": "fork",
+      "spendComparison": null,
+      "heldOutChallenge": "A calmly written article contains a material factual error. Identify how each approach discovers, corrects, and accounts for that failure.",
+      "review": null,
+      "reportedCost": 2.55205
+    }
+  ],
+  "limitations": [
+    "Three predeclared cases are a pilot, not a benchmark demonstrating general superiority.",
+    "Astra generates and reviews; same-model bias remains.",
+    "Held-out challenges are reserved for external human review and are not sent to the evolutionary engine or direct comparator.",
+    "Actual cost comparability is checked; an output-token ceiling is not matched spend.",
+    "Network failures may incur provider usage that is not reported."
+  ],
+  "reportedTotalCost": 6.979259999999999
+}

@@ -1,0 +1,2996 @@
+{
+  "id": "18f155a7-38b5-48d0-bfe8-f90523303261",
+  "problem": "Reduce household food waste without requiring people to change their habits.",
+  "constraints": [
+    "No manual food inventory",
+    "No new appliance",
+    "No daily notifications",
+    "Must help a single household"
+  ],
+  "initialConstraints": [
+    "No manual food inventory",
+    "No new appliance",
+    "No daily notifications",
+    "Must help a single household"
+  ],
+  "success": "Identify a two-week experiment with measurable discarded-food weight and a stockout check.",
+  "mode": "live",
+  "preset": -1,
+  "generation": 4,
+  "population": [
+    {
+      "outcome": null,
+      "name": "Safe Dispatch Exposure Reduction",
+      "thesis": "Avoidable deterioration before delivery may be reduced without changing anything residents do.",
+      "mechanism": "Using existing refrigerated staging and the household's normal delivery route, the retailer keeps the same products and quantities chilled until normal dispatch and reduces avoidable unrefrigerated loading exposure, rather than allocating fresher lots.",
+      "assumptions": [
+        "Normal, safe fulfillment includes a meaningful avoidable exposure.",
+        "That exposure contributes to household disposal."
+      ],
+      "advantages": [
+        "Preserves quantities, delivery timing, and household handling.",
+        "Does not depend on preferential allocation of fresh stock."
+      ],
+      "vulnerabilities": [
+        "Well-managed fulfillment leaves little opportunity.",
+        "Extra staging labor could harm neighboring orders."
+      ],
+      "dependencies": [
+        "Retailer cooperation, existing refrigeration, and handling records.",
+        "Habit-neutral access to discarded food for measurement."
+      ],
+      "traits": [
+        "upstream loss prevention",
+        "same-lot comparison"
+      ],
+      "parents": [
+        "d26001bc-b130-4d2c-8ab6-9a42d44e04e5"
+      ],
+      "role": "mainstream",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "No manual food inventory",
+          "verdict": "met",
+          "reason": "Uses order and handling records, not stored-food counts."
+        },
+        {
+          "constraint": "No new appliance",
+          "verdict": "met",
+          "reason": "Uses existing retailer equipment; research weighing is offsite."
+        },
+        {
+          "constraint": "No daily notifications",
+          "verdict": "met",
+          "reason": "Only enrollment and weekly study checks."
+        },
+        {
+          "constraint": "Must help a single household",
+          "verdict": "unknown",
+          "reason": "One order is independently treatable; actual household benefit remains unmeasured."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Discarded-weight reduction potential",
+          "score": 3,
+          "reason": "Conditional judgment: meaningful avoidable thermal damage must exist."
+        },
+        {
+          "dimension": "Stockout protection",
+          "score": 5,
+          "reason": "Quantity and scheduled arrival remain unchanged."
+        },
+        {
+          "dimension": "Habit preservation",
+          "score": 5,
+          "reason": "The treatment is upstream of ordinary receipt."
+        },
+        {
+          "dimension": "Two-week testability",
+          "score": 3,
+          "reason": "Requires a documented safe handling contrast."
+        }
+      ],
+      "reasoning": "Use the shared two-week protocol. Change staging on day eight, holding product, mass, packaging, and incoming quality comparable. Exposure reduction is a mechanism check, not proof of food saved. Compared with the merged branch, this is easier to attribute but addresses only transit damage.\n\nDiscarded-weight reduction potential: Conditional judgment: meaningful avoidable thermal damage must exist.\nStockout protection: Quantity and scheduled arrival remain unchanged.\nHabit preservation: The treatment is upstream of ordinary receipt.\nTwo-week testability: Requires a documented safe handling contrast.",
+      "status": "survive",
+      "id": "0fbc42a4-fc69-42ec-9676-9c6f7f56b23f",
+      "generation": 4,
+      "similarity": 0.07692307692307693,
+      "selection": 3.3846153846153846,
+      "preserved": false,
+      "scores": {
+        "Discarded-weight reduction potential": 3,
+        "Stockout protection": 5,
+        "Habit preservation": 5,
+        "Two-week testability": 3
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    },
+    {
+      "outcome": null,
+      "name": "Diagnosed Refrigerator Fault Trial",
+      "thesis": "A correctable equipment fault could matter more than supply-side preservation.",
+      "mechanism": "A technician services the existing refrigerator—checking its setting, door seal, condenser condition, and unobstructed fixed vents—without replacing it or asking residents to rearrange their routines.",
+      "assumptions": [
+        "A relevant, safely deferrable serviceable fault exists.",
+        "Food-waste effects can emerge within seven post-repair days."
+      ],
+      "advantages": [
+        "Independent of retailer integration.",
+        "May protect several food categories."
+      ],
+      "vulnerabilities": [
+        "Healthy equipment offers no benefit.",
+        "Repair downtime and costs could outweigh savings.",
+        "Waste effects may extend beyond the observation window."
+      ],
+      "dependencies": [
+        "Qualified diagnosis and fixed-price repair without replacement or new loading habits."
+      ],
+      "traits": [
+        "infrastructure correction",
+        "independent causal branch"
+      ],
+      "parents": [
+        "9e9add1c-c2ad-4c56-b3eb-cfc551ecd8b8"
+      ],
+      "role": "reframe",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "No manual food inventory",
+          "verdict": "met",
+          "reason": "Diagnosis inspects equipment, not food holdings."
+        },
+        {
+          "constraint": "No new appliance",
+          "verdict": "met",
+          "reason": "Only the existing refrigerator is serviced."
+        },
+        {
+          "constraint": "No daily notifications",
+          "verdict": "met",
+          "reason": "Service and weekly checks require no daily prompts."
+        },
+        {
+          "constraint": "Must help a single household",
+          "verdict": "unknown",
+          "reason": "The repair is household-specific; eligibility and waste benefit are unresolved."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Discarded-weight reduction potential",
+          "score": 4,
+          "reason": "Conditional judgment: a relevant fault could affect multiple categories."
+        },
+        {
+          "dimension": "Stockout protection",
+          "score": 4,
+          "reason": "Supply stays constant, but service can interrupt storage."
+        },
+        {
+          "dimension": "Habit preservation",
+          "score": 5,
+          "reason": "Eligible repairs require no changed resident routine."
+        },
+        {
+          "dimension": "Two-week testability",
+          "score": 2,
+          "reason": "Safe eligibility and lagged outcomes restrict inference."
+        }
+      ],
+      "reasoning": "Use the shared protocol with repair on day eight only after nonurgent diagnosis. Correct unsafe conditions immediately rather than preserving a baseline. Compare service readings and refrigerated-food discarded grams. Retain this independent branch despite its weaker short-window testability; do not combine it with upstream treatments in the first household trial.\n\nDiscarded-weight reduction potential: Conditional judgment: a relevant fault could affect multiple categories.\nStockout protection: Supply stays constant, but service can interrupt storage.\nHabit preservation: Eligible repairs require no changed resident routine.\nTwo-week testability: Safe eligibility and lagged outcomes restrict inference.",
+      "status": "survive",
+      "id": "b450c44e-f218-4f04-af2b-bed59d3c7899",
+      "generation": 4,
+      "similarity": 0.08333333333333333,
+      "selection": 3.0833333333333335,
+      "preserved": false,
+      "scores": {
+        "Discarded-weight reduction potential": 4,
+        "Stockout protection": 4,
+        "Habit preservation": 5,
+        "Two-week testability": 2
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    },
+    {
+      "outcome": null,
+      "name": "Unpacking-Independent Surface Protection",
+      "thesis": "Authorized surface treatment may work where residents immediately remove packaging.",
+      "mechanism": "The supplier provides the same produce with a commercially authorized, food-specific edible coating that slows moisture loss or oxidation and requires no different washing or preparation.",
+      "assumptions": [
+        "An authorized, ingredient-acceptable commercial treatment exists.",
+        "Normal preparation and sensory acceptance remain unchanged.",
+        "Surface deterioration contributes to discarded food."
+      ],
+      "advantages": [
+        "Protection remains after ordinary unpacking.",
+        "Food quantity is maintained."
+      ],
+      "vulnerabilities": [
+        "Appearance does not establish microbiological safety.",
+        "Sensory effects or premiums could negate household value.",
+        "Water retention complicates discarded-weight interpretation."
+      ],
+      "dependencies": [
+        "Matched commercial treated and untreated supply with transparent ingredients."
+      ],
+      "traits": [
+        "surface deterioration control",
+        "unpacking-independent protection"
+      ],
+      "parents": [
+        "cfad6a72-14ce-4f0b-bbce-8673bc8b3acf"
+      ],
+      "role": "mainstream",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "No manual food inventory",
+          "verdict": "met",
+          "reason": "Supplier treats ordered produce without household stocktaking."
+        },
+        {
+          "constraint": "No new appliance",
+          "verdict": "met",
+          "reason": "No household treatment equipment is introduced."
+        },
+        {
+          "constraint": "No daily notifications",
+          "verdict": "met",
+          "reason": "Treatment requires no reminders."
+        },
+        {
+          "constraint": "Must help a single household",
+          "verdict": "unknown",
+          "reason": "Individual supply is possible; waste savings and acceptability require testing."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Discarded-weight reduction potential",
+          "score": 3,
+          "reason": "Conditional judgment: treatment must match the deterioration pathway."
+        },
+        {
+          "dimension": "Stockout protection",
+          "score": 5,
+          "reason": "Delivered mass and timing stay constant."
+        },
+        {
+          "dimension": "Habit preservation",
+          "score": 4,
+          "reason": "Preparation is unchanged by design; sensory acceptance is uncertain."
+        },
+        {
+          "dimension": "Two-week testability",
+          "score": 3,
+          "reason": "Matched authorized supply may be unavailable."
+        }
+      ],
+      "reasoning": "Use the shared protocol, switching treatment on day eight while matching maturity, mass, and packaging. Record identifiable discarded-piece counts and supplier-side matched-sample water loss as interpretation checks. Never encourage longer storage or override ordinary safety decisions. Unlike the packaging merge, this branch does not assume package retention.\n\nDiscarded-weight reduction potential: Conditional judgment: treatment must match the deterioration pathway.\nStockout protection: Delivered mass and timing stay constant.\nHabit preservation: Preparation is unchanged by design; sensory acceptance is uncertain.\nTwo-week testability: Matched authorized supply may be unavailable.",
+      "status": "die",
+      "id": "8fd89a01-8036-4fc2-98cb-ec4130c1b5e6",
+      "generation": 4,
+      "similarity": 0.1388888888888889,
+      "selection": 2.638888888888889,
+      "preserved": false,
+      "scores": {
+        "Discarded-weight reduction potential": 3,
+        "Stockout protection": 5,
+        "Habit preservation": 4,
+        "Two-week testability": 3
+      },
+      "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+    },
+    {
+      "outcome": null,
+      "name": "One Container With Passive Air Exclusion",
+      "thesis": "Protecting the remaining contents might replace smaller sealed units without adding repeated package openings.",
+      "mechanism": "For a food already dispensed by squeezing, the retailer supplies equal food mass in a commercially validated air-excluding package whose internal liner collapses during the household's usual squeeze action, limiting air entry without additional resident steps.",
+      "assumptions": [
+        "A food-specific commercial package with the same familiar dispensing action exists.",
+        "Air entry materially contributes to post-opening deterioration.",
+        "Residents need no priming, special orientation, cleaning, or altered serving action."
+      ],
+      "advantages": [
+        "Salvages reserve protection while avoiding multiple containers.",
+        "Keeps total supply constant."
+      ],
+      "vulnerabilities": [
+        "Suitable commercial food packaging may not be available.",
+        "Air exclusion does not prevent all microbial contamination.",
+        "Hard-to-extract residue could increase waste."
+      ],
+      "dependencies": [
+        "Validated commercial food-contact package and equivalent normal squeeze-dispensed food."
+      ],
+      "traits": [
+        "passive air exclusion",
+        "reserve protection",
+        "handling simplification"
+      ],
+      "parents": [
+        "4fa02bfc-d6b0-4635-9129-a236a4cf5a0d"
+      ],
+      "role": "contrarian",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "No manual food inventory",
+          "verdict": "met",
+          "reason": "Substitution uses ordered mass only."
+        },
+        {
+          "constraint": "No new appliance",
+          "verdict": "met",
+          "reason": "The intervention is passive commercial packaging."
+        },
+        {
+          "constraint": "No daily notifications",
+          "verdict": "met",
+          "reason": "No dispensing or preservation reminders are permitted."
+        },
+        {
+          "constraint": "Must help a single household",
+          "verdict": "unknown",
+          "reason": "Product availability, unchanged handling, and net waste benefit are untested."
+        }
+      ],
+      "changes": [
+        {
+          "parentId": "4fa02bfc-d6b0-4635-9129-a236a4cf5a0d",
+          "weakness": "Smaller sealed units intrinsically add opening and disposal actions.",
+          "before": "The retailer substitutes several smaller, otherwise equivalent sealed units for one large unit, keeping total food mass constant. This limits how much food is exposed each time a unit is opened.",
+          "after": "For a food already dispensed by squeezing, the retailer supplies equal food mass in a commercially validated air-excluding package whose internal liner collapses during the household's usual squeeze action, limiting air entry without additional resident steps.",
+          "tradeoff": "Replaces independent sealed reserves with air-exclusion dependence, narrower commercial availability, and possible trapped residue.",
+          "test": "First verify commercial suitability and identical dispensing steps. In the shared two-week trial, switch packaging on day eight; measure spoiled food plus residual food discarded inside packaging, stockouts, and any extra handling."
+        }
+      ],
+      "evaluations": [
+        {
+          "dimension": "Discarded-weight reduction potential",
+          "score": 3,
+          "reason": "Conditional judgment: reduced air entry must outweigh residual-food losses."
+        },
+        {
+          "dimension": "Stockout protection",
+          "score": 4,
+          "reason": "Mass is constant, but dispensing failure can create functional shortages."
+        },
+        {
+          "dimension": "Habit preservation",
+          "score": 4,
+          "reason": "Potentially matches an existing action; this is not verified."
+        },
+        {
+          "dimension": "Two-week testability",
+          "score": 2,
+          "reason": "Commercial availability must be established before enrollment."
+        }
+      ],
+      "reasoning": "This is an untested causal replacement, not a measured improvement. Reject the habit-preserving claim if residents must learn additional steps. Preserve the branch for a supplier feasibility test rather than inventing an improvised food-safety package.\n\nDiscarded-weight reduction potential: Conditional judgment: reduced air entry must outweigh residual-food losses.\nStockout protection: Mass is constant, but dispensing failure can create functional shortages.\nHabit preservation: Potentially matches an existing action; this is not verified.\nTwo-week testability: Commercial availability must be established before enrollment.",
+      "status": "die",
+      "id": "f3305b08-6150-4741-92b0-9c9ae77d8293",
+      "generation": 4,
+      "similarity": 0.1388888888888889,
+      "selection": 2.138888888888889,
+      "preserved": false,
+      "scores": {
+        "Discarded-weight reduction potential": 3,
+        "Stockout protection": 4,
+        "Habit preservation": 4,
+        "Two-week testability": 2
+      },
+      "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+    },
+    {
+      "outcome": null,
+      "name": "Transit Protection Plus Home Microclimate",
+      "thesis": "Sequential transit and home-storage damage may require complementary protection rather than a single preservation lever.",
+      "mechanism": "The retailer combines reduced unrefrigerated loading exposure using existing chilled staging with commercially validated moisture-regulating produce packaging that residents already retain, keeping product mass, delivery timing, and opening actions unchanged.",
+      "assumptions": [
+        "Both safe transit exposure and home-package moisture contribute to deterioration.",
+        "Residents already retain the supplied pack.",
+        "The combined handling and package conditions are validated for the food."
+      ],
+      "advantages": [
+        "Addresses two sequential deterioration pathways.",
+        "Recovers passive microclimate protection from an eliminated branch."
+      ],
+      "vulnerabilities": [
+        "Joint eligibility is narrower than either parent alone.",
+        "Interactions could worsen condensation or drying.",
+        "A two-week bundled test cannot identify each component's contribution."
+      ],
+      "dependencies": [
+        "Retailer staging access and a food-specific validated package.",
+        "Existing package-retention behavior without coaching."
+      ],
+      "traits": [
+        "upstream loss prevention",
+        "salvaged passive packaging",
+        "sequential protection"
+      ],
+      "parents": [
+        "d26001bc-b130-4d2c-8ab6-9a42d44e04e5",
+        "101872d8-00bc-42e3-a760-02b890553ea7"
+      ],
+      "role": "mainstream",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "No manual food inventory",
+          "verdict": "met",
+          "reason": "Uses fulfillment data and a one-time packaging-habit question."
+        },
+        {
+          "constraint": "No new appliance",
+          "verdict": "met",
+          "reason": "Existing refrigeration and unpowered packaging only."
+        },
+        {
+          "constraint": "No daily notifications",
+          "verdict": "met",
+          "reason": "Neither component requires resident prompts."
+        },
+        {
+          "constraint": "Must help a single household",
+          "verdict": "unknown",
+          "reason": "One order can receive both components; their combined household benefit is unmeasured."
+        }
+      ],
+      "changes": [
+        {
+          "parentId": "d26001bc-b130-4d2c-8ab6-9a42d44e04e5",
+          "weakness": "Transit protection alone leaves moisture-driven home deterioration untreated.",
+          "before": "Using existing refrigerated staging and the household's normal delivery route, the retailer keeps the same products and quantities chilled until normal dispatch and reduces avoidable unrefrigerated loading exposure, rather than allocating fresher lots.",
+          "after": "The retailer combines reduced unrefrigerated loading exposure using existing chilled staging with commercially validated moisture-regulating produce packaging that residents already retain, keeping product mass, delivery timing, and opening actions unchanged.",
+          "tradeoff": "Adds package cost, retention dependence, and interaction uncertainty.",
+          "test": "Run the shared baseline-to-bundle trial; record exposure, package retention, discarded grams, and stockouts. Test component attribution separately before claiming synergy."
+        },
+        {
+          "parentId": "101872d8-00bc-42e3-a760-02b890553ea7",
+          "weakness": "Home microclimate protection cannot reverse deterioration accumulated before delivery.",
+          "before": "The supplier substitutes food-approved, produce-specific packaging with passive moisture absorption or calibrated ventilation while preserving the familiar opening and use pattern.",
+          "after": "The retailer combines reduced unrefrigerated loading exposure using existing chilled staging with commercially validated moisture-regulating produce packaging that residents already retain, keeping product mass, delivery timing, and opening actions unchanged.",
+          "tradeoff": "Adds retailer coordination and makes a short trial less causally specific.",
+          "test": "Verify package compatibility with chilled staging before household use. Compare the two-week bundle result with the transit-only branch under the same outcome definitions, without treating different households as matched controls."
+        }
+      ],
+      "evaluations": [
+        {
+          "dimension": "Discarded-weight reduction potential",
+          "score": 4,
+          "reason": "Conditional judgment: both pathways must matter; additive benefit is unproven."
+        },
+        {
+          "dimension": "Stockout protection",
+          "score": 5,
+          "reason": "No food is deliberately withheld or delayed."
+        },
+        {
+          "dimension": "Habit preservation",
+          "score": 4,
+          "reason": "Requires existing package retention, not a newly taught practice."
+        },
+        {
+          "dimension": "Two-week testability",
+          "score": 2,
+          "reason": "Joint eligibility and attribution are harder than for transit alone."
+        }
+      ],
+      "reasoning": "The eliminated packaging ancestor contributes a real protective mechanism, not merely its favorable score. Use the shared protocol with both changes on day eight. Exclude packaging and pad mass, and check dehydration confounds. Advance only as a bundle hypothesis; no synergy or improvement has been measured.\n\nDiscarded-weight reduction potential: Conditional judgment: both pathways must matter; additive benefit is unproven.\nStockout protection: No food is deliberately withheld or delayed.\nHabit preservation: Requires existing package retention, not a newly taught practice.\nTwo-week testability: Joint eligibility and attribution are harder than for transit alone.",
+      "status": "merge",
+      "id": "fce77a52-75b5-4c2a-b932-aa5282f8c437",
+      "generation": 4,
+      "similarity": 0.10256410256410256,
+      "selection": 2.9294871794871797,
+      "preserved": false,
+      "scores": {
+        "Discarded-weight reduction potential": 4,
+        "Stockout protection": 5,
+        "Habit preservation": 4,
+        "Two-week testability": 2
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    }
+  ],
+  "history": [
+    [
+      {
+        "outcome": null,
+        "name": "Receipt-Based Quantity Trim",
+        "thesis": "A small reduction in routinely overbought groceries could reduce waste without changing shopping routines.",
+        "mechanism": "With one-time consent, a participating retailer uses existing purchase history to reduce one frequently repurchased, short-lived product by the smallest available quantity increment. It does not estimate a manual household inventory.",
+        "assumptions": [
+          "The household already uses editable recurring grocery orders.",
+          "Purchase history can identify a plausible excess purchase, although it cannot establish actual consumption."
+        ],
+        "advantages": [
+          "Directly reduces the amount at risk of disposal.",
+          "Can lower grocery spending."
+        ],
+        "vulnerabilities": [
+          "Purchase frequency may reflect high consumption rather than waste.",
+          "Smaller quantities could cause emergency shopping."
+        ],
+        "dependencies": [
+          "Retailer order integration and household consent.",
+          "A suitable small quantity increment."
+        ],
+        "traits": [
+          "purchase-volume control",
+          "passive transaction data"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Uses purchase records, not household stocktaking."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Retailer software intervention; weighing occurs offsite."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "One-time authorization and a final study check only."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "met",
+            "reason": "Order adjustment operates for one household independently."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 4,
+            "reason": "Potentially substantial if excess purchasing is the actual cause."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 2,
+            "reason": "Reducing supply creates a direct shortage risk."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 4,
+            "reason": "Shopping flow stays unchanged unless the reduction triggers replacement purchases."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "A frequently purchased perishable can show effects within a week."
+          }
+        ],
+        "reasoning": "Apply the shared protocol to one recurring perishable, trimming one order increment in week two. Compare total and target-category discarded grams and check target-food stockouts. This tests purchasing excess rather than assuming it.\n\nDiscarded-weight reduction potential: Potentially substantial if excess purchasing is the actual cause.\nStockout protection: Reducing supply creates a direct shortage risk.\nHabit preservation: Shopping flow stays unchanged unless the reduction triggers replacement purchases.\nTwo-week testability: A frequently purchased perishable can show effects within a week.",
+        "status": "born",
+        "id": "67dbb559-d6f3-4bf0-9b65-5980960aa1b8",
+        "generation": 1,
+        "similarity": 0.07692307692307693,
+        "selection": 1.6538461538461537,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 4,
+          "Stockout protection": 2,
+          "Habit preservation": 4,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Fresh-Lot Fulfillment",
+        "thesis": "Some household waste is caused by insufficient remaining shelf life at purchase rather than household behavior.",
+        "mechanism": "The retailer supplies the same products and quantities from lots with longer verified remaining usable life, selected during normal fulfillment.",
+        "assumptions": [
+          "A meaningful freshness difference exists among available lots.",
+          "The targeted food commonly spoils before consumption."
+        ],
+        "advantages": [
+          "Preserves quantities, recipes, and delivery schedules.",
+          "Requires no household-facing interface."
+        ],
+        "vulnerabilities": [
+          "Printed dates are imperfect proxies for usable life.",
+          "Preferential allocation might shift waste to the retailer or other customers."
+        ],
+        "dependencies": [
+          "Retailer access to lot dates and handling records.",
+          "Availability of fresher equivalent stock."
+        ],
+        "traits": [
+          "remaining-life extension",
+          "retailer fulfillment"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Only retailer lot information is needed."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Changes stock selection, not household equipment."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Selection happens during existing fulfillment."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "met",
+            "reason": "One household can receive the selected lots."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Likely useful only where spoilage reflects short remaining life."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Delivered quantities remain unchanged."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 5,
+            "reason": "The household receives its usual products through its usual channel."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "Short-lived dairy or produce should provide an observable test window."
+          }
+        ],
+        "reasoning": "Use the shared protocol with the same short-lived SKU and quantity in both weeks; prioritize a fresher lot in week two. Record incoming lot dates and discarded grams. Track retailer spoilage separately to detect displaced waste where possible.\n\nDiscarded-weight reduction potential: Likely useful only where spoilage reflects short remaining life.\nStockout protection: Delivered quantities remain unchanged.\nHabit preservation: The household receives its usual products through its usual channel.\nTwo-week testability: Short-lived dairy or produce should provide an observable test window.",
+        "status": "born",
+        "id": "d9fab399-2502-48d6-ae03-8e8aef54f05a",
+        "generation": 1,
+        "similarity": 0.11538461538461539,
+        "selection": 1.4807692307692308,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 5,
+          "Habit preservation": 5,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Staggered Ripeness Mix",
+        "thesis": "Produce may be wasted because an entire purchase becomes ready to eat at once.",
+        "mechanism": "A supplier packs the household's usual quantity of ripening fruit across several maturity stages, spreading its usable eating window without reminders.",
+        "assumptions": [
+          "The household regularly eats fruit that ripens after purchase.",
+          "Its ordinary selection behavior does not repeatedly choose unripe fruit."
+        ],
+        "advantages": [
+          "Keeps purchased mass constant.",
+          "Addresses timing rather than insufficient shelf life alone."
+        ],
+        "vulnerabilities": [
+          "Ripening rates depend on home temperature and storage.",
+          "Unripe food can create a functional stockout despite food being present."
+        ],
+        "dependencies": [
+          "Supplier maturity grading.",
+          "A fruit purchase large enough to contain multiple maturity stages."
+        ],
+        "traits": [
+          "availability-window spreading",
+          "biological timing"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Uses the existing order and supplier maturity grading."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Only the supplied maturity mix changes."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "No ripeness alerts or household instructions are required."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "met",
+            "reason": "A single household's fruit order can be graded this way."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Could reduce synchronized overripening in an appropriate fruit category."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 3,
+            "reason": "Total supply stays constant, but ready-to-eat supply may not."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 4,
+            "reason": "No new routine is intended; success depends on ordinary fruit selection."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "A weekly fruit purchase can expose the proposed effect quickly."
+          }
+        ],
+        "reasoning": "Keep fruit variety and mass constant under the shared protocol. Supply mixed maturity in week two. Measure fruit discarded and specifically ask whether desired fruit was unavailable because it was still unripe.\n\nDiscarded-weight reduction potential: Could reduce synchronized overripening in an appropriate fruit category.\nStockout protection: Total supply stays constant, but ready-to-eat supply may not.\nHabit preservation: No new routine is intended; success depends on ordinary fruit selection.\nTwo-week testability: A weekly fruit purchase can expose the proposed effect quickly.",
+        "status": "born",
+        "id": "ff990264-3280-49db-88b8-ed86377b44cd",
+        "generation": 1,
+        "similarity": 0.06666666666666667,
+        "selection": 1.9,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 3,
+          "Habit preservation": 4,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Passive Moisture Packaging",
+        "thesis": "A better storage microenvironment could prevent waste without asking people to store food differently.",
+        "mechanism": "The supplier substitutes food-approved, produce-specific packaging with passive moisture absorption or calibrated ventilation while preserving the familiar opening and use pattern.",
+        "assumptions": [
+          "The household normally leaves the target produce in its supplied packaging.",
+          "Moisture accumulation or dehydration is a major spoilage pathway."
+        ],
+        "advantages": [
+          "Acts continuously without reminders or power.",
+          "Does not reduce food availability."
+        ],
+        "vulnerabilities": [
+          "The wrong ventilation can accelerate drying or spoilage.",
+          "Immediate unpacking would remove the treatment.",
+          "Additional packaging has environmental costs."
+        ],
+        "dependencies": [
+          "Validated packaging for the specific produce.",
+          "A target food normally retained in its original pack."
+        ],
+        "traits": [
+          "physical microclimate control",
+          "passive packaging"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Packaging is selected for an ordered product, without stocktaking."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "The intervention is unpowered food packaging."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "It functions without messages."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "met",
+            "reason": "Individual packs can be supplied to one household."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Promising when moisture damage dominates, ineffective for excess portions."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Quantity and delivery timing do not change."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 4,
+            "reason": "Passive only if the household already retains the packaging."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "Leafy vegetables or berries can reveal differences within the trial."
+          }
+        ],
+        "reasoning": "Under the shared protocol, change only the packaging of one regularly bought produce item in week two. Compare its discarded grams and total waste, excluding packaging mass. Do not ask the household to retain packaging it normally removes.\n\nDiscarded-weight reduction potential: Promising when moisture damage dominates, ineffective for excess portions.\nStockout protection: Quantity and delivery timing do not change.\nHabit preservation: Passive only if the household already retains the packaging.\nTwo-week testability: Leafy vegetables or berries can reveal differences within the trial.",
+        "status": "born",
+        "id": "d4e670a8-1ae1-4c18-babc-18cb226142ff",
+        "generation": 1,
+        "similarity": 0.037037037037037035,
+        "selection": 3.111111111111111,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 5,
+          "Habit preservation": 4,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Reframe: Repair the Existing Cold Chain",
+        "thesis": "Are we solving the correct problem? Apparent household mismanagement may actually be underperforming refrigeration.",
+        "mechanism": "A technician services the existing refrigerator—checking its setting, door seal, condenser condition, and unobstructed fixed vents—without replacing it or asking residents to rearrange their routines.",
+        "assumptions": [
+          "A correctable refrigeration defect exists.",
+          "Temperature-related deterioration contributes meaningfully to discarded food."
+        ],
+        "advantages": [
+          "Addresses an infrastructure cause rather than blaming behavior.",
+          "May improve food safety and energy performance as well as waste."
+        ],
+        "vulnerabilities": [
+          "A correctly functioning refrigerator leaves little improvement opportunity.",
+          "Some defects cannot be corrected without replacement, which is outside this branch.",
+          "Overcooling can damage produce."
+        ],
+        "dependencies": [
+          "Access to the existing refrigerator.",
+          "A serviceable fault and technician using existing diagnostic equipment."
+        ],
+        "traits": [
+          "infrastructure correction",
+          "problem reframe",
+          "independent of purchasing excess"
+        ],
+        "parents": [],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "The technician inspects equipment, not a food stock list."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Services the existing refrigerator; replacement is excluded."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "One service visit replaces ongoing household prompts."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "met",
+            "reason": "The repair acts directly on that household's storage conditions."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 4,
+            "reason": "Potentially large in a faulty refrigerator, near zero otherwise."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Does not reduce supply and may preserve usable stock."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 5,
+            "reason": "Residents continue using their existing equipment normally."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 3,
+            "reason": "A serviceable fault must first be found; food effects may lag repair."
+          }
+        ],
+        "reasoning": "Measure week-one waste, then service a documented nonurgent fault on day eight and measure week two. Check stockouts and service readings. Do not delay correction of an unsafe temperature merely to obtain baseline data; that case needs a different study schedule.\n\nDiscarded-weight reduction potential: Potentially large in a faulty refrigerator, near zero otherwise.\nStockout protection: Does not reduce supply and may preserve usable stock.\nHabit preservation: Residents continue using their existing equipment normally.\nTwo-week testability: A serviceable fault must first be found; food effects may lag repair.",
+        "status": "born",
+        "id": "4584673f-4a48-48b2-8c4f-b782d88c02f9",
+        "generation": 1,
+        "similarity": 0.09090909090909091,
+        "selection": 2.0681818181818183,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 4,
+          "Stockout protection": 5,
+          "Habit preservation": 5,
+          "Two-week testability": 3
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Supplier-Held Split Delivery",
+        "thesis": "Food may deteriorate because it arrives too early, not because too much is purchased.",
+        "mechanism": "For an existing recurring order, the supplier holds part of a fast-spoiling item under its established cold chain and delivers it later through an already available unattended delivery route. Total ordered quantity stays constant.",
+        "assumptions": [
+          "The household already supports safe unattended perishable delivery.",
+          "Historical purchase timing can support a conservative split without live inventory.",
+          "Supplier storage preserves quality better than extra time at home."
+        ],
+        "advantages": [
+          "Shortens household storage time.",
+          "Separates timing effects from quantity reductions."
+        ],
+        "vulnerabilities": [
+          "Unobserved consumption spikes can exhaust the first delivery.",
+          "Extra delivery handling may itself change household routines.",
+          "Transport costs and emissions can outweigh benefits."
+        ],
+        "dependencies": [
+          "Existing safe unattended delivery arrangements.",
+          "Supplier split-fulfillment capability and a suitable route."
+        ],
+        "traits": [
+          "arrival-time control",
+          "supplier buffering"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Scheduling uses existing orders and conservative historical demand estimates."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Only households with sufficient existing delivery infrastructure qualify."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "The trial requires no delivery-response messages or daily alerts."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "met",
+            "reason": "One recurring order can be split independently."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Useful if long home storage, rather than total excess, drives waste."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 2,
+            "reason": "A delayed portion is unavailable during an unexpected demand increase."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 2,
+            "reason": "Compatibility with unchanged receiving and unpacking routines remains unresolved."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 3,
+            "reason": "Feasible only with an existing suitable delivery service."
+          }
+        ],
+        "reasoning": "Use the shared protocol with unchanged weekly quantity, splitting the week-two arrival. Record discarded grams, shortages before the second arrival, and any extra receiving effort. Preserve as an uncertain timing branch, not a validated habit-free solution.\n\nDiscarded-weight reduction potential: Useful if long home storage, rather than total excess, drives waste.\nStockout protection: A delayed portion is unavailable during an unexpected demand increase.\nHabit preservation: Compatibility with unchanged receiving and unpacking routines remains unresolved.\nTwo-week testability: Feasible only with an existing suitable delivery service.",
+        "status": "born",
+        "id": "a29f7441-eda4-42d6-945d-aa9fe842504b",
+        "generation": 1,
+        "similarity": 0.07692307692307693,
+        "selection": 0.6538461538461537,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 2,
+          "Habit preservation": 2,
+          "Two-week testability": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Supplier-Applied Preservation",
+        "thesis": "Reducing deterioration at the food surface may extend usable life without altering home storage or purchasing.",
+        "mechanism": "The supplier provides the same produce with a commercially authorized, food-specific edible coating that slows moisture loss or oxidation and requires no different washing or preparation.",
+        "assumptions": [
+          "An authorized treatment exists for the chosen food and jurisdiction.",
+          "Its demonstrated storage conditions resemble this household's conditions.",
+          "Sensory differences do not change consumption."
+        ],
+        "advantages": [
+          "The protection stays with the food even if packaging is removed.",
+          "Preserves delivered quantity and schedule."
+        ],
+        "vulnerabilities": [
+          "Longer visual freshness does not establish microbiological safety.",
+          "Treatment effects are product-specific.",
+          "Availability, ingredient acceptability, and price may limit use."
+        ],
+        "dependencies": [
+          "An approved commercial supplier and product.",
+          "Matched treated and untreated lots with comparable starting quality."
+        ],
+        "traits": [
+          "surface deterioration control",
+          "upstream treatment"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Treatment is applied upstream to the ordered food."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "No household equipment or treatment kit is introduced."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "The coating functions without household messages."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "met",
+            "reason": "A treated batch can serve one household; benefit still requires testing."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Plausible for deterioration-driven waste, conditional on treatment suitability."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Supply quantity and timing stay unchanged."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 5,
+            "reason": "The selected treatment must require identical preparation and storage."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 3,
+            "reason": "Matched supply and a short-lived suitable product may be difficult to secure."
+          }
+        ],
+        "reasoning": "Apply the shared protocol to matched untreated and commercially treated produce across the two weeks. Keep maturity, quantity, and packaging comparable. Measure target-food discarded grams and stockouts; do not change normal safety-based discard decisions.\n\nDiscarded-weight reduction potential: Plausible for deterioration-driven waste, conditional on treatment suitability.\nStockout protection: Supply quantity and timing stay unchanged.\nHabit preservation: The selected treatment must require identical preparation and storage.\nTwo-week testability: Matched supply and a short-lived suitable product may be difficult to secure.",
+        "status": "born",
+        "id": "ccc1b8a2-6b33-4a50-9030-76a597dc2b91",
+        "generation": 1,
+        "similarity": 0.11538461538461539,
+        "selection": 1.2307692307692308,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 5,
+          "Habit preservation": 5,
+          "Two-week testability": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Contrarian: More Packs, Same Food",
+        "thesis": "Buying less may be the wrong lever: the same amount divided into smaller sealed units could reduce spoilage after opening.",
+        "mechanism": "The retailer substitutes several smaller, otherwise equivalent sealed units for one large unit, keeping total food mass constant. This limits how much food is exposed each time a unit is opened.",
+        "assumptions": [
+          "Waste primarily occurs after opening rather than before opening.",
+          "The household ordinarily finishes one open unit before opening another.",
+          "Equivalent smaller units are available."
+        ],
+        "advantages": [
+          "Protects reserve food without cutting supply.",
+          "Tests an alternative to the dominant overbuying explanation."
+        ],
+        "vulnerabilities": [
+          "More packaging and higher unit prices may offset benefits.",
+          "Additional opening and disposal actions may count as unwanted routine changes.",
+          "No benefit if all units are opened together."
+        ],
+        "dependencies": [
+          "Suitable smaller commercial packs.",
+          "A product with a short usable period after opening."
+        ],
+        "traits": [
+          "exposure compartmentalization",
+          "contrarian to quantity reduction"
+        ],
+        "parents": [],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Substitution uses the existing order quantity only."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Uses ordinary sealed commercial packaging."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "No instructions or daily prompts to manage packs are sent."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "met",
+            "reason": "A single household can receive the pack-size substitution."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 4,
+            "reason": "Potentially strong where an opened large pack repeatedly spoils."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Total available food is maintained."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 3,
+            "reason": "Serving habits can stay the same, but packaging interactions increase."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "A frequently used product with short post-opening life is readily testable."
+          }
+        ],
+        "reasoning": "Use the shared protocol with identical total mass but smaller sealed units in week two. Compare discarded food excluding packaging, check stockouts, and ask whether additional openings were burdensome. This branch is distinct from moisture packaging: its mechanism is isolating unopened reserves.\n\nDiscarded-weight reduction potential: Potentially strong where an opened large pack repeatedly spoils.\nStockout protection: Total available food is maintained.\nHabit preservation: Serving habits can stay the same, but packaging interactions increase.\nTwo-week testability: A frequently used product with short post-opening life is readily testable.",
+        "status": "born",
+        "id": "fb1672c6-37a4-4c94-ab5c-436ea0533a59",
+        "generation": 1,
+        "similarity": 0.06896551724137931,
+        "selection": 2.344827586206897,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 4,
+          "Stockout protection": 5,
+          "Habit preservation": 3,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Waste-Evidenced Quantity Trim",
+        "thesis": "Reducing supply is worth testing only when discarded food, not purchase frequency alone, suggests overbuying.",
+        "mechanism": "With one-time consent, a participating retailer uses existing purchase history to reduce one frequently repurchased, short-lived product by the smallest available quantity increment. It does not estimate a manual household inventory.",
+        "assumptions": [
+          "The household already has editable recurring orders.",
+          "Week-one discarded food represents recurrent excess rather than an unusual week."
+        ],
+        "advantages": [
+          "Directly reduces food exposed to disposal.",
+          "Requires no new storage or serving routine."
+        ],
+        "vulnerabilities": [
+          "One week's waste is a weak demand estimate.",
+          "An emergency replacement purchase would undermine habit preservation.",
+          "Lower purchasing can temporarily draw down existing reserves rather than sustainably reduce waste."
+        ],
+        "dependencies": [
+          "An existing retailer substitution capability.",
+          "A small quantity increment and identifiable target-food waste."
+        ],
+        "traits": [
+          "purchase-volume control",
+          "passive transaction data",
+          "waste-based eligibility"
+        ],
+        "parents": [
+          "67dbb559-d6f3-4bf0-9b65-5980960aa1b8"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Purchase records and researcher waste sorting do not enumerate stored food."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Order editing only; researchers weigh waste offsite."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Consent and two weekly study checks replace ongoing messages."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "Operates independently for one household, but net benefit without shortages is untested."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Conditional judgment: observed disposal improves targeting but does not establish persistent excess."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 2,
+            "reason": "Supply reduction retains a direct shortage risk."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 3,
+            "reason": "Replacement shopping could defeat the intended passive intervention."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "A weekly recurring perishable supports a quick directional test."
+          }
+        ],
+        "reasoning": "Use the population protocol. Trim only if week-one target-food disposal is identifiable and at least comparable to the proposed decrement; this is an eligibility refinement, not a new mechanism. Reject advancement if target-food shortages, substitutions, or extra shopping increase. Lower waste alone cannot establish adequate consumption.\n\nDiscarded-weight reduction potential: Conditional judgment: observed disposal improves targeting but does not establish persistent excess.\nStockout protection: Supply reduction retains a direct shortage risk.\nHabit preservation: Replacement shopping could defeat the intended passive intervention.\nTwo-week testability: A weekly recurring perishable supports a quick directional test.",
+        "status": "weaken",
+        "id": "4db16f9a-ba5f-465e-b4bf-76d5d6a72f94",
+        "generation": 2,
+        "similarity": 0.04,
+        "selection": 2.04,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 2,
+          "Habit preservation": 3,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Verified Freshness Allocation",
+        "thesis": "Short remaining usable life may explain waste better than excess purchasing.",
+        "mechanism": "The retailer supplies the same products and quantities from lots with longer verified remaining usable life, selected during normal fulfillment.",
+        "assumptions": [
+          "Available lots differ meaningfully in starting quality.",
+          "The household discards the target product because it deteriorates before use."
+        ],
+        "advantages": [
+          "Preserves food quantity and shopping schedule.",
+          "No household interaction is added."
+        ],
+        "vulnerabilities": [
+          "Printed dates alone cannot verify remaining usable life.",
+          "Preferential allocation may displace waste to other customers or the retailer."
+        ],
+        "dependencies": [
+          "Lot traceability and handling records.",
+          "A supplier quality assessment appropriate to the product."
+        ],
+        "traits": [
+          "remaining-life extension",
+          "retailer fulfillment"
+        ],
+        "parents": [
+          "d9fab399-2502-48d6-ae03-8e8aef54f05a"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Uses supplier information, not a list of household food."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Only fulfillment selection changes."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Selection is upstream and requires no recurring prompts."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "Single-order allocation is possible; a household waste benefit remains unmeasured."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Conditional on inadequate incoming freshness being the limiting factor."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Delivered quantity and timing remain unchanged."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 5,
+            "reason": "The usual product arrives through the usual channel."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 3,
+            "reason": "A defensible freshness contrast may be harder to obtain than a date contrast."
+          }
+        ],
+        "reasoning": "Use the population protocol with identical SKU, mass, and packaging. Document lot quality and handling before dispatch; do not treat a later label date as validation. If no credible starting-quality contrast exists, report the trial as inconclusive. Record supplier discard changes where available to expose displacement.\n\nDiscarded-weight reduction potential: Conditional on inadequate incoming freshness being the limiting factor.\nStockout protection: Delivered quantity and timing remain unchanged.\nHabit preservation: The usual product arrives through the usual channel.\nTwo-week testability: A defensible freshness contrast may be harder to obtain than a date contrast.",
+        "status": "survive",
+        "id": "8776edb9-cdff-4119-b407-84a2db86a894",
+        "generation": 2,
+        "similarity": 0.08695652173913043,
+        "selection": 1.9130434782608696,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 5,
+          "Habit preservation": 5,
+          "Two-week testability": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Ready-Now and Ready-Later Fruit",
+        "thesis": "Synchronized ripening may cause disposal even when total purchasing is appropriate.",
+        "mechanism": "A supplier packs the household's usual quantity of ripening fruit across several maturity stages, spreading its usable eating window without reminders.",
+        "assumptions": [
+          "The usual fruit continues ripening after purchase.",
+          "Residents already select edible fruit without needing sorting instructions."
+        ],
+        "advantages": [
+          "Tests timing without cutting total mass.",
+          "Needs neither preservation chemicals nor household equipment."
+        ],
+        "vulnerabilities": [
+          "Home conditions may collapse the intended ripening spread.",
+          "Unripe fruit creates a functional shortage.",
+          "Residents may reject mixed maturity or change their selection routine."
+        ],
+        "dependencies": [
+          "Supplier maturity grading.",
+          "A normal purchase containing enough fruit for multiple maturity stages."
+        ],
+        "traits": [
+          "biological timing",
+          "availability-window spreading"
+        ],
+        "parents": [
+          "ff990264-3280-49db-88b8-ed86377b44cd"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Supplier grades the ordered fruit; residents do not track stock."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Only fruit maturity changes."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "No ripeness alerts or recurring instructions."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "A single order can be treated, but usable availability and waste outcomes remain uncertain."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Conditional on synchronized overripening causing baseline disposal."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 3,
+            "reason": "Constant mass does not guarantee ready-to-eat supply."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 3,
+            "reason": "Ordinary selection behavior is a substantial unresolved dependency."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "Frequently purchased ripening fruit can reveal a short-window signal."
+          }
+        ],
+        "reasoning": "Use the population protocol, holding variety and mass constant. Supplier records maturity at dispatch without asking residents to monitor it. Weekly stockout checks explicitly include 'fruit was present but too unripe to eat.' Needing fruit-selection coaching disqualifies this as habit-preserving.\n\nDiscarded-weight reduction potential: Conditional on synchronized overripening causing baseline disposal.\nStockout protection: Constant mass does not guarantee ready-to-eat supply.\nHabit preservation: Ordinary selection behavior is a substantial unresolved dependency.\nTwo-week testability: Frequently purchased ripening fruit can reveal a short-window signal.",
+        "status": "survive",
+        "id": "494f28b0-2a3d-412a-883a-bbbb7c8462da",
+        "generation": 2,
+        "similarity": 0.08333333333333333,
+        "selection": 1.25,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 3,
+          "Habit preservation": 3,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Existing-Pack Moisture Protection",
+        "thesis": "A passive package can address deterioration without changing behavior, but only if it survives the household's existing unpacking routine.",
+        "mechanism": "The supplier substitutes food-approved, produce-specific packaging with passive moisture absorption or calibrated ventilation while preserving the familiar opening and use pattern.",
+        "assumptions": [
+          "Residents already retain the target product in its supplied package.",
+          "Moisture conditions materially contribute to its disposal."
+        ],
+        "advantages": [
+          "Maintains quantity, delivery, and preparation.",
+          "Uses commercially available packaging rather than a new household device."
+        ],
+        "vulnerabilities": [
+          "Immediate unpacking removes the treatment.",
+          "Poorly matched ventilation can worsen drying or spoilage.",
+          "Packaging and food water retention can complicate discarded-weight interpretation."
+        ],
+        "dependencies": [
+          "Commercial food-contact packaging validated for the target produce.",
+          "A matched control package and comparable incoming produce."
+        ],
+        "traits": [
+          "physical microclimate control",
+          "passive packaging"
+        ],
+        "parents": [
+          "d4e670a8-1ae1-4c18-babc-18cb226142ff"
+        ],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "A one-time packaging-habit question is not food stocktaking."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Uses unpowered commercial packaging and offsite measurement."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Protection requires no messages."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "One pack can serve one household; effective waste reduction is not yet demonstrated."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Conditional on package retention and moisture-driven deterioration."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "No food is withheld or delayed."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 4,
+            "reason": "Strong fit only for an existing package-retention habit."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "Short-lived packaged produce offers a feasible comparison."
+          }
+        ],
+        "reasoning": "Use the population protocol and change packaging only. Exclude packaging and absorbent-pad mass from discarded-food weight. Ask about normal unpacking once before enrollment; do not instruct residents to keep the pack. Lack of an off-the-shelf validated pack blocks immediate testing rather than justifying an improvised food-safety experiment.\n\nDiscarded-weight reduction potential: Conditional on package retention and moisture-driven deterioration.\nStockout protection: No food is withheld or delayed.\nHabit preservation: Strong fit only for an existing package-retention habit.\nTwo-week testability: Short-lived packaged produce offers a feasible comparison.",
+        "status": "survive",
+        "id": "c6bd5278-5de4-4269-be2c-e075e072b2ab",
+        "generation": 2,
+        "similarity": 0.08695652173913043,
+        "selection": 1.9130434782608696,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 5,
+          "Habit preservation": 4,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Reframe: Nonurgent Refrigeration Repair",
+        "thesis": "Are we solving the correct problem? Equipment performance, rather than household habits, may be the primary cause of deterioration.",
+        "mechanism": "A technician services the existing refrigerator—checking its setting, door seal, condenser condition, and unobstructed fixed vents—without replacing it or asking residents to rearrange their routines.",
+        "assumptions": [
+          "A safely deferrable, serviceable fault exists.",
+          "Correcting that fault changes conditions relevant to food deterioration."
+        ],
+        "advantages": [
+          "Independent of overbuying and package-retention assumptions.",
+          "Can benefit several refrigerated food categories simultaneously."
+        ],
+        "vulnerabilities": [
+          "A healthy refrigerator offers no treatment opportunity.",
+          "Temperature improvement need not translate into detectable waste reduction within one week.",
+          "Repairs requiring changed loading habits do not satisfy the problem premise."
+        ],
+        "dependencies": [
+          "Qualified technician and existing diagnostic tools.",
+          "A repair that neither replaces the appliance nor requires resident routine changes."
+        ],
+        "traits": [
+          "infrastructure correction",
+          "problem reframe",
+          "independent causal branch"
+        ],
+        "parents": [
+          "4584673f-4a48-48b2-8c4f-b782d88c02f9"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Inspection concerns equipment, not enumerating food."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Repair is restricted to the existing refrigerator."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Technician visits and weekly study checks require no daily messages."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "The intervention is household-specific, but fault eligibility and waste benefit are unresolved."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 4,
+            "reason": "Potentially broad if a relevant fault exists; otherwise near zero."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Food purchasing and availability are not deliberately reduced."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 5,
+            "reason": "Qualifying repairs require no new resident routine."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 2,
+            "reason": "Safe baseline eligibility and lagged food effects narrow the test window."
+          }
+        ],
+        "reasoning": "Use the population protocol only after a technician identifies a nonurgent fault suitable for repair on day eight. Record comparable service readings before and after. Unsafe refrigeration must be corrected immediately, not retained for a baseline. A technical repair without lower discarded grams is not yet food-waste success.\n\nDiscarded-weight reduction potential: Potentially broad if a relevant fault exists; otherwise near zero.\nStockout protection: Food purchasing and availability are not deliberately reduced.\nHabit preservation: Qualifying repairs require no new resident routine.\nTwo-week testability: Safe baseline eligibility and lagged food effects narrow the test window.",
+        "status": "survive",
+        "id": "e48b0f3a-1464-49a9-89ac-4840be47886a",
+        "generation": 2,
+        "similarity": 0.043478260869565216,
+        "selection": 2.9565217391304346,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 4,
+          "Stockout protection": 5,
+          "Habit preservation": 5,
+          "Two-week testability": 2
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Contrarian: Sealed Reserves Without Less Food",
+        "thesis": "Keeping reserve food sealed may work better than buying less, but additional package handling challenges the habit-free premise.",
+        "mechanism": "The retailer substitutes several smaller, otherwise equivalent sealed units for one large unit, keeping total food mass constant. This limits how much food is exposed each time a unit is opened.",
+        "assumptions": [
+          "Waste occurs mainly after opening.",
+          "Residents naturally finish one unit before opening the next.",
+          "Smaller equivalent commercial units exist."
+        ],
+        "advantages": [
+          "Preserves total food supply.",
+          "Tests exposure compartmentalization rather than moisture regulation or demand reduction."
+        ],
+        "vulnerabilities": [
+          "More openings and packaging disposal may constitute unwanted behavior changes.",
+          "Opening every unit together removes the mechanism.",
+          "Higher prices and packaging waste may outweigh food savings."
+        ],
+        "dependencies": [
+          "Equal-total-mass commercial pack options.",
+          "A frequently consumed food with a short post-opening usable period."
+        ],
+        "traits": [
+          "exposure compartmentalization",
+          "contrarian to quantity reduction"
+        ],
+        "parents": [
+          "fb1672c6-37a4-4c94-ab5c-436ea0533a59"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Substitution depends on ordered mass, not household stock counts."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Uses ordinary commercial sealed packs."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "No pack-management prompts are permitted."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "Single-household delivery is feasible, but net benefit and unchanged behavior need testing."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 4,
+            "reason": "Conditional on recurrent spoilage of opened large packs."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Total supplied food remains constant."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 2,
+            "reason": "Extra handling is an intrinsic concern, not solved by eliminating reminders."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "Existing small packs enable a quick test without packaging development."
+          }
+        ],
+        "reasoning": "Use the population protocol with matched food and total mass. Ask at weekly checks about additional opening, disposal, and storage actions, not merely perceived burden. If success requires sequential-opening instructions, or the household must adopt a new routine, reject the habit-preserving claim even if discarded weight falls.\n\nDiscarded-weight reduction potential: Conditional on recurrent spoilage of opened large packs.\nStockout protection: Total supplied food remains constant.\nHabit preservation: Extra handling is an intrinsic concern, not solved by eliminating reminders.\nTwo-week testability: Existing small packs enable a quick test without packaging development.",
+        "status": "weaken",
+        "id": "eb772ee3-f2bb-461e-9ccd-b505ab0e3562",
+        "generation": 2,
+        "similarity": 0.07142857142857142,
+        "selection": 2.0357142857142856,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 4,
+          "Stockout protection": 5,
+          "Habit preservation": 2,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Waste-Gated Minimum Trim",
+        "thesis": "Purchase reduction is justified only where observed disposal plausibly represents excess supply.",
+        "mechanism": "With one-time consent, a participating retailer uses existing purchase history to reduce one frequently repurchased, short-lived product by the smallest available quantity increment. It does not estimate a manual household inventory.",
+        "assumptions": [
+          "Existing recurring orders are editable.",
+          "Baseline disposal reflects repeated excess, not exceptional circumstances or unwanted food."
+        ],
+        "advantages": [
+          "Can reduce purchasing cost as well as exposed food."
+        ],
+        "vulnerabilities": [
+          "Reserve depletion can mimic sustainable waste reduction.",
+          "Shortages, smaller meals, or replacement shopping can conceal harm."
+        ],
+        "dependencies": [
+          "A small order decrement and identifiable baseline target-food waste."
+        ],
+        "traits": [
+          "purchase-volume control",
+          "waste-based eligibility"
+        ],
+        "parents": [
+          "4db16f9a-ba5f-465e-b4bf-76d5d6a72f94"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Uses transactions and discarded food, not stored-food counts."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Order editing and offsite research weighing only."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Only enrollment and weekly study checks."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "Individually deployable; benefit without deprivation remains untested."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Conditional judgment: recurrent excess could respond to a small trim."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 2,
+            "reason": "Reduced supply directly increases shortage exposure."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 3,
+            "reason": "Replacement shopping or meal changes would defeat the premise."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "A weekly perishable order permits a short directional test."
+          }
+        ],
+        "reasoning": "Apply the shared population protocol. Trim on day eight only if baseline target-food disposal exceeds the decrement plus weighing uncertainty. Report purchase savings separately from inferred consumption. Any intervention-attributable shortage, smaller desired meal, or extra shopping blocks advancement. Eligibility tightening is not a new mechanism or demonstrated improvement.\n\nDiscarded-weight reduction potential: Conditional judgment: recurrent excess could respond to a small trim.\nStockout protection: Reduced supply directly increases shortage exposure.\nHabit preservation: Replacement shopping or meal changes would defeat the premise.\nTwo-week testability: A weekly perishable order permits a short directional test.",
+        "status": "die",
+        "id": "cf2c1c0b-0df9-4e6c-9606-2ecfbd6f4293",
+        "generation": 3,
+        "similarity": 0.041666666666666664,
+        "selection": 2,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 2,
+          "Habit preservation": 3,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      },
+      {
+        "outcome": null,
+        "name": "Prevent Transit Damage Rather Than Allocate Freshness",
+        "thesis": "Preventing quality loss on the existing delivery route may help without reserving the freshest lots for privileged customers.",
+        "mechanism": "Using existing refrigerated staging and the household's normal delivery route, the retailer keeps the same products and quantities chilled until normal dispatch and reduces avoidable unrefrigerated loading exposure, rather than allocating fresher lots.",
+        "assumptions": [
+          "Avoidable, non-safety-critical temperature exposure occurs during normal fulfillment.",
+          "Reducing that exposure meaningfully preserves the target food."
+        ],
+        "advantages": [
+          "Creates preservation rather than reallocating the freshest stock.",
+          "Keeps household delivery frequency, quantity, and unpacking unchanged."
+        ],
+        "vulnerabilities": [
+          "Correctly managed fulfillment leaves no treatment opportunity.",
+          "Extra handling or congestion may increase costs or degrade other orders.",
+          "A small exposure contrast may produce no detectable household benefit."
+        ],
+        "dependencies": [
+          "Existing refrigerated staging and handling records.",
+          "Retailer cooperation without a new route or household equipment."
+        ],
+        "traits": [
+          "upstream loss prevention",
+          "same-lot comparison",
+          "displacement challenge"
+        ],
+        "parents": [
+          "8776edb9-cdff-4119-b407-84a2db86a894"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Uses fulfillment records only."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Restricted to existing retailer refrigeration and transport equipment."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Handling changes are upstream without resident prompts."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "One order can receive the handling change; household benefit is unmeasured."
+          }
+        ],
+        "changes": [
+          {
+            "parentId": "8776edb9-cdff-4119-b407-84a2db86a894",
+            "weakness": "Preferential freshness allocation may merely shift deterioration to other customers or the retailer.",
+            "before": "The retailer supplies the same products and quantities from lots with longer verified remaining usable life, selected during normal fulfillment.",
+            "after": "Using existing refrigerated staging and the household's normal delivery route, the retailer keeps the same products and quantities chilled until normal dispatch and reduces avoidable unrefrigerated loading exposure, rather than allocating fresher lots.",
+            "tradeoff": "Avoids selective lot allocation but requires an actual handling defect and may increase fulfillment labor.",
+            "test": "Compare normal safe handling in days one through seven with protected staging in days eight through fourteen. Match SKU, quantity, packaging, and incoming quality; document exposure, labor, discarded grams, and stockouts. Correct unsafe practices immediately rather than retaining them as controls."
+          }
+        ],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Conditional judgment: relevant handling damage must exist."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Planned quantity and arrival time remain unchanged."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 5,
+            "reason": "The proposed change occurs before normal household receipt."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 3,
+            "reason": "Exposure records and a meaningful safe contrast are prerequisites."
+          }
+        ],
+        "reasoning": "Apply the shared protocol. Measure handling exposure as a mechanism check, not as food-waste success. Record effects on neighboring orders where available; unknown displacement remains unknown. This mutation is an untested alternative, not an established improvement over freshness allocation.\n\nDiscarded-weight reduction potential: Conditional judgment: relevant handling damage must exist.\nStockout protection: Planned quantity and arrival time remain unchanged.\nHabit preservation: The proposed change occurs before normal household receipt.\nTwo-week testability: Exposure records and a meaningful safe contrast are prerequisites.",
+        "status": "mutate",
+        "id": "d26001bc-b130-4d2c-8ab6-9a42d44e04e5",
+        "generation": 3,
+        "similarity": 0.038461538461538464,
+        "selection": 3.0769230769230766,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 5,
+          "Habit preservation": 5,
+          "Two-week testability": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Maturity Spread With Edible-Availability Check",
+        "thesis": "The timing of edible availability may matter more than total fruit purchased.",
+        "mechanism": "A supplier packs the household's usual quantity of ripening fruit across several maturity stages, spreading its usable eating window without reminders.",
+        "assumptions": [
+          "Synchronized overripening causes baseline waste.",
+          "Ordinary fruit selection works with mixed maturity without coaching."
+        ],
+        "advantages": [
+          "Separates biological timing from supply reduction."
+        ],
+        "vulnerabilities": [
+          "Home storage may synchronize ripening again.",
+          "Fruit present but unripe is a functional stockout.",
+          "Maturity grading may add more cost than the avoided food loss."
+        ],
+        "dependencies": [
+          "Supplier maturity grading and a sufficiently large normal fruit order."
+        ],
+        "traits": [
+          "biological timing",
+          "availability-window spreading"
+        ],
+        "parents": [
+          "494f28b0-2a3d-412a-883a-bbbb7c8462da"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Supplier grades ordered fruit; residents do not count stock."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Only supplied maturity changes."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "No ripeness alerts or selection instructions."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "An individual order is treatable, but edible availability and benefit remain uncertain."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Conditional judgment: waste must arise from a narrow ripeness window."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 3,
+            "reason": "Unchanged mass does not guarantee edible supply."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 3,
+            "reason": "Mixed maturity may alter ordinary selection."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "A short-lived weekly fruit order supports the comparison."
+          }
+        ],
+        "reasoning": "Apply the shared protocol with unchanged variety and mass. Document dispatch maturity in both weeks. Weekly checks explicitly ask whether desired fruit was present but inedible. Require no new sorting or ripening routine; otherwise reject the habit-preserving claim.\n\nDiscarded-weight reduction potential: Conditional judgment: waste must arise from a narrow ripeness window.\nStockout protection: Unchanged mass does not guarantee edible supply.\nHabit preservation: Mixed maturity may alter ordinary selection.\nTwo-week testability: A short-lived weekly fruit order supports the comparison.",
+        "status": "die",
+        "id": "d42467a8-3325-4a59-bde9-b32d3dd28061",
+        "generation": 3,
+        "similarity": 0.06451612903225806,
+        "selection": 1.7016129032258065,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 3,
+          "Habit preservation": 3,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      },
+      {
+        "outcome": null,
+        "name": "Retained-Pack Microclimate Control",
+        "thesis": "Packaging can prevent deterioration only when its protection survives the household's existing unpacking behavior.",
+        "mechanism": "The supplier substitutes food-approved, produce-specific packaging with passive moisture absorption or calibrated ventilation while preserving the familiar opening and use pattern.",
+        "assumptions": [
+          "Residents already retain this food in its supplied packaging.",
+          "Moisture-driven deterioration contributes materially to waste."
+        ],
+        "advantages": [
+          "Preserves supply and preparation without powered equipment."
+        ],
+        "vulnerabilities": [
+          "Unpacking removes protection.",
+          "Water loss can lower discarded weight without preventing food loss.",
+          "Packaging premiums and material waste may exceed the benefit."
+        ],
+        "dependencies": [
+          "Commercially validated food-specific packaging and comparable incoming produce."
+        ],
+        "traits": [
+          "physical microclimate control",
+          "passive packaging"
+        ],
+        "parents": [
+          "c6bd5278-5de4-4269-be2c-e075e072b2ab"
+        ],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "A one-time unpacking question does not enumerate food."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Uses ordinary unpowered packaging."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "No retention reminders or daily messages."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "One pack is deployable; net household benefit needs measurement."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Conditional judgment: packaging retention and the spoilage pathway must align."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "No supply is withheld."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 4,
+            "reason": "Compatible only with existing pack retention."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "An available validated pack permits an immediate short-lived-produce test."
+          }
+        ],
+        "reasoning": "Apply the shared protocol, changing packaging only. Exclude pads and packaging from food weight. Record discarded item counts where identifiable and supplier-side matched-sample dehydration as secondary interpretation checks. Do not equate drier discarded food with food saved.\n\nDiscarded-weight reduction potential: Conditional judgment: packaging retention and the spoilage pathway must align.\nStockout protection: No supply is withheld.\nHabit preservation: Compatible only with existing pack retention.\nTwo-week testability: An available validated pack permits an immediate short-lived-produce test.",
+        "status": "die",
+        "id": "101872d8-00bc-42e3-a760-02b890553ea7",
+        "generation": 3,
+        "similarity": 0.07407407407407407,
+        "selection": 2.2222222222222223,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 5,
+          "Habit preservation": 4,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      },
+      {
+        "outcome": null,
+        "name": "Repair Before Blaming Household Management",
+        "thesis": "Are we solving the correct problem? A serviceable refrigerator fault may dominate any purchasing or packaging intervention.",
+        "mechanism": "A technician services the existing refrigerator—checking its setting, door seal, condenser condition, and unobstructed fixed vents—without replacing it or asking residents to rearrange their routines.",
+        "assumptions": [
+          "A relevant, safely deferrable fault exists.",
+          "Its correction can affect discarded food within the observation window."
+        ],
+        "advantages": [
+          "Independent of retailer cooperation and overbuying.",
+          "Can affect multiple refrigerated food categories."
+        ],
+        "vulnerabilities": [
+          "Healthy equipment offers no opportunity.",
+          "Repair cost may overwhelm food savings.",
+          "Technician incentives could encourage unnecessary repairs.",
+          "Food effects can lag the repair beyond day fourteen."
+        ],
+        "dependencies": [
+          "Qualified diagnosis and a repair requiring neither replacement nor changed loading habits."
+        ],
+        "traits": [
+          "infrastructure correction",
+          "problem reframe",
+          "independent causal branch"
+        ],
+        "parents": [
+          "e48b0f3a-1464-49a9-89ac-4840be47886a"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Equipment inspection does not require listing food."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Replacement is excluded; only existing equipment is serviced."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Service visits and weekly study checks only."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "Household-specific operation is clear; eligible fault and waste benefit are unresolved."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 4,
+            "reason": "Conditional judgment: a relevant fault could affect several categories."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 4,
+            "reason": "Supply is unchanged, but service downtime could disrupt availability."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 5,
+            "reason": "Qualifying service requires no new resident routine."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 2,
+            "reason": "Eligibility, safe timing, and delayed effects limit inference."
+          }
+        ],
+        "reasoning": "Apply the shared protocol only after documented nonurgent diagnosis. Repair on day eight and compare service readings and refrigerated-food discard weight. Unsafe faults require immediate correction, not an experimental delay. Obtain a fixed quote and independent diagnostic criteria; do not infer long-term payback from one favorable week.\n\nDiscarded-weight reduction potential: Conditional judgment: a relevant fault could affect several categories.\nStockout protection: Supply is unchanged, but service downtime could disrupt availability.\nHabit preservation: Qualifying service requires no new resident routine.\nTwo-week testability: Eligibility, safe timing, and delayed effects limit inference.",
+        "status": "survive",
+        "id": "9e9add1c-c2ad-4c56-b3eb-cfc551ecd8b8",
+        "generation": 3,
+        "similarity": 0.041666666666666664,
+        "selection": 2.75,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 4,
+          "Stockout protection": 4,
+          "Habit preservation": 5,
+          "Two-week testability": 2
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Contrarian Reserve Isolation Under a Handling Audit",
+        "thesis": "More sealed reserves may prevent waste without buying less, but additional handling may invalidate the premise.",
+        "mechanism": "The retailer substitutes several smaller, otherwise equivalent sealed units for one large unit, keeping total food mass constant. This limits how much food is exposed each time a unit is opened.",
+        "assumptions": [
+          "Waste mainly occurs after opening.",
+          "Residents naturally consume packs sequentially.",
+          "Different pack sizes do not change serving behavior."
+        ],
+        "advantages": [
+          "Maintains total food supply while isolating unopened reserves."
+        ],
+        "vulnerabilities": [
+          "Additional opening, storage, and disposal actions challenge habit preservation.",
+          "Smaller-pack premiums and extra material can outweigh food savings.",
+          "Opening all packs together defeats the mechanism."
+        ],
+        "dependencies": [
+          "Equivalent commercial packs with matched total mass and suitable post-opening life."
+        ],
+        "traits": [
+          "exposure compartmentalization",
+          "contrarian to quantity reduction"
+        ],
+        "parents": [
+          "eb772ee3-f2bb-461e-9ccd-b505ab0e3562"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Substitution uses order mass, not household counts."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Commercial sealed packs only."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Sequential-opening prompts are prohibited."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "Net benefit without routine changes or price harm is untested."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 4,
+            "reason": "Conditional judgment: recurrent post-opening spoilage could respond strongly."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Total supplied mass is maintained."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 2,
+            "reason": "Extra package interactions remain an intrinsic weakness."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 4,
+            "reason": "Existing packs enable a quick test."
+          }
+        ],
+        "reasoning": "Apply the shared protocol and audit additional opening, storage, and disposal actions at weekly checks. No coaching is allowed. A lower discard weight with a required new routine does not solve the stated problem; this branch remains uncertain rather than validated by convenience claims.\n\nDiscarded-weight reduction potential: Conditional judgment: recurrent post-opening spoilage could respond strongly.\nStockout protection: Total supplied mass is maintained.\nHabit preservation: Extra package interactions remain an intrinsic weakness.\nTwo-week testability: Existing packs enable a quick test.",
+        "status": "weaken",
+        "id": "4fa02bfc-d6b0-4635-9129-a236a4cf5a0d",
+        "generation": 3,
+        "similarity": 0.07407407407407407,
+        "selection": 1.9722222222222223,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 4,
+          "Stockout protection": 5,
+          "Habit preservation": 2,
+          "Two-week testability": 4
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Recovered Branch: Protection That Survives Unpacking",
+        "thesis": "Food-surface preservation deserves another test where ordinary unpacking defeats protective packaging.",
+        "mechanism": "The supplier provides the same produce with a commercially authorized, food-specific edible coating that slows moisture loss or oxidation and requires no different washing or preparation.",
+        "assumptions": [
+          "A locally authorized treatment is available for the normal product.",
+          "Treatment remains effective under ordinary home conditions.",
+          "Ingredients and sensory effects are acceptable without changed preparation."
+        ],
+        "advantages": [
+          "Salvages protection that remains attached to food after packaging removal."
+        ],
+        "vulnerabilities": [
+          "Visual freshness is not proof of microbiological safety.",
+          "Sensory differences could change consumption.",
+          "Commercial premiums or undisclosed ingredients could undermine household benefit."
+        ],
+        "dependencies": [
+          "Authorized commercial supply with transparent ingredient information.",
+          "Comparable treated and untreated produce with identical ordinary preparation."
+        ],
+        "traits": [
+          "surface deterioration control",
+          "unpacking-independent protection",
+          "recovered ancestry"
+        ],
+        "parents": [
+          "ccc1b8a2-6b33-4a50-9030-76a597dc2b91"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Treatment is upstream and order-based."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "No home treatment kit or equipment is introduced."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "No preservation reminders are needed."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "Individual supply is possible; safety-compatible waste savings and value remain untested."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Conditional judgment: the treatment must address the actual deterioration pathway."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Quantity and arrival schedule remain unchanged."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 4,
+            "reason": "Identical preparation is required, but sensory acceptance is unresolved."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 3,
+            "reason": "Authorized matched supply may be difficult to obtain."
+          }
+        ],
+        "reasoning": "Recover the unselected ancestor's unchanged mechanism, not a claimed mutation. Apply the shared protocol with matched maturity, mass, and packaging. Obtain ingredient consent without encouraging longer storage or overriding ordinary safety decisions. Record water-loss and sensory confounds; this branch shares deterioration assumptions with packaging but not package-retention dependence.\n\nDiscarded-weight reduction potential: Conditional judgment: the treatment must address the actual deterioration pathway.\nStockout protection: Quantity and arrival schedule remain unchanged.\nHabit preservation: Identical preparation is required, but sensory acceptance is unresolved.\nTwo-week testability: Authorized matched supply may be difficult to obtain.",
+        "status": "survive",
+        "id": "cfad6a72-14ce-4f0b-bbce-8673bc8b3acf",
+        "generation": 3,
+        "similarity": 0.06451612903225806,
+        "selection": 2.2016129032258065,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 5,
+          "Habit preservation": 4,
+          "Two-week testability": 3
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Safe Dispatch Exposure Reduction",
+        "thesis": "Avoidable deterioration before delivery may be reduced without changing anything residents do.",
+        "mechanism": "Using existing refrigerated staging and the household's normal delivery route, the retailer keeps the same products and quantities chilled until normal dispatch and reduces avoidable unrefrigerated loading exposure, rather than allocating fresher lots.",
+        "assumptions": [
+          "Normal, safe fulfillment includes a meaningful avoidable exposure.",
+          "That exposure contributes to household disposal."
+        ],
+        "advantages": [
+          "Preserves quantities, delivery timing, and household handling.",
+          "Does not depend on preferential allocation of fresh stock."
+        ],
+        "vulnerabilities": [
+          "Well-managed fulfillment leaves little opportunity.",
+          "Extra staging labor could harm neighboring orders."
+        ],
+        "dependencies": [
+          "Retailer cooperation, existing refrigeration, and handling records.",
+          "Habit-neutral access to discarded food for measurement."
+        ],
+        "traits": [
+          "upstream loss prevention",
+          "same-lot comparison"
+        ],
+        "parents": [
+          "d26001bc-b130-4d2c-8ab6-9a42d44e04e5"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Uses order and handling records, not stored-food counts."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Uses existing retailer equipment; research weighing is offsite."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Only enrollment and weekly study checks."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "One order is independently treatable; actual household benefit remains unmeasured."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Conditional judgment: meaningful avoidable thermal damage must exist."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Quantity and scheduled arrival remain unchanged."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 5,
+            "reason": "The treatment is upstream of ordinary receipt."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 3,
+            "reason": "Requires a documented safe handling contrast."
+          }
+        ],
+        "reasoning": "Use the shared two-week protocol. Change staging on day eight, holding product, mass, packaging, and incoming quality comparable. Exposure reduction is a mechanism check, not proof of food saved. Compared with the merged branch, this is easier to attribute but addresses only transit damage.\n\nDiscarded-weight reduction potential: Conditional judgment: meaningful avoidable thermal damage must exist.\nStockout protection: Quantity and scheduled arrival remain unchanged.\nHabit preservation: The treatment is upstream of ordinary receipt.\nTwo-week testability: Requires a documented safe handling contrast.",
+        "status": "survive",
+        "id": "0fbc42a4-fc69-42ec-9676-9c6f7f56b23f",
+        "generation": 4,
+        "similarity": 0.07692307692307693,
+        "selection": 3.3846153846153846,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 5,
+          "Habit preservation": 5,
+          "Two-week testability": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Diagnosed Refrigerator Fault Trial",
+        "thesis": "A correctable equipment fault could matter more than supply-side preservation.",
+        "mechanism": "A technician services the existing refrigerator—checking its setting, door seal, condenser condition, and unobstructed fixed vents—without replacing it or asking residents to rearrange their routines.",
+        "assumptions": [
+          "A relevant, safely deferrable serviceable fault exists.",
+          "Food-waste effects can emerge within seven post-repair days."
+        ],
+        "advantages": [
+          "Independent of retailer integration.",
+          "May protect several food categories."
+        ],
+        "vulnerabilities": [
+          "Healthy equipment offers no benefit.",
+          "Repair downtime and costs could outweigh savings.",
+          "Waste effects may extend beyond the observation window."
+        ],
+        "dependencies": [
+          "Qualified diagnosis and fixed-price repair without replacement or new loading habits."
+        ],
+        "traits": [
+          "infrastructure correction",
+          "independent causal branch"
+        ],
+        "parents": [
+          "9e9add1c-c2ad-4c56-b3eb-cfc551ecd8b8"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Diagnosis inspects equipment, not food holdings."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Only the existing refrigerator is serviced."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Service and weekly checks require no daily prompts."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "The repair is household-specific; eligibility and waste benefit are unresolved."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 4,
+            "reason": "Conditional judgment: a relevant fault could affect multiple categories."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 4,
+            "reason": "Supply stays constant, but service can interrupt storage."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 5,
+            "reason": "Eligible repairs require no changed resident routine."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 2,
+            "reason": "Safe eligibility and lagged outcomes restrict inference."
+          }
+        ],
+        "reasoning": "Use the shared protocol with repair on day eight only after nonurgent diagnosis. Correct unsafe conditions immediately rather than preserving a baseline. Compare service readings and refrigerated-food discarded grams. Retain this independent branch despite its weaker short-window testability; do not combine it with upstream treatments in the first household trial.\n\nDiscarded-weight reduction potential: Conditional judgment: a relevant fault could affect multiple categories.\nStockout protection: Supply stays constant, but service can interrupt storage.\nHabit preservation: Eligible repairs require no changed resident routine.\nTwo-week testability: Safe eligibility and lagged outcomes restrict inference.",
+        "status": "survive",
+        "id": "b450c44e-f218-4f04-af2b-bed59d3c7899",
+        "generation": 4,
+        "similarity": 0.08333333333333333,
+        "selection": 3.0833333333333335,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 4,
+          "Stockout protection": 4,
+          "Habit preservation": 5,
+          "Two-week testability": 2
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Unpacking-Independent Surface Protection",
+        "thesis": "Authorized surface treatment may work where residents immediately remove packaging.",
+        "mechanism": "The supplier provides the same produce with a commercially authorized, food-specific edible coating that slows moisture loss or oxidation and requires no different washing or preparation.",
+        "assumptions": [
+          "An authorized, ingredient-acceptable commercial treatment exists.",
+          "Normal preparation and sensory acceptance remain unchanged.",
+          "Surface deterioration contributes to discarded food."
+        ],
+        "advantages": [
+          "Protection remains after ordinary unpacking.",
+          "Food quantity is maintained."
+        ],
+        "vulnerabilities": [
+          "Appearance does not establish microbiological safety.",
+          "Sensory effects or premiums could negate household value.",
+          "Water retention complicates discarded-weight interpretation."
+        ],
+        "dependencies": [
+          "Matched commercial treated and untreated supply with transparent ingredients."
+        ],
+        "traits": [
+          "surface deterioration control",
+          "unpacking-independent protection"
+        ],
+        "parents": [
+          "cfad6a72-14ce-4f0b-bbce-8673bc8b3acf"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Supplier treats ordered produce without household stocktaking."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "No household treatment equipment is introduced."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Treatment requires no reminders."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "Individual supply is possible; waste savings and acceptability require testing."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Conditional judgment: treatment must match the deterioration pathway."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "Delivered mass and timing stay constant."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 4,
+            "reason": "Preparation is unchanged by design; sensory acceptance is uncertain."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 3,
+            "reason": "Matched authorized supply may be unavailable."
+          }
+        ],
+        "reasoning": "Use the shared protocol, switching treatment on day eight while matching maturity, mass, and packaging. Record identifiable discarded-piece counts and supplier-side matched-sample water loss as interpretation checks. Never encourage longer storage or override ordinary safety decisions. Unlike the packaging merge, this branch does not assume package retention.\n\nDiscarded-weight reduction potential: Conditional judgment: treatment must match the deterioration pathway.\nStockout protection: Delivered mass and timing stay constant.\nHabit preservation: Preparation is unchanged by design; sensory acceptance is uncertain.\nTwo-week testability: Matched authorized supply may be unavailable.",
+        "status": "die",
+        "id": "8fd89a01-8036-4fc2-98cb-ec4130c1b5e6",
+        "generation": 4,
+        "similarity": 0.1388888888888889,
+        "selection": 2.638888888888889,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 5,
+          "Habit preservation": 4,
+          "Two-week testability": 3
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      },
+      {
+        "outcome": null,
+        "name": "One Container With Passive Air Exclusion",
+        "thesis": "Protecting the remaining contents might replace smaller sealed units without adding repeated package openings.",
+        "mechanism": "For a food already dispensed by squeezing, the retailer supplies equal food mass in a commercially validated air-excluding package whose internal liner collapses during the household's usual squeeze action, limiting air entry without additional resident steps.",
+        "assumptions": [
+          "A food-specific commercial package with the same familiar dispensing action exists.",
+          "Air entry materially contributes to post-opening deterioration.",
+          "Residents need no priming, special orientation, cleaning, or altered serving action."
+        ],
+        "advantages": [
+          "Salvages reserve protection while avoiding multiple containers.",
+          "Keeps total supply constant."
+        ],
+        "vulnerabilities": [
+          "Suitable commercial food packaging may not be available.",
+          "Air exclusion does not prevent all microbial contamination.",
+          "Hard-to-extract residue could increase waste."
+        ],
+        "dependencies": [
+          "Validated commercial food-contact package and equivalent normal squeeze-dispensed food."
+        ],
+        "traits": [
+          "passive air exclusion",
+          "reserve protection",
+          "handling simplification"
+        ],
+        "parents": [
+          "4fa02bfc-d6b0-4635-9129-a236a4cf5a0d"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Substitution uses ordered mass only."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "The intervention is passive commercial packaging."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "No dispensing or preservation reminders are permitted."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "Product availability, unchanged handling, and net waste benefit are untested."
+          }
+        ],
+        "changes": [
+          {
+            "parentId": "4fa02bfc-d6b0-4635-9129-a236a4cf5a0d",
+            "weakness": "Smaller sealed units intrinsically add opening and disposal actions.",
+            "before": "The retailer substitutes several smaller, otherwise equivalent sealed units for one large unit, keeping total food mass constant. This limits how much food is exposed each time a unit is opened.",
+            "after": "For a food already dispensed by squeezing, the retailer supplies equal food mass in a commercially validated air-excluding package whose internal liner collapses during the household's usual squeeze action, limiting air entry without additional resident steps.",
+            "tradeoff": "Replaces independent sealed reserves with air-exclusion dependence, narrower commercial availability, and possible trapped residue.",
+            "test": "First verify commercial suitability and identical dispensing steps. In the shared two-week trial, switch packaging on day eight; measure spoiled food plus residual food discarded inside packaging, stockouts, and any extra handling."
+          }
+        ],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 3,
+            "reason": "Conditional judgment: reduced air entry must outweigh residual-food losses."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 4,
+            "reason": "Mass is constant, but dispensing failure can create functional shortages."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 4,
+            "reason": "Potentially matches an existing action; this is not verified."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 2,
+            "reason": "Commercial availability must be established before enrollment."
+          }
+        ],
+        "reasoning": "This is an untested causal replacement, not a measured improvement. Reject the habit-preserving claim if residents must learn additional steps. Preserve the branch for a supplier feasibility test rather than inventing an improvised food-safety package.\n\nDiscarded-weight reduction potential: Conditional judgment: reduced air entry must outweigh residual-food losses.\nStockout protection: Mass is constant, but dispensing failure can create functional shortages.\nHabit preservation: Potentially matches an existing action; this is not verified.\nTwo-week testability: Commercial availability must be established before enrollment.",
+        "status": "die",
+        "id": "f3305b08-6150-4741-92b0-9c9ae77d8293",
+        "generation": 4,
+        "similarity": 0.1388888888888889,
+        "selection": 2.138888888888889,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 3,
+          "Stockout protection": 4,
+          "Habit preservation": 4,
+          "Two-week testability": 2
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      },
+      {
+        "outcome": null,
+        "name": "Transit Protection Plus Home Microclimate",
+        "thesis": "Sequential transit and home-storage damage may require complementary protection rather than a single preservation lever.",
+        "mechanism": "The retailer combines reduced unrefrigerated loading exposure using existing chilled staging with commercially validated moisture-regulating produce packaging that residents already retain, keeping product mass, delivery timing, and opening actions unchanged.",
+        "assumptions": [
+          "Both safe transit exposure and home-package moisture contribute to deterioration.",
+          "Residents already retain the supplied pack.",
+          "The combined handling and package conditions are validated for the food."
+        ],
+        "advantages": [
+          "Addresses two sequential deterioration pathways.",
+          "Recovers passive microclimate protection from an eliminated branch."
+        ],
+        "vulnerabilities": [
+          "Joint eligibility is narrower than either parent alone.",
+          "Interactions could worsen condensation or drying.",
+          "A two-week bundled test cannot identify each component's contribution."
+        ],
+        "dependencies": [
+          "Retailer staging access and a food-specific validated package.",
+          "Existing package-retention behavior without coaching."
+        ],
+        "traits": [
+          "upstream loss prevention",
+          "salvaged passive packaging",
+          "sequential protection"
+        ],
+        "parents": [
+          "d26001bc-b130-4d2c-8ab6-9a42d44e04e5",
+          "101872d8-00bc-42e3-a760-02b890553ea7"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "No manual food inventory",
+            "verdict": "met",
+            "reason": "Uses fulfillment data and a one-time packaging-habit question."
+          },
+          {
+            "constraint": "No new appliance",
+            "verdict": "met",
+            "reason": "Existing refrigeration and unpowered packaging only."
+          },
+          {
+            "constraint": "No daily notifications",
+            "verdict": "met",
+            "reason": "Neither component requires resident prompts."
+          },
+          {
+            "constraint": "Must help a single household",
+            "verdict": "unknown",
+            "reason": "One order can receive both components; their combined household benefit is unmeasured."
+          }
+        ],
+        "changes": [
+          {
+            "parentId": "d26001bc-b130-4d2c-8ab6-9a42d44e04e5",
+            "weakness": "Transit protection alone leaves moisture-driven home deterioration untreated.",
+            "before": "Using existing refrigerated staging and the household's normal delivery route, the retailer keeps the same products and quantities chilled until normal dispatch and reduces avoidable unrefrigerated loading exposure, rather than allocating fresher lots.",
+            "after": "The retailer combines reduced unrefrigerated loading exposure using existing chilled staging with commercially validated moisture-regulating produce packaging that residents already retain, keeping product mass, delivery timing, and opening actions unchanged.",
+            "tradeoff": "Adds package cost, retention dependence, and interaction uncertainty.",
+            "test": "Run the shared baseline-to-bundle trial; record exposure, package retention, discarded grams, and stockouts. Test component attribution separately before claiming synergy."
+          },
+          {
+            "parentId": "101872d8-00bc-42e3-a760-02b890553ea7",
+            "weakness": "Home microclimate protection cannot reverse deterioration accumulated before delivery.",
+            "before": "The supplier substitutes food-approved, produce-specific packaging with passive moisture absorption or calibrated ventilation while preserving the familiar opening and use pattern.",
+            "after": "The retailer combines reduced unrefrigerated loading exposure using existing chilled staging with commercially validated moisture-regulating produce packaging that residents already retain, keeping product mass, delivery timing, and opening actions unchanged.",
+            "tradeoff": "Adds retailer coordination and makes a short trial less causally specific.",
+            "test": "Verify package compatibility with chilled staging before household use. Compare the two-week bundle result with the transit-only branch under the same outcome definitions, without treating different households as matched controls."
+          }
+        ],
+        "evaluations": [
+          {
+            "dimension": "Discarded-weight reduction potential",
+            "score": 4,
+            "reason": "Conditional judgment: both pathways must matter; additive benefit is unproven."
+          },
+          {
+            "dimension": "Stockout protection",
+            "score": 5,
+            "reason": "No food is deliberately withheld or delayed."
+          },
+          {
+            "dimension": "Habit preservation",
+            "score": 4,
+            "reason": "Requires existing package retention, not a newly taught practice."
+          },
+          {
+            "dimension": "Two-week testability",
+            "score": 2,
+            "reason": "Joint eligibility and attribution are harder than for transit alone."
+          }
+        ],
+        "reasoning": "The eliminated packaging ancestor contributes a real protective mechanism, not merely its favorable score. Use the shared protocol with both changes on day eight. Exclude packaging and pad mass, and check dehydration confounds. Advance only as a bundle hypothesis; no synergy or improvement has been measured.\n\nDiscarded-weight reduction potential: Conditional judgment: both pathways must matter; additive benefit is unproven.\nStockout protection: No food is deliberately withheld or delayed.\nHabit preservation: Requires existing package retention, not a newly taught practice.\nTwo-week testability: Joint eligibility and attribution are harder than for transit alone.",
+        "status": "merge",
+        "id": "fce77a52-75b5-4c2a-b932-aa5282f8c437",
+        "generation": 4,
+        "similarity": 0.10256410256410256,
+        "selection": 2.9294871794871797,
+        "preserved": false,
+        "scores": {
+          "Discarded-weight reduction potential": 4,
+          "Stockout protection": 5,
+          "Habit preservation": 4,
+          "Two-week testability": 2
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ]
+  ],
+  "events": [
+    {
+      "type": "generation",
+      "title": "Generation 1: Eight mechanisms for a household-level test",
+      "detail": "Shared experiment: recruit one consenting household with suitable existing purchase and waste-collection arrangements. Observe seven baseline days, then apply exactly one intervention for seven days. Staff recover food from the household's usual accessible disposal streams and weigh it offsite on an existing scale, excluding packaging; residents keep no inventory, do no new sorting, and receive no daily notifications. Report grams per household-day, edible versus unavoidable fractions where identifiable, and target-category grams. Record incoming purchase mass from existing receipts to flag unequal supply. At day 14, check each week's occasions when a wanted food was unavailable, resulting emergency purchases or substitutions, and extra effort; receipts alone cannot establish stockouts. Uncaptured sink or other disposal streams remain a measurement limitation, not zero waste. Lower discarded weight is only a promising result if shortages and effort do not increase; delayed disposal beyond day 14 remains unresolved. The sequential pilot is confounded by menu and schedule variation and is not causal proof. All scores use the same four dimensions on a 1–5 favorable scale and are assumption-dependent judgments, not evidence. 'Met' denotes compliance of the proposed design, not demonstrated effectiveness. The repair reframe and pack-compartmentalization contrarian preserve alternatives to assuming that household overbuying is the correct problem.",
+      "generation": 1,
+      "candidateIds": []
+    },
+    {
+      "type": "population_test_plan",
+      "title": "Generation 2: test causal fit and hidden household effort",
+      "detail": "No experiments have been run; all scores are conditional 1–5 judgments. All eight ancestors were screened together. Six mechanisms remain; supplier-held split delivery is deprioritized for extra receiving effort and shortage risk, and edible coatings for uncertain matched commercial supply. Neither omission establishes a constraint violation. Descendants retain mechanisms unchanged, so statuses are survive or weaken, not mutations.\n\nShared two-week experiment: use one eligible household per tested branch, with days 1–7 as usual and days 8–14 receiving only that branch's intervention. Each branch must work independently; do not stack six treatments in one household. If only one household is available, test the best-fitting branch first and leave the others untested. Choose a regularly purchased, short-lived target and start at its normal replenishment boundary.\n\nMeasurement feasibility gate: researchers must be able to recover the household's existing food-disposal streams without residents sorting, logging, weighing, or changing disposal. With consent, researchers collect at both seven-day boundaries, sort recoverable food from ordinary refuse/organics offsite, exclude packaging, and weigh total food plus identifiable target-food waste in grams using the same procedure. Separate ordinarily edible food from unavoidable scraps. If sink disposal or another material stream cannot be captured without changing habits, complete household discarded weight remains unknown; do not silently treat it as zero. Inaccessible measurement makes this protocol infeasible for that household.\n\nAt days 7 and 14, use the same brief retrospective stockout check: occasions when desired food was unavailable or unusable, skipped/substituted servings, emergency purchases, and additional handling. Use existing receipts to corroborate purchases, recognizing that receipts cannot prove absence of shortages. Ask about guests, absences, and meals eaten at home without keeping a daily diary. Study checks are measurement activity, not the proposed ongoing solution.\n\nReport week-one minus week-two total and target discarded grams, percentage change only for nonzero baselines, meal-context differences, and stockout counts. Before treatment, set a practical reduction threshold appropriate to baseline waste and measurement precision. Advance only on a promising reduction with no increase in shortages or required routines. Zero baseline target waste, incomplete capture, or substantial week differences yield an inconclusive result. Two weeks provide a feasibility signal, not causal proof: carryover, delayed disposal, recall error, and observation effects remain unresolved.",
+      "generation": 2,
+      "candidateIds": []
+    },
+    {
+      "type": "population_test",
+      "title": "Generation 3: common falsification protocol, no measured winners",
+      "detail": "Evaluate all seven branches against the same gates; scores are assumption-dependent judgments, not evidence. For each eligible branch, run a separate 14-day single-household test: days 1–7 usual conditions, days 8–14 one intervention. Do not stack interventions in one household and attribute the combined result to each. If only one household is available, screen every branch together and test one eligible mechanism; the others remain untested. Before enrollment, confirm that researchers can recover that household's ordinary discard streams without asking residents to sort, log, or retain food differently. Researchers sort and weigh offsite using an existing scale, excluding packaging and reporting total food grams, potentially edible grams, and target-category grams separately. Keep collection timing and weighing delay comparable. Uncaptured sink, compost, or other disposal makes total-weight coverage incomplete, not zero. At days 7 and 14 ask once about desired food unavailable or unusable, substitutions, smaller desired meals, extra shopping, changed handling, guests, and meals away; use consented existing receipts to corroborate replacement purchases. Report W1−W2 grams and percentage only when W1 is nonzero. Advance provisionally only if reduction exceeds recorded measurement uncertainty, relevant total waste does not offset target savings, and there is no intervention-attributable stockout or required new routine. Short recall, week effects, retained food, and disposal after day 14 prevent a sustainability or causal-proof claim. Record unsubsidized household costs, supplier labor, packaging, repair downtime, and available upstream waste data; do not count research subsidies as viability or preferential allocation as system-wide savings. Use one-time, revocable, purpose-limited data consent with no marketing reuse. Zero baseline waste, missing coverage, or absent mechanism contrast yields an inconclusive test, not a constraint violation. Retain the refrigerator reframe and compartmentalization contrarian independently; do not count several preservation branches as independent confirmation.",
+      "generation": 3,
+      "candidateIds": []
+    },
+    {
+      "type": "population_test_plan",
+      "title": "Common two-week falsification protocol; no results yet",
+      "detail": "Evaluate all five branches against the same gates and outcomes. Each is an independently usable single-household intervention. With only one available household, select one eligible branch before intervention; do not stack competing branches and claim comparative evidence. Parallel trials, if available, use a separate household-level baseline for each branch. Days 1–7: normal conditions. Days 8–14: assigned intervention, with normal purchases, meals, disposal, and safety decisions unchanged. With consent, researchers intercept existing discard streams without residents sorting or logging food and weigh food offsite using existing equipment. Report total and target-food grams per week, excluding packaging; recover food residue from discarded packs where relevant. If normal streams cannot be accessed, or drain/other losses are substantial and unmeasurable, report incomplete measurement rather than inventing zero waste. At days 7 and 14, ask the same brief stockout questions: any desired food unavailable, present but unusable, replacement shopping, unwanted substitution, or reduced desired meal? Review available transaction records without inventory counts. Record occupancy, unusual meals, costs, and additional handling. A provisional positive signal requires lower target and total discarded weight beyond weighing uncertainty, no increased stockout or deprivation signal, and no required new routine. Time trends, carryover, dehydration, and weekly recall limit inference; two weeks cannot establish durable savings. Across the population, transit and the bundle share exposure assumptions; coating and packaging share deterioration assumptions; repair and air exclusion retain distinct dependencies. Scores are conditional judgments, not observations. Unavailable prerequisites remain unknown; demonstrated constraint violations or required habit changes eliminate the corresponding implementation.",
+      "generation": 4,
+      "candidateIds": []
+    }
+  ],
+  "baseline": "**Recommendation: reduce the default purchase quantity of a few short-life foods—not people’s eating routines.** Make a one-time edit to the household’s existing recurring grocery order or saved basket, using smaller packs rather than removing foods.\n\n**Mechanism:** less surplus enters the home, so less can spoil before being eaten. Cooking, meal choices, and shopping frequency stay unchanged. This requires no food inventory, new appliance, or daily notifications.\n\n### Two-week experiment\nUse one household with a normal weekly grocery cycle and an existing food-scrap collection routine.\n\n- **Week 1 — baseline:** leave purchasing unchanged. Have a helper weigh the household’s discarded food at each normal bin collection, using an existing scale or weighing it off-site. Subtract container weight and distinguish avoidable food waste from bones, peels, and other normally inedible scraps. The household keeps its usual disposal routine.\n- **Week 2 — intervention:** choose two or three perishables seen in Week 1’s waste and confirmed on grocery receipts. Reduce their next purchase by the smallest practical pack-size step. Keep everything else unchanged. Repeat the same waste measurements.\n- **Stockout check:** at the end of each week, ask once: “Did any food run out before you wanted it, causing an extra purchase, an unwanted substitution, or a skipped meal?” Record the items and incidents; check receipts for extra purchases where available.\n\n**Measure:** total avoidable discarded-food weight in grams each week, plus the weight attributable to the targeted foods. Calculate the difference and percentage change. Note unusual absences or guests.\n\n**Provisional success:** Week 2 has lower total avoidable waste, lower waste from the targeted foods, and no additional stockout incidents. Otherwise, restore or adjust quantities.\n\n**Key caveat:** this helps overbuying, not every cause of waste, and two weeks provides only a preliminary signal. Strictly zero habit change is feasible only if waste can already be collected and measured without changing disposal behavior; otherwise, measurement itself requires a small temporary exception. End-of-week stockout recall can also miss incidents.",
+  "usage": {
+    "calls": 6,
+    "input": 64335,
+    "output": 26367,
+    "cost": 1.9617
+  },
+  "baselineUsage": {
+    "calls": 1,
+    "input": 112,
+    "output": 887,
+    "cost": 0.04547
+  },
+  "evolutionUsage": {
+    "calls": 5,
+    "input": 64223,
+    "output": 25480,
+    "cost": 1.9162299999999999
+  },
+  "controlUsage": {
+    "calls": 0,
+    "input": 0,
+    "output": 0,
+    "cost": 0
+  },
+  "decision": null,
+  "comparison": null,
+  "conclusion": null,
+  "steering": [],
+  "dimensions": [
+    "Discarded-weight reduction potential",
+    "Stockout protection",
+    "Habit preservation",
+    "Two-week testability"
+  ]
+}

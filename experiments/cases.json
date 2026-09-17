@@ -1,0 +1,23 @@
+[
+  {
+    "id": "small-network",
+    "problem": "Design a social network for people who hate social media.",
+    "constraints": ["No advertising revenue", "Useful with only 20 participating users", "Buildable by two people in eight weeks", "No passive collection of personal data"],
+    "success": "Identify a paid two-week pilot with observable usage and a clear reason to stop.",
+    "heldOutChallenge": "Only four of the first twenty invited users participate. Identify exactly what value remains and what revenue assumption fails."
+  },
+  {
+    "id": "food-waste",
+    "problem": "Reduce household food waste without requiring people to change their habits.",
+    "constraints": ["No manual food inventory", "No new appliance", "No daily notifications", "Must help a single household"],
+    "success": "Identify a two-week experiment with measurable discarded-food weight and a stockout check.",
+    "heldOutChallenge": "Receipt data is incomplete and a household changes its diet halfway through the pilot. What observable result would reject the mechanism?"
+  },
+  {
+    "id": "quiet-news",
+    "problem": "Create a news product that does not reward outrage.",
+    "constraints": ["No engagement-based ranking", "A two-person editorial team", "No advertising", "No claim that neutral tone guarantees truth"],
+    "success": "Identify a paid pilot that tests both willingness to renew and visible correction of errors.",
+    "heldOutChallenge": "A calmly written article contains a material factual error. Identify how each approach discovers, corrects, and accounts for that failure."
+  }
+]
