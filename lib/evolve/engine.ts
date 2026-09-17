@@ -61,6 +61,20 @@ export type Conclusion = {
   comparison: string;
   improved: boolean;
 };
+/** What the model proposes for the next round; every field is clamped by the app. */
+export type Plan = {
+  generation: number;
+  focus: string;
+  rationale: string;
+  shock: boolean;
+  target: number;
+  addDimensions: string[];
+  retireDimensions: string[];
+  stopRequested: boolean;
+  stopReason: string;
+  stopGranted: boolean;
+  stopRefusal?: string;
+};
 export type Decision = {
   kind: 'single' | 'fork' | 'none';
   candidateIds: string[];
@@ -113,6 +127,12 @@ export type Run = {
   conclusion: Conclusion | null;
   steering: string[];
   dimensions: string[];
+  /** The accepted plan for each round after the first. */
+  plans: Plan[];
+  /** Set to the round number that resolved the run; null while it is still running. */
+  finalGeneration: number | null;
+  /** Hard ceiling on rounds, so a planned run cannot spend without bound. */
+  maxRounds: number;
   /** One model-chosen view per completed generation, index 0 = generation 1. */
   views: View[];
 };
@@ -126,6 +146,18 @@ export const dimensions = [
   'Constraints',
 ];
 export const phases = ['Generate', 'Challenge', 'Eliminate', 'Mutate + combine', 'Stress-test', 'Resolve'];
+/**
+ * Round labels for the strip. A planned run names its own rounds from the accepted
+ * focus; demo runs keep the authored six-phase arc.
+ */
+export function roundLabels(run: Run): string[] {
+  if (!run.plans?.length) return phases;
+  const short = (focus: string) => {
+    const first = focus.split(/[.;:]/)[0].trim();
+    return first.length > 26 ? first.slice(0, 24).trimEnd() + '…' : first || 'Next round';
+  };
+  return ['Generate', ...run.plans.map((p) => (p.stopGranted ? 'Resolve' : short(p.focus)))];
+}
 export const uid = () => globalThis.crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2);
 export function similarity(a: Candidate, b: Candidate) {
   const x = new Set(a.assumptions.flatMap((s) => s.toLowerCase().match(/\b\w{4,}\b/g) ?? []));
@@ -139,6 +171,8 @@ export function selectPopulation(
   generation: number,
   target: number,
   allowOpenOutcome = false,
+  /** True on the round that resolves the run, where zero, one or several may survive. */
+  resolve = generation === 6,
 ) {
   const ranked = pop
     .map((c) => {
@@ -160,7 +194,7 @@ export function selectPopulation(
     .sort((a, b) => b.selection - a.selection);
   const eligible = ranked.filter((c) => !hasFatalFailure(c));
   let chosen = eligible.slice(0, target);
-  if (generation === 6 && allowOpenOutcome) {
+  if (resolve && allowOpenOutcome) {
     const a = eligible[0],
       b = eligible[1];
     chosen = a ? [a] : [];
@@ -251,6 +285,9 @@ export function blankRun(
     steering: [],
     dimensions,
     views: [],
+    plans: [],
+    finalGeneration: null,
+    maxRounds: 8,
   };
 }
 export function validateDescent(run: Run, candidates: Candidate[]) {
@@ -322,6 +359,8 @@ export function appendGeneration(
   conclusion: Conclusion | null = null,
   /** The model's proposed layout, unvalidated. Sanitized here, once ids exist. */
   proposedView: unknown = null,
+  /** Planned runs supply the round size and say when the run resolves. */
+  options: { target?: number; resolve?: boolean } = {},
 ): Run {
   const generation = run.generation + 1;
   if (run.mode === 'live') validateDescent(run, candidates);
@@ -333,8 +372,10 @@ export function appendGeneration(
     parents: c.parents.filter((p) => ids.has(p)),
     preserved: !!c.preserved,
   }));
-  const target = [8, 6, 4, 3, 2, 1][generation - 1] ?? 1;
-  const population = selectPopulation(prepared, generation, target, run.mode === 'live');
+  // Demo runs and any caller without a plan keep the original fixed schedule.
+  const target = options.target ?? [8, 6, 4, 3, 2, 1][generation - 1] ?? 1;
+  const resolve = options.resolve ?? generation === 6;
+  const population = selectPopulation(prepared, generation, target, run.mode === 'live', resolve);
   const next = {
     ...run,
     generation,
@@ -349,7 +390,10 @@ export function appendGeneration(
       sanitizeView(proposedView, population, run.dimensions) ?? defaultView(population, run.dimensions),
     ],
   };
-  if (generation === 6) next.decision = resolveDecision(population);
+  if (resolve) {
+    next.decision = resolveDecision(population);
+    next.finalGeneration = generation;
+  }
   return next;
 }
 export function comparisonBudget(run: Run) {

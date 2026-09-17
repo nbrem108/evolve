@@ -242,7 +242,7 @@ export function Evidence({
   const comparison = run.comparison;
   const spend = comparableSpend(run);
   const demo = run.mode === 'demo';
-  const final = run.generation === 6;
+  const final = !!run.finalGeneration;
   const canCompare = final && !demo && !!run.decision && run.decision.kind !== 'none';
   return (
     <div className="evidence">

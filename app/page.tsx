@@ -24,7 +24,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Sheet, SheetContent, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { Run, Candidate, blankRun, phases, uid } from '@/lib/evolve/engine';
+import { Run, Candidate, blankRun, roundLabels, uid } from '@/lib/evolve/engine';
 import { Outcome, Evidence } from '@/components/evolve/results';
 import { ViewBlocks } from '@/components/evolve/blocks';
 import { presets, demoStep } from '@/lib/evolve/demo';
@@ -148,7 +148,7 @@ function Lineage({ run, inspect, focus }: { run: Run; inspect: (c: Candidate) =>
               style={{ left: 32 + g * 211 }}
             >
               <span>GENERATION {pad(g + 1)}</span>
-              <small>{phases[g]}</small>
+              <small>{roundLabels(run)[g]}</small>
               <div className="column-guide" />
             </div>
           ))}
@@ -157,7 +157,7 @@ function Lineage({ run, inspect, focus }: { run: Run; inspect: (c: Candidate) =>
             return (
               <button
                 key={c.id}
-                className={`specimen ${c.status} ${c.generation === 6 && c.status !== 'die' ? 'final-node' : ''}`}
+                className={`specimen ${c.status} ${c.generation === run.finalGeneration && c.status !== 'die' ? 'final-node' : ''}`}
                 style={{ left: p.x, top: p.y, animationDelay: `${(i % 8) * 65}ms` }}
                 onClick={() => inspect(c)}
               >
@@ -181,7 +181,7 @@ function Lineage({ run, inspect, focus }: { run: Run; inspect: (c: Candidate) =>
                 <strong>{c.name}</strong>
                 <span className="specimen-bottom">
                   <span>
-                    {c.generation === 6 && c.status !== 'die'
+                    {c.generation === run.finalGeneration && c.status !== 'die'
                       ? run.decision?.kind === 'fork'
                         ? 'UNRESOLVED'
                         : 'PROVISIONAL'
@@ -192,7 +192,7 @@ function Lineage({ run, inspect, focus }: { run: Run; inspect: (c: Candidate) =>
               </button>
             );
           })}
-          {run.generation < 6 && (
+          {!run.finalGeneration && (
             <div className="future-label" style={{ left: 32 + run.generation * 211, top: 400 }}>
               <span className="future-cross">+</span>
               <span>
@@ -206,7 +206,7 @@ function Lineage({ run, inspect, focus }: { run: Run; inspect: (c: Candidate) =>
       </div>
       <div className="mobile-tree">
         <div className="mobile-generation">
-          GENERATION {pad(focus)} <span>{phases[focus - 1]}</span>
+          GENERATION {pad(focus)} <span>{roundLabels(run)[focus - 1]}</span>
         </div>
         {current.map((c) => (
           <button onClick={() => inspect(c)} key={c.id} className={`mobile-specimen ${c.status}`}>
@@ -274,7 +274,7 @@ export default function Page() {
     start(true, i);
   }
   async function advance(state: Run) {
-    if (lock.current || state.generation >= 6) return;
+    if (lock.current || state.finalGeneration) return;
     const token = session.current;
     lock.current = true;
     setBusy(true);
@@ -302,7 +302,7 @@ export default function Page() {
         setShock(true);
         window.setTimeout(() => setShock(false), 4500);
       }
-      if (next.generation === 6) {
+      if (next.finalGeneration) {
         setRunning(false);
         window.setTimeout(() => {
           if (session.current === token) setTab('survivor');
@@ -319,7 +319,7 @@ export default function Page() {
     }
   }
   useEffect(() => {
-    if (!run || !running || busy || run.generation >= 6) return;
+    if (!run || !running || busy || run.finalGeneration) return;
     const t = setTimeout(() => advance(run), run.mode === 'demo' ? 6500 / speed : 1200);
     return () => clearTimeout(t);
   }, [run, running, busy, speed]);
@@ -358,7 +358,7 @@ export default function Page() {
     setRunning(false);
   }
   function intervene(text: string) {
-    if (!run || busy || run.generation >= 6 || !text.trim()) return;
+    if (!run || busy || run.finalGeneration || !text.trim()) return;
     setRun({
       ...run,
       steering: [...run.steering, text.trim()],
@@ -408,7 +408,7 @@ export default function Page() {
     setNotice('Mechanism marked for preservation.');
   }
   function combineCandidate(c: Candidate) {
-    if (!run || busy || run.generation >= 6) return;
+    if (!run || busy || run.finalGeneration) return;
     if (!combine) {
       setCombine(c.id);
       setSelected(null);
@@ -723,7 +723,7 @@ export default function Page() {
             </div>
           </section>
           <div className="generation-strip">
-            {phases.map((p, i) => (
+            {roundLabels(run).map((p, i) => (
               <button
                 key={p}
                 disabled={i >= run.generation}
@@ -754,7 +754,7 @@ export default function Page() {
                   <Activity />
                   Field notes <span className="count">{run.events.length}</span>
                 </TabsTrigger>
-                <TabsTrigger value="survivor" disabled={run.generation < 6}>
+                <TabsTrigger value="survivor" disabled={!run.finalGeneration}>
                   Outcome <ArrowUpRight />
                 </TabsTrigger>
                 <TabsTrigger value="evidence">Evidence</TabsTrigger>
@@ -866,7 +866,7 @@ export default function Page() {
                 <strong>
                   {busy
                     ? 'Astra is reasoning…'
-                    : run.generation === 6
+                    : run.finalGeneration
                       ? 'Evolution complete'
                       : running
                         ? 'Evolution in progress'
@@ -884,7 +884,7 @@ export default function Page() {
                 variant="ghost"
                 size="icon"
                 aria-label={running ? 'Pause evolution' : 'Resume evolution'}
-                disabled={run.generation >= 6 || busy}
+                disabled={!!run.finalGeneration || busy}
                 onClick={() => setRunning(!running)}
               >
                 {running ? <Pause /> : <Play />}
@@ -893,7 +893,7 @@ export default function Page() {
                 variant="ghost"
                 size="icon"
                 aria-label="Next generation"
-                disabled={run.generation >= 6 || busy}
+                disabled={!!run.finalGeneration || busy}
                 onClick={() => {
                   setRunning(false);
                   advance(run);
@@ -914,7 +914,7 @@ export default function Page() {
             <Button
               className="steer-button"
               variant="outline"
-              disabled={run.generation >= 6 || busy}
+              disabled={!!run.finalGeneration || busy}
               onClick={() => {
                 setSteeringOpen(true);
                 setRunning(false);
@@ -939,7 +939,7 @@ export default function Page() {
           {error && (
             <div className="error run-error" role="alert">
               {error}
-              {run.generation < 6 && (
+              {!run.finalGeneration && (
                 <Button variant="outline" disabled={busy} onClick={() => advance(run)}>
                   Retry generation
                 </Button>
@@ -1083,7 +1083,7 @@ export default function Page() {
               <div className="specimen-actions">
                 <Button
                   variant="outline"
-                  disabled={busy || run.generation >= 6 || inspected.preserved}
+                  disabled={busy || !!run.finalGeneration || inspected.preserved}
                   onClick={() => preserve(inspected)}
                 >
                   <Shield />
@@ -1091,7 +1091,7 @@ export default function Page() {
                 </Button>
                 <Button
                   variant="outline"
-                  disabled={busy || run.generation >= 6 || combine === inspected.id}
+                  disabled={busy || !!run.finalGeneration || combine === inspected.id}
                   onClick={() => combineCandidate(inspected)}
                 >
                   <GitMerge />

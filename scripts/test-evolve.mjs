@@ -255,6 +255,7 @@ test('strong direct comparison gets final constraints but no lineage or first in
   let r = e.blankRun('problem', ['initial'], 'success', 'live', 0);
   r.constraints.push('new constraint');
   r.generation = 6;
+  r.finalGeneration = 6;
   r.history = Array.from({ length: 6 }, () => []);
   const c = base('survivor', { outcome: conclusion });
   r.population = [c];
@@ -306,6 +307,7 @@ test('fork comparison uses the top-ranked branch and none cannot compare', async
   const mk = (kind) => {
     const r = e.blankRun('problem', ['c'], 'success', 'live', 0);
     r.generation = 6;
+    r.finalGeneration = 6;
     r.history = Array.from({ length: 6 }, () => []);
     const low = base('low', { outcome: conclusion, selection: 40 }),
       high = base('high', { outcome: { ...conclusion, experiment: 'high test' }, selection: 70 });
@@ -381,6 +383,138 @@ test('a model view survives id assignment, and a bad one falls back', () => {
     blocks: [{ type: 'candidateGrid', candidateIds: ['a candidate that does not exist'] }],
   });
   assert.ok(fallback.views[0].intent.startsWith('Default view'));
+});
+test('a planned round cannot grow, restock dimensions, or stop early', () => {
+  const run = e.blankRun('problem', ['c'], 'success', 'live', 0);
+  run.dimensions = ['Feasibility', 'Novelty', 'Constraints'];
+  run.generation = 2;
+  const changed = [
+    base('a', { changes: [{ parentId: 'p', weakness: 'w', before: 'b', after: 'a', tradeoff: 't', test: 'e' }] }),
+    base('b'),
+    base('c'),
+  ];
+  // The model wants a bigger population, a stop it has not earned, and a gutted rubric.
+  const greedy = e.resolvePlan(run, changed, {
+    target: 12,
+    stopRequested: true,
+    stopReason: 'This is clearly the answer',
+    retireDimensions: ['Feasibility', 'Novelty'],
+    addDimensions: ['Vibes'],
+  });
+  assert.equal(greedy.target, 3, 'cannot exceed the surviving population');
+  assert.equal(greedy.stopGranted, false, 'a stop is refused while mechanisms still change');
+  assert.match(greedy.stopRefusal, /still changing/);
+  assert.deepEqual(greedy.retireDimensions, [], 'a revision below the floor is discarded whole');
+  // Same request once nothing is changing any more: the stop is earned.
+  const settled = [base('a'), base('b')];
+  const done = e.resolvePlan(run, settled, { target: 2, stopRequested: true, stopReason: 'No mechanism moved' });
+  assert.equal(done.stopGranted, true);
+  // Too early to resolve, whatever the state.
+  const young = { ...run, generation: 1 };
+  assert.equal(e.resolvePlan(young, settled, { stopRequested: true }).stopGranted, false);
+  // The ceiling forces a resolution even when the model wants to keep going.
+  const late = { ...run, generation: run.maxRounds - 1 };
+  const forced = e.resolvePlan(late, changed, { stopRequested: false });
+  assert.equal(forced.stopGranted, true);
+  assert.match(forced.stopRefusal, /ceiling/);
+  // A missing plan degrades to a conservative one rather than throwing.
+  const fallback = e.resolvePlan(run, changed, null);
+  assert.equal(fallback.target, 2);
+  assert.equal(fallback.stopGranted, false);
+  assert.ok(fallback.focus.length > 0);
+});
+test('a dynamic run follows the plan, refuses an early stop, and resolves once', async () => {
+  const usage = { calls: 1, input: 10, output: 10, cost: 0.001 };
+  const dims = ['Feasibility', 'Novelty', 'Constraints'];
+  const mk = (name, extra = {}) =>
+    asOutput(
+      base(name, {
+        scores: Object.fromEntries(dims.map((d) => [d, 70])),
+        constraintChecks: [{ constraint: 'c', verdict: 'met', reason: 'within budget' }],
+        ...extra,
+      }),
+    );
+  let round = 0;
+  const seen = [];
+  const reason = async (prompt, input) => {
+    const state = JSON.parse(input);
+    round++;
+    seen.push({ round, prompt, active: state.active?.length ?? 0 });
+    if (prompt.startsWith('Answer the user')) {
+      round--;
+      return { value: { answer: 'direct answer' }, usage };
+    }
+    const resolving = prompt.includes('This is the resolving round');
+    const parents = state.active?.map((c) => c.id) ?? [];
+    const outcome = {
+      why: 'w', ancestors: 'a', inherited: 'i', assumptions: 'u', killer: 'k',
+      experiment: 'Ask 10 people; stop below 3.', comparison: 'c', improved: false,
+    };
+    const make = (n, i) => ({
+      ...mk(n),
+      parents: parents.length ? [parents[Math.min(i, parents.length - 1)]] : [],
+      status: parents.length ? 'mutate' : 'born',
+      mechanism: n + ' mechanism r' + round,
+      changes: parents.length
+        ? [{
+            parentId: parents[Math.min(i, parents.length - 1)],
+            weakness: 'w',
+            before: state.active[Math.min(i, parents.length - 1)].mechanism,
+            after: n + ' mechanism r' + round,
+            tradeoff: 't',
+            test: 'e',
+          }]
+        : [],
+      outcome: resolving ? outcome : null,
+    });
+    const names = resolving
+      ? ['Final A', 'Final B']
+      : round === 1
+        ? ['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight']
+        : ['Alpha r' + round, 'Beta r' + round, 'Gamma r' + round];
+    const candidates = names.map((n, i) => {
+      const c = make(n, i);
+      if (round === 1) c.role = i === 6 ? 'contrarian' : i === 7 ? 'reframe' : 'mainstream';
+      return c;
+    });
+    return {
+      value: {
+        candidates,
+        event: { type: 'generation', title: 'round ' + round, detail: 'd' },
+        view: { intent: 'grid', blocks: [{ type: 'candidateGrid', candidateIds: names }] },
+        // The model asks to stop immediately, every round, and to grow the population.
+        plan: {
+          focus: 'Focus for round ' + (round + 1),
+          rationale: 'because',
+          shock: round === 2,
+          target: 99,
+          addDimensions: [],
+          retireDimensions: [],
+          stopRequested: true,
+          stopReason: 'I am confident already',
+        },
+      },
+      usage,
+    };
+  };
+  let run = e.blankRun('problem', ['c'], 'success', 'live', -1);
+  for (let i = 0; i < 12 && !run.finalGeneration; i++) run = await e.executeRun(run, 'evolve', reason);
+  assert.ok(run.finalGeneration, 'the run resolves');
+  assert.ok(run.finalGeneration >= 3, 'no run resolves before the minimum rounds');
+  assert.ok(run.finalGeneration <= run.maxRounds, 'the ceiling holds');
+  assert.ok(run.plans.length >= 2);
+  assert.ok(
+    run.plans.slice(0, -1).every((p) => p.stopRefusal),
+    'every early stop request was refused with a reason',
+  );
+  assert.ok(run.plans.every((p) => p.target <= 8), 'the population never grows past the first round');
+  assert.ok(seen.some((x) => x.prompt.includes('Focus for round')), 'the accepted focus reaches the next prompt');
+  assert.ok(seen.some((x) => x.prompt.includes('environmental shock')), 'a planned shock reaches the prompt');
+  // Running again after resolution changes nothing and costs nothing.
+  const after = await e.executeRun(run, 'evolve', async () => {
+    throw new Error('should not call the model after the run resolves');
+  });
+  assert.equal(after.generation, run.generation);
 });
 let failed = 0;
 for (const [name, fn] of tests) {
