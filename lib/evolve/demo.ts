@@ -342,6 +342,28 @@ export const presets = [
     killer: 'A calm presentation does not guarantee accuracy, and a small audience may not fund reporting.',
   },
 ];
+/**
+ * Authored constraint findings. Rotating the verdicts keeps the demo honest about what
+ * a real run looks like: most constraints met, some genuinely untested, the occasional
+ * violation that eliminates an idea however well it scores.
+ */
+function demoChecks(p: (typeof presets)[number], i: number, allowViolation = false) {
+  return p.constraints.map((constraint, j) => {
+    // A violation eliminates a candidate outright, which would change the authored arc,
+    // so the demo only shows one once the early branches have had their protected rounds.
+    const verdict = allowViolation && j === 0 ? 'violated' : (i + j) % 5 === 0 ? 'unknown' : 'met';
+    return {
+      constraint,
+      verdict: verdict as 'met' | 'violated' | 'unknown',
+      reason:
+        verdict === 'met'
+          ? 'The mechanism satisfies this within the stated limits.'
+          : verdict === 'unknown'
+            ? 'Nothing in this hypothesis settles it yet; it needs a real test.'
+            : 'The mechanism cannot meet this without changing what it is.',
+    };
+  });
+}
 function specimen(p: (typeof presets)[number], i: number): Candidate {
   return {
     id: '',
@@ -362,6 +384,66 @@ function specimen(p: (typeof presets)[number], i: number): Candidate {
     preserved: false,
     similarity: 0,
     selection: 0,
+    constraintChecks: demoChecks(p, i),
+    uncertainty: i % 3 === 0 ? 'high' : 'low',
+  };
+}
+/**
+ * The layout each authored round shows. Live runs get this from the model; the demos
+ * author it so a demo round looks like what that round actually did, rather than the
+ * same grid six times.
+ */
+function demoView(g: number, names: string[], shock: string, survivors: string[]) {
+  const blocks: Record<string, unknown>[] =
+    g === 1
+      ? [
+          { type: 'heading', eyebrow: 'ROUND 01 / GENERATE', text: 'Eight ways to attack the problem.' },
+          { type: 'candidateGrid', candidateIds: names },
+          { type: 'scoreBars', candidateIds: names.slice(0, 3), dimensions: [] },
+        ]
+      : g === 2
+        ? [
+            { type: 'heading', eyebrow: 'ROUND 02 / CHALLENGE', text: 'Can any of these actually be built?' },
+            { type: 'compareTable', candidateIds: names.slice(0, 4), rows: ['mechanism', 'dependencies'] },
+            { type: 'constraintMatrix', candidateIds: names },
+          ]
+        : g === 3
+          ? [
+              { type: 'heading', eyebrow: 'ROUND 03 / ELIMINATE', text: 'Are we solving the right problem?' },
+              { type: 'constraintMatrix', candidateIds: names },
+              { type: 'scoreBars', candidateIds: names, dimensions: [] },
+            ]
+          : g === 4
+            ? [
+                { type: 'heading', eyebrow: 'ROUND 04 / MUTATE + COMBINE', text: 'Dead ideas leave useful parts.' },
+                { type: 'changeList', candidateIds: names },
+                { type: 'lineageTree', candidateIds: names },
+              ]
+            : g === 5
+              ? [
+                  { type: 'shockBanner', title: shock, detail: 'Every surviving mechanism meets the same shock.', brokenIds: [] },
+                  { type: 'candidateGrid', candidateIds: names },
+                  { type: 'callout', tone: 'risk', text: 'A shock that changes nothing is not a shock. Watch which mechanisms depend on the condition that just disappeared.' },
+                ]
+              : [
+                  { type: 'heading', eyebrow: 'ROUND 06 / RESOLVE', text: 'What survived, and how to prove it wrong.' },
+                  { type: 'compareTable', candidateIds: names, rows: ['mechanism', 'vulnerabilities'] },
+                  ...survivors.map((n) => ({ type: 'experimentCard', candidateId: n })),
+                ];
+  return {
+    intent:
+      g === 1
+        ? 'Show the starting spread and how differently the first three score.'
+        : g === 2
+          ? 'This round turned on buildability, so compare mechanisms and what each depends on.'
+          : g === 3
+            ? 'Constraints decided this round, so lead with the constraint findings.'
+            : g === 4
+              ? 'This round was about inheritance, so show the changes and where traits came from.'
+              : g === 5
+                ? 'One shock hit every candidate; show it once, then who is left.'
+                : 'Close on the surviving mechanisms and their falsification tests.',
+    blocks,
   };
 }
 export function demoStep(run: Run): Run {
@@ -381,6 +463,8 @@ export function demoStep(run: Run): Run {
             candidateIds: [],
           },
         ],
+        null,
+        demoView(1, p.names, p.shock, []),
       ),
       baseline: p.baseline,
     };
@@ -397,6 +481,9 @@ export function demoStep(run: Run): Run {
     const steer = run.steering.at(-1);
     let c: Candidate = {
       ...a,
+      // Exactly one authored elimination, on the weakest branch, after the early rounds:
+      // a constraint violation ends a candidate however well it scores.
+      constraintChecks: demoChecks(p, i + g, g === 4 && i === count - 1 && a.role === 'mainstream'),
       id: '',
       parents: merged ? [a.id, b.id] : [a.id],
       name:
@@ -525,7 +612,7 @@ export function demoStep(run: Run): Run {
             }))
         : [];
   }
-  const conclusion: Conclusion | null =
+  const finalOutcome: Conclusion | null =
     g === 6
       ? {
           why: 'It creates value in a small, independent unit and removes a repeated behavior that its ancestors required.',
@@ -538,5 +625,17 @@ export function demoStep(run: Run): Run {
           improved: false,
         }
       : null;
-  return appendGeneration(run, pool, [event], conclusion);
+  if (finalOutcome) pool[0] = { ...pool[0], outcome: finalOutcome };
+  return appendGeneration(
+    run,
+    pool,
+    [event],
+    finalOutcome,
+    demoView(
+      g,
+      pool.map((c) => c.name),
+      p.shock,
+      g === 6 ? pool.slice(0, 1).map((c) => c.name) : [],
+    ),
+  );
 }

@@ -273,7 +273,10 @@ export function ViewBlocks({
         <ViewBlock key={i} block={block} run={run} inspect={inspect} />
       ))}
       <p className="honesty">
-        This round&rsquo;s layout was chosen by the model: {view.intent}
+        {run.mode === 'demo'
+          ? 'This round’s layout is authored for the demonstration: '
+          : 'This round’s layout was chosen by the model: '}
+        {view.intent}
       </p>
     </div>
   );
