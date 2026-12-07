@@ -1,0 +1,32 @@
+{
+  "startedAt": "2026-12-07T02:25:03.380Z",
+  "model": "openai/gpt-6.2-astra (writer) + typesafe/jev-1.13 (judge)",
+  "rubric": [
+    "Satisfies the explicit constraints without hiding a violation",
+    "Explains a plausible causal mechanism and its assumptions",
+    "Identifies concrete failure modes and tradeoffs",
+    "Proposes an inexpensive falsifiable experiment with an explicit stopping threshold"
+  ],
+  "maxUsd": 3,
+  "records": [
+    {
+      "caseId": "voice-rack",
+      "file": "experiments\\results\\2026-12-07T02-25-03-378Z\\voice-rack.json",
+      "completed": false,
+      "error": null,
+      "decision": "fork",
+      "spendComparison": null,
+      "heldOutChallenge": "Teams applies its own noise suppression on top. How do you know your chain still matters?",
+      "review": null,
+      "reportedCost": 1.1748295279999998
+    }
+  ],
+  "limitations": [
+    "Three predeclared cases are a pilot, not a benchmark demonstrating general superiority.",
+    "Astra generates and reviews; same-model bias remains.",
+    "Held-out challenges are reserved for external human review and are not sent to the evolutionary engine or direct comparator.",
+    "Actual cost comparability is checked; an output-token ceiling is not matched spend.",
+    "Network failures may incur provider usage that is not reported."
+  ],
+  "reportedTotalCost": 1.1738012
+}

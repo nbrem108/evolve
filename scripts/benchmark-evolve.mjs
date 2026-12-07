@@ -23,7 +23,9 @@ const cases = JSON.parse(await fs.readFile(casesFile, 'utf8')).filter(
   (c) => !caseArg || c.id === caseArg,
 );
 if (!cases.length) throw new Error('Unknown case ID.');
-const dir = path.join('experiments', 'results', new Date().toISOString().replace(/[:.]/g, '-'));
+// --resume=<results dir> continues saved runs in place instead of starting fresh.
+const resumeDir = process.argv.find((a) => a.startsWith('--resume='))?.split('=')[1];
+const dir = resumeDir ?? path.join('experiments', 'results', new Date().toISOString().replace(/[:.]/g, '-'));
 await fs.mkdir(dir, { recursive: true });
 const raw = viaOpenRouter
   ? e.createOpenRouterReasoner(process.env.OPENROUTER_API_KEY)
@@ -63,7 +65,8 @@ const manifest = {
   ],
 };
 for (const item of cases) {
-  let run = e.blankRun(item.problem, item.constraints, item.success, 'live', -1);
+  const saved = resumeDir && (await fs.readFile(path.join(dir, item.id + '.json'), 'utf8').catch(() => null));
+  let run = saved ? JSON.parse(saved) : e.blankRun(item.problem, item.constraints, item.success, 'live', -1);
   let error = null;
   const file = path.join(dir, item.id + '.json');
   try {

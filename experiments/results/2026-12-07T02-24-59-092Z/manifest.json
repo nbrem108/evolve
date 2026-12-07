@@ -1,0 +1,32 @@
+{
+  "startedAt": "2026-12-07T02:42:36.637Z",
+  "model": "openai/gpt-6.2-astra (writer) + typesafe/jev-1.13 (judge)",
+  "rubric": [
+    "Satisfies the explicit constraints without hiding a violation",
+    "Explains a plausible causal mechanism and its assumptions",
+    "Identifies concrete failure modes and tradeoffs",
+    "Proposes an inexpensive falsifiable experiment with an explicit stopping threshold"
+  ],
+  "maxUsd": 1.3,
+  "records": [
+    {
+      "caseId": "build-lens",
+      "file": "experiments\\results\\2026-12-07T02-24-59-092Z\\build-lens.json",
+      "completed": true,
+      "error": null,
+      "decision": "single",
+      "spendComparison": null,
+      "heldOutChallenge": "The agent follows every lens and the result is still bland. Which assumption failed?",
+      "review": null,
+      "reportedCost": 1.3763242899999997
+    }
+  ],
+  "limitations": [
+    "Three predeclared cases are a pilot, not a benchmark demonstrating general superiority.",
+    "Astra generates and reviews; same-model bias remains.",
+    "Held-out challenges are reserved for external human review and are not sent to the evolutionary engine or direct comparator.",
+    "Actual cost comparability is checked; an output-token ceiling is not matched spend.",
+    "Network failures may incur provider usage that is not reported."
+  ],
+  "reportedTotalCost": 0.268154
+}

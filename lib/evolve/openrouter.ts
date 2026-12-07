@@ -9,7 +9,16 @@ export const JUDGE_MODEL = 'typesafe/jev-1.13';
 
 export function createOpenRouterReasoner(apiKey: string, model = WRITER_MODEL): Reasoner {
   return async (instructions, input, schema, options = {}) => {
-    const response = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+    // ponytail: fixed backoff on 429 (provider rate limit); a queue if parallel runs grow.
+    let response: Response | undefined;
+    for (const wait of [0, 20000, 60000]) {
+      if (wait) await new Promise((r) => setTimeout(r, wait));
+      response = await send();
+      if (response.status !== 429) break;
+    }
+    return parse(response!);
+    function send() {
+      return fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -25,13 +34,18 @@ export function createOpenRouterReasoner(apiKey: string, model = WRITER_MODEL): 
         usage: { include: true },
       }),
       signal: AbortSignal.timeout(240000),
-    });
+      });
+    }
+  };
+  async function parse(response: Response) {
     if (!response.ok)
       throw new Error(
         response.status === 401
           ? 'OpenRouter credentials were rejected.'
-          : response.status === 402 || response.status === 429
-            ? 'OpenRouter is rate limited or out of credit.'
+          : response.status === 402
+            ? 'OpenRouter is out of credit.'
+            : response.status === 429
+              ? 'OpenRouter is rate limited. Wait a minute and retry.'
             : `The writer model could not complete this request (${response.status}). Your previous state is safe.`,
       );
     const data = (await response.json()) as {
@@ -53,7 +67,7 @@ export function createOpenRouterReasoner(apiKey: string, model = WRITER_MODEL): 
     } catch {
       throw new PaidResponseError('The writer returned an unreadable response.', usage);
     }
-  };
+  }
 }
 
 export type JudgeQuestion =

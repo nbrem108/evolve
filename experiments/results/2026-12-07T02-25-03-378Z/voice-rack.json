@@ -1,0 +1,2428 @@
+{
+  "id": "df90e41c-8fcb-4c41-bd8a-5085579ae860",
+  "problem": "Sound broadcast-quality on Teams calls from a home office.",
+  "constraints": [
+    "Only free plugins",
+    "Under 20 milliseconds of added latency",
+    "One script sets it up on a new machine",
+    "Works with a dynamic microphone and a basic audio interface"
+  ],
+  "initialConstraints": [
+    "Only free plugins",
+    "Under 20 milliseconds of added latency",
+    "One script sets it up on a new machine",
+    "Works with a dynamic microphone and a basic audio interface"
+  ],
+  "success": "Three colleagues, listening blind, prefer the processed voice over the raw one.",
+  "mode": "live",
+  "preset": -1,
+  "generation": 5,
+  "population": [
+    {
+      "outcome": {
+        "why": "Test compression if the same quiet ending is intact but hard to hear both locally and on the received call. A missing ending is a different problem.",
+        "ancestors": "Earlier compressor proposals lacked a timestamped complaint, a clean setup run and an enabled-route delay measurement. None was disproved by listening.",
+        "inherited": "Gentle compression without lookahead; match loudness over the whole passage so the phrase contrast remains audible.",
+        "assumptions": "Teams must use the scripted input, and its gain control must not undo the change.",
+        "killer": "A manual input switch would fail the setup test. Even on a working route, audible pumping could cost a vote.",
+        "experiment": "On one fresh target, run the script once without manual routing. Replay one 20-second take with an emphatic phrase and a quiet ending; align the local and receiver recordings. Time 10 voiced markers against direct capture on the same clock under call load. Stop before voting unless the input is verified, the ending matches the complaint and the enabled delay upper bound is below 20 ms. Check virtual bypass for a routing effect. Have three colleagues independently choose between randomized, passage-loudness-matched received raw and processed clips; stop without acceptance below 3/3.",
+        "comparison": "This isolates the compressor in the initial placement, high-pass and compression proposal. No vote establishes that either version sounds better.",
+        "improved": false
+      },
+      "name": "Compression for an intact quiet ending",
+      "thesis": "Reduce the contrast between loud and quiet phrases only if listeners identify that contrast as the defect.",
+      "mechanism": "Use a free, zero-lookahead downward compressor at roughly 2:1. Set threshold for 2–4 dB reduction on louder phrases, then match playback loudness.",
+      "assumptions": [
+        "Quiet words survive capture and transmission."
+      ],
+      "advantages": [
+        "Tests phrase balance without moving the mic or changing its tone with EQ."
+      ],
+      "vulnerabilities": [
+        "Teams gain recovery may make room noise rise after loud words."
+      ],
+      "dependencies": [
+        "Scripted threshold calibration",
+        "Verified Teams virtual input"
+      ],
+      "traits": [
+        "Broadband dynamics"
+      ],
+      "parents": [
+        "50f9de1e-cbc7-4616-9fe0-41df9651e536"
+      ],
+      "role": "mainstream",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "Only free plugins",
+          "verdict": "met",
+          "reason": "The design requires only a free compressor."
+        },
+        {
+          "constraint": "Under 20 milliseconds of added latency",
+          "verdict": "unknown",
+          "reason": "Zero lookahead does not bound the virtual route's buffering."
+        },
+        {
+          "constraint": "One script sets it up on a new machine",
+          "verdict": "unknown",
+          "reason": "No fresh-target log verifies calibration or the input Teams actually uses."
+        },
+        {
+          "constraint": "Works with a dynamic microphone and a basic audio interface",
+          "verdict": "met",
+          "reason": "The compressor operates on the interface's ordinary mono capture."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Blind preference potential",
+          "score": 4,
+          "reason": "Plausible for intact but uneven phrases, not for lost speech."
+        },
+        {
+          "dimension": "Latency margin",
+          "score": 4,
+          "reason": "Little filter delay expected; host delay is unknown."
+        },
+        {
+          "dimension": "Deployment repeatability",
+          "score": 3,
+          "reason": "The threshold depends on preamp gain."
+        }
+      ],
+      "reasoning": "This is a conditional test of the initial recommendation, not a deployment recommendation.\n\nBlind preference potential: Plausible for intact but uneven phrases, not for lost speech.\nLatency margin: Little filter delay expected; host delay is unknown.\nDeployment repeatability: The threshold depends on preamp gain.\n\nScored by Jev, a separate judge model.",
+      "status": "survive",
+      "id": "b1285aae-e54a-43f3-9f3d-ec7b0b97e0f9",
+      "generation": 5,
+      "similarity": 0,
+      "selection": 3.6666666666666665,
+      "preserved": false,
+      "scores": {
+        "Blind preference potential": 4,
+        "Latency margin": 4,
+        "Deployment repeatability": 3
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    },
+    {
+      "outcome": {
+        "why": "If the emphatic syllable is clean locally but repeatedly rasps at the receiver, test whether lowering the input level prevents the rasp.",
+        "ancestors": "The earlier trim branch was not selected; there was no failed gain test. Its direct-route comparison remains useful because it does not depend on a virtual microphone.",
+        "inherited": "Keep the Teams mode and physical input fixed; restore the original gain to check whether the rasp returns.",
+        "assumptions": "The target exposes a writable gain control that changes the clean signal before Teams processes it.",
+        "killer": "A changed mixer readback with no change in the signal reaching Teams invalidates the test. Trim cannot recover a peak already clipped at capture.",
+        "experiment": "On one fresh target, log script-only direct input selection, gain readback and actual signal level. Send the same 20-second take three times: original, −6 dB, restored. Align the local and received peak timestamps and bound the trim route's added delay against direct capture with 10 same-clock markers under load. Stop unless setup works, the delay upper bound is below 20 ms and the same locally clean peak rasps on both original-level passes but not the trimmed pass. If this is the first qualified match, give three colleagues randomized, playback-loudness-matched received raw and trimmed clips. Accept only 3/3 independent trim votes.",
+        "comparison": "Unlike the initial chain, trim tests downstream headroom without changing phrase balance. Neither the cause nor a preference advantage has been demonstrated.",
+        "improved": false
+      },
+      "name": "Direct trim for received-only rasp",
+      "thesis": "Test headroom before Teams processing, rather than compressing a peak that is already clean at capture.",
+      "mechanism": "Keep the existing direct input and Teams mode. Have the script lower an existing OS capture-volume control by 6 dB before Teams ingests the signal; compare with its original value.",
+      "assumptions": [
+        "Received distortion is level-sensitive."
+      ],
+      "advantages": [
+        "Does not need the virtual input shared by compression, EQ and denoising."
+      ],
+      "vulnerabilities": [
+        "Automatic gain may cancel attenuation."
+      ],
+      "dependencies": [
+        "Writable capture gain",
+        "Verified direct Teams input"
+      ],
+      "traits": [
+        "Direct-route attenuation",
+        "Restored-gain control"
+      ],
+      "parents": [
+        "4da0759f-d559-4082-b6ff-23cee7d11444"
+      ],
+      "role": "reframe",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "Only free plugins",
+          "verdict": "met",
+          "reason": "No plugin is needed."
+        },
+        {
+          "constraint": "Under 20 milliseconds of added latency",
+          "verdict": "met",
+          "reason": "An existing scalar gain should add no buffering, but no target route verification or timing bound was supplied."
+        },
+        {
+          "constraint": "One script sets it up on a new machine",
+          "verdict": "unknown",
+          "reason": "Neither effective gain change nor Teams input selection has a clean-run log."
+        },
+        {
+          "constraint": "Works with a dynamic microphone and a basic audio interface",
+          "verdict": "unknown",
+          "reason": "The target interface driver may not expose writable digital gain."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Blind preference potential",
+          "score": 3,
+          "reason": "Specific to an audible level-dependent defect."
+        },
+        {
+          "dimension": "Latency margin",
+          "score": 5,
+          "reason": "The proposed path changes an existing control, not the buffer graph."
+        },
+        {
+          "dimension": "Deployment repeatability",
+          "score": 2,
+          "reason": "Gain-control support varies by driver."
+        }
+      ],
+      "reasoning": "Failure of virtual input selection would not qualify trim; trim needs its own positive setup and listening results.\n\nBlind preference potential: Specific to an audible level-dependent defect.\nLatency margin: The proposed path changes an existing control, not the buffer graph.\nDeployment repeatability: Gain-control support varies by driver.\n\nScored by Jev, a separate judge model. It overruled the writer on: Under 20 milliseconds of added latency: writer said unknown, Jev says met.",
+      "status": "survive",
+      "id": "9aa7768e-005d-4c99-966e-490687183e3d",
+      "generation": 5,
+      "similarity": 0,
+      "selection": 3.3333333333333335,
+      "preserved": false,
+      "scores": {
+        "Blind preference potential": 3,
+        "Latency margin": 5,
+        "Deployment repeatability": 2
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    }
+  ],
+  "history": [
+    [
+      {
+        "outcome": null,
+        "name": "Low-mid cut",
+        "thesis": "If close speech sounds boomy, removing the excess may be all it needs.",
+        "mechanism": "Route the interface through one causal EQ into a virtual microphone. Start with a broad 2 dB cut near 220 Hz; leave the consonant range alone.",
+        "assumptions": [
+          "The raw recording has excess low-mid energy, not merely low level."
+        ],
+        "advantages": [
+          "Preserves natural dynamics",
+          "Simple to bypass and compare"
+        ],
+        "vulnerabilities": [
+          "Can thin an already lean voice"
+        ],
+        "dependencies": [
+          "Linux with PipeWire",
+          "Teams web",
+          "PipeWire built-in biquad"
+        ],
+        "traits": [
+          "Static tonal correction"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "Uses a built-in free filter."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "No lookahead, but the virtual route is unmeasured."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "A script can write the graph; clean-install routing and browser selection need testing."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "Processes ordinary mono interface audio."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Strong if boom is audible at the receiver."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 5,
+            "reason": "No analysis window."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 4,
+            "reason": "One stock filter; device selection still varies."
+          }
+        ],
+        "reasoning": "Check for the defect before applying its inverse.\n\nBlind preference potential: Strong if boom is audible at the receiver.\nLatency margin: No analysis window.\nDeployment repeatability: One stock filter; device selection still varies.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "75a37c87-a74c-45a4-9f50-486ef0f2015d",
+        "generation": 1,
+        "similarity": 0.1111111111111111,
+        "selection": 1.6666666666666665,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 5,
+          "Deployment repeatability": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Gentle leveling",
+        "thesis": "Steadier phrase levels may matter more than a different timbre.",
+        "mechanism": "Use a free, zero-lookahead downward compressor at roughly 2:1. Set threshold for 2–4 dB reduction on louder phrases, then match playback loudness.",
+        "assumptions": [
+          "Phrase peaks are too prominent relative to quieter words."
+        ],
+        "advantages": [
+          "Tames emphatic syllables without gating pauses"
+        ],
+        "vulnerabilities": [
+          "Teams gain control may compound the compression",
+          "Makeup gain can expose room noise"
+        ],
+        "dependencies": [
+          "PipeWire virtual source",
+          "Teams web",
+          "Free compressor with lookahead disabled"
+        ],
+        "traits": [
+          "Broadband dynamics"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "Design uses only a free compressor."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "met",
+            "reason": "Attack time is not transport delay; the host route needs measurement."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Threshold calibration and default-source selection have not been automated and tested."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "Requires only its digitized mono signal."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Good prospect for uneven delivery."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 5,
+            "reason": "No deliberate signal delay."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 3,
+            "reason": "Threshold depends on interface gain."
+          }
+        ],
+        "reasoning": "Test both a quiet sentence and an emphatic one; an average-level reading alone can hide pumping.\n\nBlind preference potential: Good prospect for uneven delivery.\nLatency margin: No deliberate signal delay.\nDeployment repeatability: Threshold depends on interface gain.\n\nScored by Jev, a separate judge model. It overruled the writer on: Under 20 milliseconds of added latency: writer said unknown, Jev says met.",
+        "status": "born",
+        "id": "428a5501-80f6-441f-858d-011320b7bac9",
+        "generation": 1,
+        "similarity": 0,
+        "selection": 4,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 5,
+          "Deployment repeatability": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Quiet pauses",
+        "thesis": "A modest reduction in audible fan noise between phrases may sound more polished than stronger processing throughout.",
+        "mechanism": "Use a free downward expander keyed to input level. Sample room tone for the threshold, cap attenuation at 8 dB, and release slowly enough to retain word endings.",
+        "assumptions": [
+          "Noise is most objectionable in pauses",
+          "Speech and noise levels are separable."
+        ],
+        "advantages": [
+          "Leaves clearly voiced passages unchanged"
+        ],
+        "vulnerabilities": [
+          "Can swallow soft consonants",
+          "Teams may already suppress the same noise"
+        ],
+        "dependencies": [
+          "PipeWire host",
+          "Free no-lookahead expander",
+          "Room-tone sample"
+        ],
+        "traits": [
+          "Pause-selective attenuation"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "Only a free expander is specified."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "The envelope follower need not delay audio; buffering may."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Needs a reliable scripted quiet-room calibration and route test."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "Expansion is applied after interface capture."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 3,
+            "reason": "Depends on residual pause noise after Teams."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 5,
+            "reason": "No frame analysis required."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 3,
+            "reason": "Calibration can mistake distant speech for room tone."
+          }
+        ],
+        "reasoning": "Include whispered endings and short pauses in the test clip.\n\nBlind preference potential: Depends on residual pause noise after Teams.\nLatency margin: No frame analysis required.\nDeployment repeatability: Calibration can mistake distant speech for room tone.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "aed26d31-d8f9-489c-9dcd-32647b7671ef",
+        "generation": 1,
+        "similarity": 0.07692307692307693,
+        "selection": 1.8205128205128203,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 3,
+          "Latency margin": 5,
+          "Deployment repeatability": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Speech denoiser",
+        "thesis": "If a fan masks speech even during words, pause treatment cannot fix it.",
+        "mechanism": "Feed 48 kHz mono capture through a free RNNoise-based filter, without a second local gate. Compare received speech with the fan running.",
+        "assumptions": [
+          "Continuous noise survives Teams",
+          "Frame processing leaves enough latency budget."
+        ],
+        "advantages": [
+          "Can reduce noise underneath speech"
+        ],
+        "vulnerabilities": [
+          "May add watery consonant artifacts",
+          "Frame accumulation can spend most of the time budget"
+        ],
+        "dependencies": [
+          "RNNoise filter with known build version",
+          "48 kHz graph",
+          "Teams web"
+        ],
+        "traits": [
+          "Learned speech separation"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "RNNoise and the chosen open-source wrapper are free."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "Measure algorithmic delay plus wrapper and graph buffering; frame size alone is not the delay."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Wrapper availability, model files and graph loading need a fresh-install test."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "Consumes mono PCM; the host can negotiate the sample rate."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Potentially substantial if the fan masks words."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 1,
+            "reason": "Frame processing leaves little room for host buffers."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 2,
+            "reason": "More build and rate dependencies."
+          }
+        ],
+        "reasoning": "Measure delay first; excellent denoising cannot compensate for failing the latency limit.\n\nBlind preference potential: Potentially substantial if the fan masks words.\nLatency margin: Frame processing leaves little room for host buffers.\nDeployment repeatability: More build and rate dependencies.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "c8dd6c35-ed69-4278-af54-45f66629a181",
+        "generation": 1,
+        "similarity": 0.0625,
+        "selection": 13.833333333333334,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 40,
+          "Deployment repeatability": 2
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Selective de-essing",
+        "thesis": "Harsh sibilants may be what colleagues hear as amateur sound.",
+        "mechanism": "Use a free causal split-band de-esser; attenuate the upper band only on strong esses, initially limiting reduction to 3 dB.",
+        "assumptions": [
+          "Sibilance is objectionable in the received call, not just in headphones at the desk."
+        ],
+        "advantages": [
+          "Keeps brightness on ordinary vowels"
+        ],
+        "vulnerabilities": [
+          "Wrong band or threshold can cause a lisp"
+        ],
+        "dependencies": [
+          "Free IIR split-band de-esser",
+          "PipeWire host",
+          "Sibilant test phrase"
+        ],
+        "traits": [
+          "Frequency-selective dynamics"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "Requires only a free de-esser."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "Causal crossover avoids a long linear-phase delay; virtual capture remains untested."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Plugin controls and source assignment need a tested deployment preset."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "Works on the captured mono channel."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 3,
+            "reason": "Useful only if the call preserves the offending band."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 4,
+            "reason": "Causal crossover and no lookahead."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 3,
+            "reason": "Detector tuning depends on voice and angle."
+          }
+        ],
+        "reasoning": "Listen for both comfort on esses and intelligibility on similarly quiet consonants.\n\nBlind preference potential: Useful only if the call preserves the offending band.\nLatency margin: Causal crossover and no lookahead.\nDeployment repeatability: Detector tuning depends on voice and angle.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "63f3526c-7b73-40c3-95d6-b93e5698eab2",
+        "generation": 1,
+        "similarity": 0.09090909090909091,
+        "selection": 1.1515151515151518,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 3,
+          "Latency margin": 4,
+          "Deployment repeatability": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Hum rejection",
+        "thesis": "A narrow electrical buzz warrants a narrow fix rather than broadband cleanup.",
+        "mechanism": "During setup, inspect room tone for stable 50 or 60 Hz hum and detectable harmonics. Instantiate narrow causal notches only at confirmed lines; otherwise bypass.",
+        "assumptions": [
+          "Tonal interference is audible in the received recording."
+        ],
+        "advantages": [
+          "Avoids changing most of the voice spectrum"
+        ],
+        "vulnerabilities": [
+          "Does not remove broadband hiss",
+          "A false detection can notch a voice fundamental"
+        ],
+        "dependencies": [
+          "Quiet calibration interval",
+          "Built-in PipeWire biquads"
+        ],
+        "traits": [
+          "Measured interference cancellation"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "Notches use free built-in filters."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "Spectrum analysis is offline at setup; live graph delay still needs checking."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Detection, bypass and persistence require a clean-install trial."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "Needs no hardware controls beyond capture."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 2,
+            "reason": "No expected advantage without actual audible hum."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 5,
+            "reason": "Only short causal filters run live."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 3,
+            "reason": "Line detection must reject incidental tones."
+          }
+        ],
+        "reasoning": "Drop this branch if a quiet passage at the receiver contains no tonal interference.\n\nBlind preference potential: No expected advantage without actual audible hum.\nLatency margin: Only short causal filters run live.\nDeployment repeatability: Line detection must reject incidental tones.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "1571eba3-29fe-4958-b70c-ca3565a424a6",
+        "generation": 1,
+        "similarity": 0.1111111111111111,
+        "selection": 0.666666666666667,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 2,
+          "Latency margin": 5,
+          "Deployment repeatability": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Placement first",
+        "thesis": "The room-to-voice ratio may be the problem, not the lack of a plugin.",
+        "mechanism": "Keep the direct interface route. Compare the usual position with a closer, slightly off-axis position at matched received loudness; use a setup script to select the input and guide a peak check.",
+        "assumptions": [
+          "Current placement captures avoidable reflections",
+          "Guided physical positioning is acceptable."
+        ],
+        "advantages": [
+          "Improves capture before reflections mix into speech",
+          "No virtual audio path"
+        ],
+        "vulnerabilities": [
+          "Closer placement can increase bass and plosives",
+          "This tests acoustic treatment at capture, not a DSP-versus-bypass claim"
+        ],
+        "dependencies": [
+          "Movable microphone",
+          "Physical gain adjustment if needed"
+        ],
+        "traits": [
+          "Acoustic intervention"
+        ],
+        "parents": [],
+        "role": "contrarian",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "Uses no plugins."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "met",
+            "reason": "Adds no digital processing or buffering relative to direct capture."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "A script can guide the user but cannot reposition the microphone; clarify whether guided setup counts."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "Uses exactly that capture path."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Promising if the existing mic is distant."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 5,
+            "reason": "No extra route."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 2,
+            "reason": "Physical placement depends on the desk and operator."
+          }
+        ],
+        "reasoning": "Keep this as a separate capture comparison even if success strictly requires a processed copy of identical audio.\n\nBlind preference potential: Promising if the existing mic is distant.\nLatency margin: No extra route.\nDeployment repeatability: Physical placement depends on the desk and operator.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "f57b7880-549c-4ada-9a95-b231d9a33d61",
+        "generation": 1,
+        "similarity": 0,
+        "selection": 33,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 93,
+          "Deployment repeatability": 2
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Call-mode selection",
+        "thesis": "Optimize what colleagues receive: Teams processing itself may be degrading an already clean input.",
+        "mechanism": "Keep local capture fixed and compare the current Teams noise-suppression setting with a less aggressive available setting. Use identical source material and judge receiver recordings, not local previews.",
+        "assumptions": [
+          "The client exposes a suppression control",
+          "The office is quiet enough for reduced suppression."
+        ],
+        "advantages": [
+          "Directly tests an artifact introduced after capture",
+          "No extra plugin chain"
+        ],
+        "vulnerabilities": [
+          "Client policy may lock the setting",
+          "Less suppression may reveal keyboard noise"
+        ],
+        "dependencies": [
+          "Supported Teams client and tenant policy",
+          "Remote recording with permission"
+        ],
+        "traits": [
+          "Delivery-path intervention"
+        ],
+        "parents": [],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "Adds no plugin."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "met",
+            "reason": "No added local graph, but mode-dependent delay relative to the baseline is unmeasured."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "violated",
+            "reason": "No supported scriptable setting has been established for the user's client."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "The mode operates on ordinary Teams input audio."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Strong only if suppression is causing audible damage."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 4,
+            "reason": "No new local buffering; client internals are opaque."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 1,
+            "reason": "Control may be interactive or policy-managed."
+          }
+        ],
+        "reasoning": "This is a mode-versus-mode diagnostic, not proof of processed-versus-raw preference.\n\nBlind preference potential: Strong only if suppression is causing audible damage.\nLatency margin: No new local buffering; client internals are opaque.\nDeployment repeatability: Control may be interactive or policy-managed.\n\nScored by Jev, a separate judge model. It overruled the writer on: Under 20 milliseconds of added latency: writer said unknown, Jev says met; One script sets it up on a new machine: writer said unknown, Jev says violated.",
+        "status": "die",
+        "id": "86c70032-f280-431a-adea-2a282dcbcb95",
+        "generation": 1,
+        "similarity": 0.058823529411764705,
+        "selection": 1.5882352941176472,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 4,
+          "Deployment repeatability": 1
+        },
+        "selectionReason": "Rejected for an explicit constraint violation or fatal flaw. Its useful traits remain available."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Boom correction",
+        "thesis": "Try a low-mid cut only if colleagues hear excess bass on the untreated call.",
+        "mechanism": "Route the interface through one causal EQ into a virtual microphone. Start with a broad 2 dB cut near 220 Hz; leave the consonant range alone.",
+        "assumptions": [
+          "The bass excess survives transmission and is not just louder playback."
+        ],
+        "advantages": [
+          "Tests one audible change without altering phrase levels."
+        ],
+        "vulnerabilities": [
+          "Can remove body from a voice that already sounds thin remotely."
+        ],
+        "dependencies": [
+          "Provisional PipeWire target",
+          "Built-in biquad",
+          "Verified Teams input"
+        ],
+        "traits": [
+          "Static tonal correction"
+        ],
+        "parents": [
+          "75a37c87-a74c-45a4-9f50-486ef0f2015d"
+        ],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "Uses a free built-in EQ."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "The virtual path has not been timed."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Graph creation and Teams device selection need a clean-machine trial."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "EQ accepts the interface's digitized mono input."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Plausible if bass is the first complaint."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 4,
+            "reason": "No lookahead, but a virtual hop."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 4,
+            "reason": "A fixed stock filter needs little calibration."
+          }
+        ],
+        "reasoning": "Compare against both direct raw and virtual bypass so a routing difference is not credited to the EQ.\n\nBlind preference potential: Plausible if bass is the first complaint.\nLatency margin: No lookahead, but a virtual hop.\nDeployment repeatability: A fixed stock filter needs little calibration.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "0a7b6ee8-7249-428e-ab55-51b91857b361",
+        "generation": 2,
+        "similarity": 0.07692307692307693,
+        "selection": 2.1538461538461537,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 4,
+          "Deployment repeatability": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Phrase leveling",
+        "thesis": "If colleagues turn up the quiet words and then wince at louder ones, test compression rather than EQ.",
+        "mechanism": "Use a free, zero-lookahead downward compressor at roughly 2:1. Set threshold for 2–4 dB reduction on louder phrases, then match playback loudness.",
+        "assumptions": [
+          "Phrase-level swings are present at capture and persist at the receiver."
+        ],
+        "advantages": [
+          "Targets uneven delivery without changing the spectral balance."
+        ],
+        "vulnerabilities": [
+          "Teams gain control may undo the benefit or produce pumping."
+        ],
+        "dependencies": [
+          "Free no-lookahead compressor",
+          "Stable interface gain",
+          "Virtual source"
+        ],
+        "traits": [
+          "Broadband dynamics"
+        ],
+        "parents": [
+          "428a5501-80f6-441f-858d-011320b7bac9"
+        ],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "The compressor is specified to be free."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "Zero lookahead is not a measurement of route delay."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Threshold calibration and Teams input assignment remain untested."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "Processes the same mono interface signal as the raw route."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Conditional on audible swings rather than clipped input."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 4,
+            "reason": "Host buffers are the main expected cost."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 3,
+            "reason": "Threshold depends on preamp gain and delivery."
+          }
+        ],
+        "reasoning": "Include a quiet ending immediately after an emphatic phrase; listen for recovery as well as level.\n\nBlind preference potential: Conditional on audible swings rather than clipped input.\nLatency margin: Host buffers are the main expected cost.\nDeployment repeatability: Threshold depends on preamp gain and delivery.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "eeadefd7-1548-4703-9e0f-2a9cda4fa2eb",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 3.6666666666666665,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 4,
+          "Deployment repeatability": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Fan-under-speech removal",
+        "thesis": "If the receiver hears the fan during words, reducing noise in pauses alone misses the defect.",
+        "mechanism": "Feed 48 kHz mono capture through a free RNNoise-based filter, without a second local gate. Compare received speech with the fan running.",
+        "assumptions": [
+          "Fan noise masks syllables after Teams processing.",
+          "The enabled route fits the delay budget."
+        ],
+        "advantages": [
+          "Can separate speech and noise while both are present."
+        ],
+        "vulnerabilities": [
+          "May distort consonants or miss the latency cutoff even when bypass passes."
+        ],
+        "dependencies": [
+          "Free RNNoise wrapper",
+          "48 kHz capture graph"
+        ],
+        "traits": [
+          "Learned speech separation"
+        ],
+        "parents": [
+          "c8dd6c35-ed69-4278-af54-45f66629a181"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "Uses a free RNNoise implementation and wrapper."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "Both frame processing and wrapper buffering must be included."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Package installation, rate negotiation and client routing need testing."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "Takes digitized mono audio; no special microphone is required."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Could help substantially if continuous masking dominates."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 1,
+            "reason": "Frame processing adds cost beyond the shared route."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 2,
+            "reason": "Wrapper and rate requirements add failure points."
+          }
+        ],
+        "reasoning": "Time a voiced transient that survives suppression. A suppressed marker is a missing measurement, not zero delay.\n\nBlind preference potential: Could help substantially if continuous masking dominates.\nLatency margin: Frame processing adds cost beyond the shared route.\nDeployment repeatability: Wrapper and rate requirements add failure points.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "12e6c9f6-e34a-4aa4-a436-ebb674be8be7",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 16.333333333333332,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 43,
+          "Deployment repeatability": 2
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Capture-distance control",
+        "thesis": "If room reflections are already audible locally, getting the microphone closer may matter more than processing.",
+        "mechanism": "Keep the direct interface route. Compare the usual position with a closer, slightly off-axis position at matched received loudness; use a setup script to select the input and guide a peak check.",
+        "assumptions": [
+          "The mic can move closer without clipping or excessive proximity bass."
+        ],
+        "advantages": [
+          "Changes the ratio of direct voice to room sound before capture."
+        ],
+        "vulnerabilities": [
+          "Placement cannot be reproduced by software alone."
+        ],
+        "dependencies": [
+          "Movable microphone",
+          "Marked test positions"
+        ],
+        "traits": [
+          "Acoustic intervention",
+          "Direct-route control"
+        ],
+        "parents": [
+          "f57b7880-549c-4ada-9a95-b231d9a33d61"
+        ],
+        "role": "contrarian",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "No plugin."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "met",
+            "reason": "Uses the unchanged direct capture route and a shorter acoustic path."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "violated",
+            "reason": "Input selection is untested; clarify whether script-guided physical positioning counts."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "Uses those devices directly."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Promising for a distant or reflective baseline."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 5,
+            "reason": "No additional digital stage."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 2,
+            "reason": "Desk geometry and user positioning vary."
+          }
+        ],
+        "reasoning": "A placement win identifies a capture problem; it does not establish processed-over-raw preference for the same take.\n\nBlind preference potential: Promising for a distant or reflective baseline.\nLatency margin: No additional digital stage.\nDeployment repeatability: Desk geometry and user positioning vary.\n\nScored by Jev, a separate judge model. It overruled the writer on: One script sets it up on a new machine: writer said unknown, Jev says violated.",
+        "status": "die",
+        "id": "efe1d6a9-cacf-4d8a-bc43-158f8f7ca86e",
+        "generation": 2,
+        "similarity": 0.07692307692307693,
+        "selection": 39.48717948717949,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 92,
+          "Deployment repeatability": 28
+        },
+        "selectionReason": "Rejected for an explicit constraint violation or fatal flaw. Its useful traits remain available."
+      },
+      {
+        "outcome": null,
+        "name": "Unaltered input, received-path check",
+        "thesis": "If a word ending is intact locally but missing at the receiver, do not start by filtering the microphone.",
+        "mechanism": "Deploy direct capture at the existing Teams mode. Record the local input and received call; for diagnosis only, replay the same input at a second suppression setting if available, then restore the original mode.",
+        "assumptions": [
+          "A received-only artifact recurs with the same source material."
+        ],
+        "advantages": [
+          "Separates a clean capture from damage introduced later without requiring a mode override in deployment."
+        ],
+        "vulnerabilities": [
+          "A locked setting prevents mode attribution; a local/remote difference alone does not identify suppression."
+        ],
+        "dependencies": [
+          "Consenting receiver",
+          "Direct input selection",
+          "Alternate mode for the optional contrast"
+        ],
+        "traits": [
+          "Transmission control",
+          "No local DSP"
+        ],
+        "parents": [
+          "86c70032-f280-431a-adea-2a282dcbcb95"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "No plugin."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "met",
+            "reason": "The deployed baseline changes neither the route nor the mode."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "violated",
+            "reason": "No mode override is needed, but script-only selection of the direct Teams input is unverified."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "Retains the direct interface input."
+          }
+        ],
+        "changes": [
+          {
+            "parentId": "86c70032-f280-431a-adea-2a282dcbcb95",
+            "weakness": "The proposed fix depended on deploying a client setting that might be manual or locked.",
+            "before": "Keep local capture fixed and compare the current Teams noise-suppression setting with a less aggressive available setting. Use identical source material and judge receiver recordings, not local previews.",
+            "after": "Deploy direct capture at the existing Teams mode. Record the local input and received call; for diagnosis only, replay the same input at a second suppression setting if available, then restore the original mode.",
+            "tradeoff": "Retains a transmission diagnostic but supplies no processed treatment of its own.",
+            "test": "With unchanged local audio, check whether a missing ending returns remotely when only suppression changes; repeat in reversed order."
+          }
+        ],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 1,
+            "reason": "Identical deployed audio is a null control, not a preference claim."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 5,
+            "reason": "The deployed route is direct."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 3,
+            "reason": "No mode change to persist; client input still needs verification."
+          }
+        ],
+        "reasoning": "Use this branch to challenge the premise that adding local DSP will improve the call, not as a substitute for a winning processed clip.\n\nBlind preference potential: Identical deployed audio is a null control, not a preference claim.\nLatency margin: The deployed route is direct.\nDeployment repeatability: No mode change to persist; client input still needs verification.\n\nScored by Jev, a separate judge model. It overruled the writer on: One script sets it up on a new machine: writer said unknown, Jev says violated.",
+        "status": "die",
+        "id": "0ccc8280-5555-465a-90ff-a690a6789683",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 3,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 1,
+          "Latency margin": 5,
+          "Deployment repeatability": 3
+        },
+        "selectionReason": "Rejected for an explicit constraint violation or fatal flaw. Its useful traits remain available."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Boom correction",
+        "thesis": "Test a bass cut first only if the raw take sounds boomy both locally and to colleagues.",
+        "mechanism": "Route the interface through one causal EQ into a virtual microphone. Start with a broad 2 dB cut near 220 Hz; leave the consonant range alone.",
+        "assumptions": [
+          "Excess bass, rather than playback level, explains the complaint."
+        ],
+        "advantages": [
+          "One reversible change; leaves phrase dynamics intact."
+        ],
+        "vulnerabilities": [
+          "May thin the voice without improving clarity."
+        ],
+        "dependencies": [
+          "Free causal EQ on the actual OS",
+          "Teams-visible virtual input"
+        ],
+        "traits": [
+          "Static tonal correction"
+        ],
+        "parents": [
+          "0a7b6ee8-7249-428e-ab55-51b91857b361"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "The design uses only a free EQ."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "No loaded measurement for the enabled route."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Actual client and clean-install log are missing."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "EQ processes the interface's digitized mono signal."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Plausible for an audibly boomy baseline."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 4,
+            "reason": "Little filter delay expected; buffering may dominate."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 4,
+            "reason": "Fixed coefficients if the route is scriptable."
+          }
+        ],
+        "reasoning": "Compare EQ with virtual bypass as well as direct raw; otherwise a change caused by switching inputs could be credited to the cut.\n\nBlind preference potential: Plausible for an audibly boomy baseline.\nLatency margin: Little filter delay expected; buffering may dominate.\nDeployment repeatability: Fixed coefficients if the route is scriptable.\n\nScored by Jev, a separate judge model.",
+        "status": "die",
+        "id": "d4ee06a3-3cbf-4b2e-bf34-fc7e3eb35ed6",
+        "generation": 3,
+        "similarity": 0.08333333333333333,
+        "selection": 2,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 4,
+          "Deployment repeatability": 4
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      },
+      {
+        "outcome": null,
+        "name": "Phrase leveling",
+        "thesis": "Test compression first if quiet words and emphatic peaks are the shared complaint and neither is clipped at capture.",
+        "mechanism": "Use a free, zero-lookahead downward compressor at roughly 2:1. Set threshold for 2–4 dB reduction on louder phrases, then match playback loudness.",
+        "assumptions": [
+          "The level swings survive Teams processing."
+        ],
+        "advantages": [
+          "Tests phrase balance without changing the intended tone."
+        ],
+        "vulnerabilities": [
+          "Client gain control can amplify recovery noise."
+        ],
+        "dependencies": [
+          "Stable preamp gain",
+          "Free compressor and verified virtual route"
+        ],
+        "traits": [
+          "Broadband dynamics"
+        ],
+        "parents": [
+          "eeadefd7-1548-4703-9e0f-2a9cda4fa2eb"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "Only a free compressor is specified."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "Disabling lookahead does not measure host delay."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Input selection and threshold calibration lack a clean-run log."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "The compressor takes ordinary mono interface audio."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Conditional on uneven phrases rather than missing words."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 4,
+            "reason": "No deliberate lookahead; route cost unknown."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 3,
+            "reason": "Threshold depends on capture level."
+          }
+        ],
+        "reasoning": "Use one passage containing an emphatic phrase followed by a quiet ending. Match loudness over the passage, not word by word.\n\nBlind preference potential: Conditional on uneven phrases rather than missing words.\nLatency margin: No deliberate lookahead; route cost unknown.\nDeployment repeatability: Threshold depends on capture level.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "f5beede1-ca49-4e3b-b9a3-3d49e1b66227",
+        "generation": 3,
+        "similarity": 0.11764705882352941,
+        "selection": 0.8431372549019609,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 4,
+          "Deployment repeatability": 3
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Fan-under-speech removal",
+        "thesis": "Test speech separation first if listeners identify fan noise during words, not just between them.",
+        "mechanism": "Feed 48 kHz mono capture through a free RNNoise-based filter, without a second local gate. Compare received speech with the fan running.",
+        "assumptions": [
+          "Continuous noise masks speech at the receiver."
+        ],
+        "advantages": [
+          "Acts while noise and speech overlap."
+        ],
+        "vulnerabilities": [
+          "Frame buffering costs time; separation can damage consonants."
+        ],
+        "dependencies": [
+          "Free RNNoise wrapper",
+          "Verified 48 kHz path"
+        ],
+        "traits": [
+          "Learned speech separation"
+        ],
+        "parents": [
+          "12e6c9f6-e34a-4aa4-a436-ebb674be8be7"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "The model and specified wrapper are free."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "No enabled measurement includes both frame accumulation and route buffers."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Wrapper installation and rate negotiation are untested on the target."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "Accepts digitized mono speech without special microphone hardware."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Potentially useful for masking underneath words."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 1,
+            "reason": "Frame processing spends part of the same budget as the virtual route."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 2,
+            "reason": "Wrapper and sample-rate requirements add dependencies."
+          }
+        ],
+        "reasoning": "A bypass timing result is insufficient. Use a voiced timing marker that survives the filter; an erased marker yields no measurement.\n\nBlind preference potential: Potentially useful for masking underneath words.\nLatency margin: Frame processing spends part of the same budget as the virtual route.\nDeployment repeatability: Wrapper and sample-rate requirements add dependencies.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "c17f9196-3143-4c1d-9dd8-f0583fbff35d",
+        "generation": 3,
+        "similarity": 0,
+        "selection": 2.3333333333333335,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 1,
+          "Deployment repeatability": 2
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Direct-input gain trim",
+        "thesis": "A clean local take may reach Teams too hot. Test attenuation before client processing rather than adding a virtual filter.",
+        "mechanism": "Keep the existing direct input and Teams mode. Have the script lower an existing OS capture-volume control by 6 dB before Teams ingests the signal; compare with its original value.",
+        "assumptions": [
+          "The control is scriptable, acts after clean conversion, and affects Teams input.",
+          "The received-only distortion depends on input level."
+        ],
+        "advantages": [
+          "Tests a received-only defect without moving the mic, changing client mode or adding a virtual device."
+        ],
+        "vulnerabilities": [
+          "Cannot undo preamp clipping; client gain control may cancel the trim."
+        ],
+        "dependencies": [
+          "Writable capture control on the target",
+          "Receiver recording of the same emphatic passage"
+        ],
+        "traits": [
+          "Direct-route level intervention",
+          "Local versus received comparison"
+        ],
+        "parents": [
+          "0ccc8280-5555-465a-90ff-a690a6789683"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "No plugin is used."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "met",
+            "reason": "No new stage is intended; the actual control and route are not verified."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Must demonstrate writable gain and the correct Teams input without manual repair."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "unknown",
+            "reason": "Some interface drivers expose no writable digital capture gain."
+          }
+        ],
+        "changes": [
+          {
+            "parentId": "0ccc8280-5555-465a-90ff-a690a6789683",
+            "weakness": "The direct-route diagnostic could localize damage but offered no processed treatment.",
+            "before": "Deploy direct capture at the existing Teams mode. Record the local input and received call; for diagnosis only, replay the same input at a second suppression setting if available, then restore the original mode.",
+            "after": "Keep the existing direct input and Teams mode. Have the script lower an existing OS capture-volume control by 6 dB before Teams ingests the signal; compare with its original value.",
+            "tradeoff": "Avoids a client-mode override but needs a working upstream level control and a level-sensitive defect.",
+            "test": "Replay the same clean passage at original, trimmed and restored gain. Verify the input level changes; check whether received rasp disappears only on the trimmed pass after playback loudness matching."
+          }
+        ],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 3,
+            "reason": "A simple trim helps only if downstream distortion is level-dependent."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 5,
+            "reason": "An existing scalar control should need no extra buffer."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 2,
+            "reason": "Control availability depends on driver and client."
+          }
+        ],
+        "reasoning": "Retains the eliminated ancestor's direct-route control, not its deployment claim. A receiver-only fault is a reason to investigate Teams, not evidence that gain is the cause.\n\nBlind preference potential: A simple trim helps only if downstream distortion is level-dependent.\nLatency margin: An existing scalar control should need no extra buffer.\nDeployment repeatability: Control availability depends on driver and client.\n\nScored by Jev, a separate judge model. It overruled the writer on: Under 20 milliseconds of added latency: writer said unknown, Jev says met.",
+        "status": "mutate",
+        "id": "359d672d-d6f4-406f-8c94-585dd4f2ef83",
+        "generation": 3,
+        "similarity": 0.11764705882352941,
+        "selection": 28.176470588235293,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 3,
+          "Latency margin": 88,
+          "Deployment repeatability": 2
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Uneven phrase levels",
+        "thesis": "Choose compression if colleagues flag a quiet ending after an emphatic phrase and both are intact in the raw capture.",
+        "mechanism": "Use a free, zero-lookahead downward compressor at roughly 2:1. Set threshold for 2–4 dB reduction on louder phrases, then match playback loudness.",
+        "assumptions": [
+          "The level swing is audible after Teams processing."
+        ],
+        "advantages": [
+          "Can reduce the contrast without gating quiet words."
+        ],
+        "vulnerabilities": [
+          "Teams gain recovery may make the room noise surge."
+        ],
+        "dependencies": [
+          "Scripted threshold calibration",
+          "Teams-visible virtual input"
+        ],
+        "traits": [
+          "Broadband dynamics"
+        ],
+        "parents": [
+          "f5beede1-ca49-4e3b-b9a3-3d49e1b66227"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "Only a free compressor is specified."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "No enabled-route delay was supplied."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "No clean-run log shows calibration and Teams input selection."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "The compressor accepts the interface's mono audio."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Promising for level swings, not for lost syllables."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 4,
+            "reason": "No lookahead; virtual buffering still counts."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 3,
+            "reason": "Threshold depends on input gain."
+          }
+        ],
+        "reasoning": "Match loudness across the whole passage. Matching each phrase separately would erase the effect being tested.\n\nBlind preference potential: Promising for level swings, not for lost syllables.\nLatency margin: No lookahead; virtual buffering still counts.\nDeployment repeatability: Threshold depends on input gain.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "50f9de1e-cbc7-4616-9fe0-41df9651e536",
+        "generation": 4,
+        "similarity": 0.15384615384615385,
+        "selection": 2.4358974358974357,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 4,
+          "Deployment repeatability": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Fan masking during words",
+        "thesis": "Choose separation if the receiver identifies fan noise underneath particular syllables, not just during pauses.",
+        "mechanism": "Feed 48 kHz mono capture through a free RNNoise-based filter, without a second local gate. Compare received speech with the fan running.",
+        "assumptions": [
+          "Noise overlaps speech in the capture and remains objectionable remotely."
+        ],
+        "advantages": [
+          "Treats overlapping noise rather than muting gaps."
+        ],
+        "vulnerabilities": [
+          "Consonants can sound watery.",
+          "Frame accumulation consumes latency budget."
+        ],
+        "dependencies": [
+          "Free RNNoise wrapper",
+          "48 kHz input"
+        ],
+        "traits": [
+          "Speech separation"
+        ],
+        "parents": [
+          "c17f9196-3143-4c1d-9dd8-f0583fbff35d"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "The model and specified wrapper are free."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "No same-clock result includes the enabled filter and its buffers."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Wrapper installation, rate and selected input have no target log."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "The filter takes digitized mono speech."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Could help if masking matters more than consonant artifacts."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 1,
+            "reason": "Frames add cost beyond the shared virtual route."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 2,
+            "reason": "The wrapper and sample rate must both be configured."
+          }
+        ],
+        "reasoning": "Time a voiced marker that survives separation. A missing marker gives no delay result.\n\nBlind preference potential: Could help if masking matters more than consonant artifacts.\nLatency margin: Frames add cost beyond the shared virtual route.\nDeployment repeatability: The wrapper and sample rate must both be configured.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "d0eac6b0-7659-436a-a14b-bd4ddbe96dcd",
+        "generation": 4,
+        "similarity": 0,
+        "selection": 2.3333333333333335,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 1,
+          "Deployment repeatability": 2
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Received peak distortion",
+        "thesis": "Choose direct-input trim only if emphatic peaks are clean locally and the received rasp changes reproducibly with input level.",
+        "mechanism": "Keep the existing direct input and Teams mode. Have the script lower an existing OS capture-volume control by 6 dB before Teams ingests the signal; compare with its original value.",
+        "assumptions": [
+          "The control changes the signal reaching Teams.",
+          "Downstream distortion is level-sensitive."
+        ],
+        "advantages": [
+          "Independent of the virtual input shared by the filters."
+        ],
+        "vulnerabilities": [
+          "Cannot repair clipped capture.",
+          "Client gain control may cancel the change."
+        ],
+        "dependencies": [
+          "Writable driver control",
+          "Verified direct Teams input"
+        ],
+        "traits": [
+          "Direct-route attenuation",
+          "Local and received comparison"
+        ],
+        "parents": [
+          "359d672d-d6f4-406f-8c94-585dd4f2ef83"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "No plugin is required."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "met",
+            "reason": "Changing the scalar on the existing direct path adds no stage; this does not qualify a fallback virtual path."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "No log verifies input selection, gain readback and signal change."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "unknown",
+            "reason": "The target driver may not expose writable capture gain."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 3,
+            "reason": "Specific to level-sensitive downstream damage."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 5,
+            "reason": "Reuses the existing gain control."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 2,
+            "reason": "Driver controls vary."
+          }
+        ],
+        "reasoning": "Use original, trimmed and restored passes of the same peaks. A missing word at the receiver alone does not implicate gain.\n\nBlind preference potential: Specific to level-sensitive downstream damage.\nLatency margin: Reuses the existing gain control.\nDeployment repeatability: Driver controls vary.\n\nScored by Jev, a separate judge model.",
+        "status": "die",
+        "id": "4da0759f-d559-4082-b6ff-23cee7d11444",
+        "generation": 4,
+        "similarity": 0.15384615384615385,
+        "selection": 2.1025641025641026,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 3,
+          "Latency margin": 5,
+          "Deployment repeatability": 2
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      },
+      {
+        "outcome": null,
+        "name": "Low-mid boom control",
+        "thesis": "Keep the earlier EQ as a conditional comparison for boom heard on the same vowels locally and remotely, not as a default preset.",
+        "mechanism": "Route the interface through one causal EQ into a virtual microphone. Start with a broad 2 dB cut near 220 Hz; leave the consonant range alone.",
+        "assumptions": [
+          "Excess low-mid energy is the listener's complaint."
+        ],
+        "advantages": [
+          "Changes tone without changing phrase balance."
+        ],
+        "vulnerabilities": [
+          "Can thin an already clear voice."
+        ],
+        "dependencies": [
+          "Free causal EQ",
+          "Verified virtual input"
+        ],
+        "traits": [
+          "Static tone correction",
+          "Virtual bypass control"
+        ],
+        "parents": [
+          "d4ee06a3-3cbf-4b2e-bf34-fc7e3eb35ed6"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "Only a free EQ is specified."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "The loaded virtual path is unmeasured."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "No target run establishes the graph and selects it in Teams."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "EQ acts on the interface's mono output."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 3,
+            "reason": "Useful for reported boom; no such report is supplied."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 4,
+            "reason": "Short causal filter but shared virtual buffering."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 4,
+            "reason": "Fixed coefficients need no level calibration."
+          }
+        ],
+        "reasoning": "Salvage the ancestor's bypass control for all three filters. If direct raw and virtual bypass already sound different, an enabled-versus-direct preference alone cannot isolate the filter's contribution.\n\nBlind preference potential: Useful for reported boom; no such report is supplied.\nLatency margin: Short causal filter but shared virtual buffering.\nDeployment repeatability: Fixed coefficients need no level calibration.\n\nScored by Jev, a separate judge model.",
+        "status": "weaken",
+        "id": "dd802e42-aa35-4e6a-a868-b1ba25cc7ae0",
+        "generation": 4,
+        "similarity": 0,
+        "selection": 3.6666666666666665,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 3,
+          "Latency margin": 4,
+          "Deployment repeatability": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ],
+    [
+      {
+        "outcome": {
+          "why": "Test compression if the same quiet ending is intact but hard to hear both locally and on the received call. A missing ending is a different problem.",
+          "ancestors": "Earlier compressor proposals lacked a timestamped complaint, a clean setup run and an enabled-route delay measurement. None was disproved by listening.",
+          "inherited": "Gentle compression without lookahead; match loudness over the whole passage so the phrase contrast remains audible.",
+          "assumptions": "Teams must use the scripted input, and its gain control must not undo the change.",
+          "killer": "A manual input switch would fail the setup test. Even on a working route, audible pumping could cost a vote.",
+          "experiment": "On one fresh target, run the script once without manual routing. Replay one 20-second take with an emphatic phrase and a quiet ending; align the local and receiver recordings. Time 10 voiced markers against direct capture on the same clock under call load. Stop before voting unless the input is verified, the ending matches the complaint and the enabled delay upper bound is below 20 ms. Check virtual bypass for a routing effect. Have three colleagues independently choose between randomized, passage-loudness-matched received raw and processed clips; stop without acceptance below 3/3.",
+          "comparison": "This isolates the compressor in the initial placement, high-pass and compression proposal. No vote establishes that either version sounds better.",
+          "improved": false
+        },
+        "name": "Compression for an intact quiet ending",
+        "thesis": "Reduce the contrast between loud and quiet phrases only if listeners identify that contrast as the defect.",
+        "mechanism": "Use a free, zero-lookahead downward compressor at roughly 2:1. Set threshold for 2–4 dB reduction on louder phrases, then match playback loudness.",
+        "assumptions": [
+          "Quiet words survive capture and transmission."
+        ],
+        "advantages": [
+          "Tests phrase balance without moving the mic or changing its tone with EQ."
+        ],
+        "vulnerabilities": [
+          "Teams gain recovery may make room noise rise after loud words."
+        ],
+        "dependencies": [
+          "Scripted threshold calibration",
+          "Verified Teams virtual input"
+        ],
+        "traits": [
+          "Broadband dynamics"
+        ],
+        "parents": [
+          "50f9de1e-cbc7-4616-9fe0-41df9651e536"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "The design requires only a free compressor."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "unknown",
+            "reason": "Zero lookahead does not bound the virtual route's buffering."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "No fresh-target log verifies calibration or the input Teams actually uses."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "met",
+            "reason": "The compressor operates on the interface's ordinary mono capture."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 4,
+            "reason": "Plausible for intact but uneven phrases, not for lost speech."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 4,
+            "reason": "Little filter delay expected; host delay is unknown."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 3,
+            "reason": "The threshold depends on preamp gain."
+          }
+        ],
+        "reasoning": "This is a conditional test of the initial recommendation, not a deployment recommendation.\n\nBlind preference potential: Plausible for intact but uneven phrases, not for lost speech.\nLatency margin: Little filter delay expected; host delay is unknown.\nDeployment repeatability: The threshold depends on preamp gain.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "b1285aae-e54a-43f3-9f3d-ec7b0b97e0f9",
+        "generation": 5,
+        "similarity": 0,
+        "selection": 3.6666666666666665,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 4,
+          "Latency margin": 4,
+          "Deployment repeatability": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": {
+          "why": "If the emphatic syllable is clean locally but repeatedly rasps at the receiver, test whether lowering the input level prevents the rasp.",
+          "ancestors": "The earlier trim branch was not selected; there was no failed gain test. Its direct-route comparison remains useful because it does not depend on a virtual microphone.",
+          "inherited": "Keep the Teams mode and physical input fixed; restore the original gain to check whether the rasp returns.",
+          "assumptions": "The target exposes a writable gain control that changes the clean signal before Teams processes it.",
+          "killer": "A changed mixer readback with no change in the signal reaching Teams invalidates the test. Trim cannot recover a peak already clipped at capture.",
+          "experiment": "On one fresh target, log script-only direct input selection, gain readback and actual signal level. Send the same 20-second take three times: original, −6 dB, restored. Align the local and received peak timestamps and bound the trim route's added delay against direct capture with 10 same-clock markers under load. Stop unless setup works, the delay upper bound is below 20 ms and the same locally clean peak rasps on both original-level passes but not the trimmed pass. If this is the first qualified match, give three colleagues randomized, playback-loudness-matched received raw and trimmed clips. Accept only 3/3 independent trim votes.",
+          "comparison": "Unlike the initial chain, trim tests downstream headroom without changing phrase balance. Neither the cause nor a preference advantage has been demonstrated.",
+          "improved": false
+        },
+        "name": "Direct trim for received-only rasp",
+        "thesis": "Test headroom before Teams processing, rather than compressing a peak that is already clean at capture.",
+        "mechanism": "Keep the existing direct input and Teams mode. Have the script lower an existing OS capture-volume control by 6 dB before Teams ingests the signal; compare with its original value.",
+        "assumptions": [
+          "Received distortion is level-sensitive."
+        ],
+        "advantages": [
+          "Does not need the virtual input shared by compression, EQ and denoising."
+        ],
+        "vulnerabilities": [
+          "Automatic gain may cancel attenuation."
+        ],
+        "dependencies": [
+          "Writable capture gain",
+          "Verified direct Teams input"
+        ],
+        "traits": [
+          "Direct-route attenuation",
+          "Restored-gain control"
+        ],
+        "parents": [
+          "4da0759f-d559-4082-b6ff-23cee7d11444"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Only free plugins",
+            "verdict": "met",
+            "reason": "No plugin is needed."
+          },
+          {
+            "constraint": "Under 20 milliseconds of added latency",
+            "verdict": "met",
+            "reason": "An existing scalar gain should add no buffering, but no target route verification or timing bound was supplied."
+          },
+          {
+            "constraint": "One script sets it up on a new machine",
+            "verdict": "unknown",
+            "reason": "Neither effective gain change nor Teams input selection has a clean-run log."
+          },
+          {
+            "constraint": "Works with a dynamic microphone and a basic audio interface",
+            "verdict": "unknown",
+            "reason": "The target interface driver may not expose writable digital gain."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Blind preference potential",
+            "score": 3,
+            "reason": "Specific to an audible level-dependent defect."
+          },
+          {
+            "dimension": "Latency margin",
+            "score": 5,
+            "reason": "The proposed path changes an existing control, not the buffer graph."
+          },
+          {
+            "dimension": "Deployment repeatability",
+            "score": 2,
+            "reason": "Gain-control support varies by driver."
+          }
+        ],
+        "reasoning": "Failure of virtual input selection would not qualify trim; trim needs its own positive setup and listening results.\n\nBlind preference potential: Specific to an audible level-dependent defect.\nLatency margin: The proposed path changes an existing control, not the buffer graph.\nDeployment repeatability: Gain-control support varies by driver.\n\nScored by Jev, a separate judge model. It overruled the writer on: Under 20 milliseconds of added latency: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "9aa7768e-005d-4c99-966e-490687183e3d",
+        "generation": 5,
+        "similarity": 0,
+        "selection": 3.3333333333333335,
+        "preserved": false,
+        "scores": {
+          "Blind preference potential": 3,
+          "Latency margin": 5,
+          "Deployment repeatability": 2
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ]
+  ],
+  "events": [
+    {
+      "type": "generation",
+      "title": "Eight explanations for the same listening complaint",
+      "detail": "No received recording, target OS or timing measurement is available. Linux/PipeWire is a provisional implementation target, not an assumption about the user's machine. Scores are conditional judgments on a 1–5 scale.",
+      "generation": 1,
+      "candidateIds": []
+    },
+    {
+      "generation": 1,
+      "type": "plan",
+      "title": "Next: Identify the target OS/client and the dominant received defect; measure added route delay before tuning filters.",
+      "detail": "On that platform, run one setup script on a clean profile, including Teams input selection. Compare direct and virtual capture timestamps for the same transient under call load, repeating with the candidate filter enabled. Prioritize branches addressing a heard defect; retain placement and call-mode controls to distinguish capture from transmission.",
+      "candidateIds": []
+    },
+    {
+      "type": "experiment",
+      "title": "Separate route cost from the sound of the filter",
+      "detail": "The OS/client, dominant received defect and virtual-route delay are still unknown. No listening result or latency pass is claimed.",
+      "generation": 2,
+      "candidateIds": []
+    },
+    {
+      "generation": 2,
+      "type": "plan",
+      "title": "Next: Obtain the actual OS/client, clean-setup log, receiver complaints and loaded delay measurements; use them to select the first defect-matched blind comparison.",
+      "detail": "All three filters depend on a shared, unverified route. If it misses the cutoff or the defect appears only after transmission, tuning individual filters is the wrong next step.",
+      "candidateIds": []
+    },
+    {
+      "type": "evidence_request",
+      "title": "No first filter selected",
+      "detail": "No target OS/client, setup transcript, receiver complaints or loaded timing results were supplied. The three virtual filters share one unverified route; the direct-input alternative tests a different cause.",
+      "generation": 3,
+      "candidateIds": []
+    },
+    {
+      "generation": 3,
+      "type": "plan",
+      "title": "Next: Use the target-machine log, same-clock delay results and timestamped receiver complaints to qualify the routes and run the first matching blind comparison.",
+      "detail": "The missing observations can eliminate all three virtual filters together or distinguish a capture defect from a received-only fault. Another preset cannot resolve either question.",
+      "candidateIds": []
+    },
+    {
+      "type": "qualification",
+      "title": "No route is qualified for a blind vote yet",
+      "detail": "The supplied history contains judgments, not a target-machine log, same-clock measurements, timestamped complaints or listener votes. No comparison was run and no new violation was established.",
+      "generation": 4,
+      "candidateIds": []
+    },
+    {
+      "generation": 4,
+      "type": "resolve-next",
+      "title": "The next round resolves the run.",
+      "detail": "Every survivor is blocked by an unresolved constraint: none has a verified one-script deployment on the target. Further reasoning rounds without the external observations cannot qualify a route or establish listener preference.",
+      "candidateIds": []
+    },
+    {
+      "type": "resolution",
+      "title": "No verified winner",
+      "detail": "No setup log, route delay bounds, aligned complaint timestamps or blinded votes were supplied. Missing evidence blocks acceptance; it does not establish a violation.",
+      "generation": 5,
+      "candidateIds": []
+    },
+    {
+      "generation": 5,
+      "type": "resolution",
+      "title": "2 approaches remain.",
+      "detail": "Two different approaches remain plausible. Their evaluated tradeoffs or unresolved assumptions do not justify a single winner.",
+      "candidateIds": [
+        "b1285aae-e54a-43f3-9f3d-ec7b0b97e0f9",
+        "9aa7768e-005d-4c99-966e-490687183e3d"
+      ]
+    }
+  ],
+  "baseline": "**Put the mic 8–12 cm from your mouth, slightly off-axis, then use a high-pass filter and gentle compression.** Close placement raises your voice relative to room reflections; the filter cuts low-frequency rumble, and the compressor evens out loud syllables. Set the interface gain so loud speech peaks near −10 dBFS *before* processing. If the raw signal clips, no plugin will fix it.\n\n**One-script setup, assuming Ubuntu 24.04 with PipeWire:** Plug in the interface, select it as the system input, and run this script as your desktop user. It uses PipeWire’s free built-in filter and the free SWH mono compressor to create a virtual microphone named `Teams Voice`.\n\n```bash\n#!/usr/bin/env bash\nset -euo pipefail\nsudo apt-get install -y swh-plugins\nsrc=$(wpctl inspect @DEFAULT_AUDIO_SOURCE@ | sed -n 's/.*node.name = \"\\([^\"]*\\)\".*/\\1/p')\n[[ -n \"$src\" && \"$src\" != teams_voice ]] || { echo 'Select the physical interface as the system input first.'; exit 1; }\ndir=\"$HOME/.config/pipewire/pipewire.conf.d\"\nmkdir -p \"$dir\"\ncat > \"$dir/80-teams-voice.conf\" <<EOF\ncontext.modules = [\n  { name = libpipewire-module-filter-chain\n    args = {\n      node.description = \"Teams Voice\"\n      filter.graph = {\n        nodes = [\n          { type = builtin name = hp label = bq_highpass\n            control = { Freq = 75 Q = 0.707 } }\n          { type = ladspa name = comp plugin = sc4m_1916 label = sc4m\n            control = { \"RMS/peak\" = 0.5 \"Attack time (ms)\" = 8\n              \"Release time (ms)\" = 120 \"Threshold level (dB)\" = -18\n              \"Ratio (1:n)\" = 2 \"Knee radius (dB)\" = 3 \"Makeup gain (dB)\" = 2 } }\n        ]\n        links = [ { output = \"hp:Out\" input = \"comp:Input\" } ]\n        inputs = [ \"hp:In\" ]\n        outputs = [ \"comp:Output\" ]\n      }\n      audio.position = [ MONO ]\n      capture.props = { node.name = teams_voice_capture target.object = \"$src\"\n                        node.passive = true node.latency = 128/48000 }\n      playback.props = { node.name = teams_voice media.class = Audio/Source\n                         node.latency = 128/48000 }\n    }\n  }\n]\nEOF\nsystemctl --user restart pipewire pipewire-pulse wireplumber\n```\n\nSelect **Teams Voice** as the microphone in Teams; use headphones and keep Teams’ noise suppression and automatic gain settings identical for both test conditions.\n\n**Latency caveat:** Neither effect uses look-ahead; the compressor’s 8 ms attack is its gain response, not an 8 ms audio delay. The requested 128-frame quantum is 2.7 ms at 48 kHz, but it is a request, not proof of sub-20 ms added latency. Verify locally by recording the physical and virtual inputs simultaneously on separate tracks and measuring the offset of the same sharp tap. At 48 kHz the offset must be **under 960 samples**.\n\n**Blind acceptance test:** Use those two simultaneous tracks to capture the *same* spoken passage, including a quiet phrase and a loud one. Loudness-match them, send both through the same Teams call path, and randomize A/B order without identifying the processing. Ask each colleague independently which voice they would rather listen to for a whole meeting. Keep the preset only if all three choose it and the latency test passes.",
+  "usage": {
+    "calls": 29,
+    "input": 76256,
+    "output": 21255,
+    "cost": 1.1748295279999998
+  },
+  "baselineUsage": {
+    "calls": 1,
+    "input": 134,
+    "output": 1208,
+    "cost": 0.049392
+  },
+  "evolutionUsage": {
+    "calls": 28,
+    "input": 76122,
+    "output": 20047,
+    "cost": 1.1254375279999997
+  },
+  "controlUsage": {
+    "calls": 0,
+    "input": 0,
+    "output": 0,
+    "cost": 0
+  },
+  "decision": {
+    "kind": "fork",
+    "candidateIds": [
+      "b1285aae-e54a-43f3-9f3d-ec7b0b97e0f9",
+      "9aa7768e-005d-4c99-966e-490687183e3d"
+    ],
+    "explanation": "Two different approaches remain plausible. Their evaluated tradeoffs or unresolved assumptions do not justify a single winner.",
+    "nextTest": "Compression for an intact quiet ending: On one fresh target, run the script once without manual routing. Replay one 20-second take with an emphatic phrase and a quiet ending; align the local and receiver recordings. Time 10 voiced markers against direct capture on the same clock under call load. Stop before voting unless the input is verified, the ending matches the complaint and the enabled delay upper bound is below 20 ms. Check virtual bypass for a routing effect. Have three colleagues independently choose between randomized, passage-loudness-matched received raw and processed clips; stop without acceptance below 3/3.\n\nDirect trim for received-only rasp: On one fresh target, log script-only direct input selection, gain readback and actual signal level. Send the same 20-second take three times: original, −6 dB, restored. Align the local and received peak timestamps and bound the trim route's added delay against direct capture with 10 same-clock markers under load. Stop unless setup works, the delay upper bound is below 20 ms and the same locally clean peak rasps on both original-level passes but not the trimmed pass. If this is the first qualified match, give three colleagues randomized, playback-loudness-matched received raw and trimmed clips. Accept only 3/3 independent trim votes."
+  },
+  "comparison": null,
+  "conclusion": null,
+  "steering": [],
+  "dimensions": [
+    "Blind preference potential",
+    "Latency margin",
+    "Deployment repeatability"
+  ],
+  "views": [
+    {
+      "intent": "Default view: the model supplied no usable layout for this generation.",
+      "blocks": [
+        {
+          "type": "candidateGrid",
+          "candidateIds": [
+            "75a37c87-a74c-45a4-9f50-486ef0f2015d",
+            "428a5501-80f6-441f-858d-011320b7bac9",
+            "aed26d31-d8f9-489c-9dcd-32647b7671ef",
+            "c8dd6c35-ed69-4278-af54-45f66629a181",
+            "63f3526c-7b73-40c3-95d6-b93e5698eab2",
+            "1571eba3-29fe-4958-b70c-ca3565a424a6",
+            "f57b7880-549c-4ada-9a95-b231d9a33d61"
+          ]
+        },
+        {
+          "type": "constraintMatrix",
+          "candidateIds": [
+            "75a37c87-a74c-45a4-9f50-486ef0f2015d",
+            "428a5501-80f6-441f-858d-011320b7bac9",
+            "aed26d31-d8f9-489c-9dcd-32647b7671ef",
+            "c8dd6c35-ed69-4278-af54-45f66629a181",
+            "63f3526c-7b73-40c3-95d6-b93e5698eab2",
+            "1571eba3-29fe-4958-b70c-ca3565a424a6",
+            "f57b7880-549c-4ada-9a95-b231d9a33d61"
+          ]
+        },
+        {
+          "type": "scoreBars",
+          "candidateIds": [
+            "75a37c87-a74c-45a4-9f50-486ef0f2015d",
+            "428a5501-80f6-441f-858d-011320b7bac9",
+            "aed26d31-d8f9-489c-9dcd-32647b7671ef",
+            "c8dd6c35-ed69-4278-af54-45f66629a181",
+            "63f3526c-7b73-40c3-95d6-b93e5698eab2",
+            "1571eba3-29fe-4958-b70c-ca3565a424a6",
+            "f57b7880-549c-4ada-9a95-b231d9a33d61"
+          ],
+          "dimensions": [
+            "Blind preference potential",
+            "Latency margin",
+            "Deployment repeatability"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "A shared setup and timing gate makes the three filter trials comparable, while two controls locate defects outside the filters.",
+      "blocks": [
+        {
+          "type": "callout",
+          "tone": "neutral",
+          "text": "Which OS/version, Teams desktop or web client, and browser/version are actually used? Linux with PipeWire and Teams web is a provisional bench target, not a fact about the office."
+        },
+        {
+          "type": "compareTable",
+          "candidateIds": [
+            "0a7b6ee8-7249-428e-ab55-51b91857b361",
+            "eeadefd7-1548-4703-9e0f-2a9cda4fa2eb",
+            "12e6c9f6-e34a-4aa4-a436-ebb674be8be7",
+            "efe1d6a9-cacf-4d8a-bc43-158f8f7ca86e",
+            "0ccc8280-5555-465a-90ff-a690a6789683"
+          ],
+          "rows": [
+            "mechanism",
+            "vulnerabilities"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "Show what to collect and how the results choose one fair comparison rather than a chain of speculative fixes.",
+      "blocks": [
+        {
+          "type": "compareTable",
+          "candidateIds": [
+            "d4ee06a3-3cbf-4b2e-bf34-fc7e3eb35ed6",
+            "f5beede1-ca49-4e3b-b9a3-3d49e1b66227",
+            "c17f9196-3143-4c1d-9dd8-f0583fbff35d",
+            "359d672d-d6f4-406f-8c94-585dd4f2ef83"
+          ],
+          "rows": [
+            "mechanism",
+            "dependencies",
+            "vulnerabilities"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "Show the shared deployment gate first, then specify how one receiver complaint selects a fair first comparison.",
+      "blocks": [
+        {
+          "type": "constraintMatrix",
+          "candidateIds": [
+            "50f9de1e-cbc7-4616-9fe0-41df9651e536",
+            "d0eac6b0-7659-436a-a14b-bd4ddbe96dcd",
+            "4da0759f-d559-4082-b6ff-23cee7d11444",
+            "dd802e42-aa35-4e6a-a868-b1ba25cc7ae0"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "Show what prevents deployment and which audible difference would justify the first blind comparison.",
+      "blocks": [
+        {
+          "type": "constraintMatrix",
+          "candidateIds": [
+            "b1285aae-e54a-43f3-9f3d-ec7b0b97e0f9",
+            "9aa7768e-005d-4c99-966e-490687183e3d"
+          ]
+        },
+        {
+          "type": "compareTable",
+          "candidateIds": [
+            "b1285aae-e54a-43f3-9f3d-ec7b0b97e0f9",
+            "9aa7768e-005d-4c99-966e-490687183e3d"
+          ],
+          "rows": [
+            "mechanism",
+            "dependencies",
+            "vulnerabilities"
+          ]
+        }
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "generation": 2,
+      "focus": "Identify the target OS/client and the dominant received defect; measure added route delay before tuning filters.",
+      "rationale": "On that platform, run one setup script on a clean profile, including Teams input selection. Compare direct and virtual capture timestamps for the same transient under call load, repeating with the candidate filter enabled. Prioritize branches addressing a heard defect; retain placement and call-mode controls to distinguish capture from transmission.",
+      "shock": false,
+      "target": 7,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": false,
+      "stopReason": "",
+      "stopGranted": false
+    },
+    {
+      "generation": 3,
+      "focus": "Obtain the actual OS/client, clean-setup log, receiver complaints and loaded delay measurements; use them to select the first defect-matched blind comparison.",
+      "rationale": "All three filters depend on a shared, unverified route. If it misses the cutoff or the defect appears only after transmission, tuning individual filters is the wrong next step.",
+      "shock": false,
+      "target": 3,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": false,
+      "stopReason": "",
+      "stopGranted": false
+    },
+    {
+      "generation": 4,
+      "focus": "Use the target-machine log, same-clock delay results and timestamped receiver complaints to qualify the routes and run the first matching blind comparison.",
+      "rationale": "The missing observations can eliminate all three virtual filters together or distinguish a capture defect from a received-only fault. Another preset cannot resolve either question.",
+      "shock": false,
+      "target": 3,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": false,
+      "stopReason": "",
+      "stopGranted": false
+    },
+    {
+      "generation": 5,
+      "focus": "Obtain the fresh-target setup log, per-route delay bounds and aligned local/receiver complaint timestamps; collect three blinded votes on the first qualified match.",
+      "rationale": "All four are blocked on setup evidence. A shared input failure could exclude three at once, while a clean local peak and repeatable received-only rasp would favor testing direct trim. More presets or scores cannot distinguish these cases.",
+      "shock": false,
+      "target": 3,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": true,
+      "stopReason": "Every survivor is blocked by an unresolved constraint: none has a verified one-script deployment on the target. Further reasoning rounds without the external observations cannot qualify a route or establish listener preference.",
+      "stopGranted": true
+    }
+  ],
+  "finalGeneration": 5,
+  "maxRounds": 8
+}
