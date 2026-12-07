@@ -1,0 +1,2632 @@
+{
+  "id": "b1fce867-cb67-4ad1-993a-5c5e491e4ed0",
+  "problem": "Make UI built with coding agents look intentional instead of generic.",
+  "constraints": [
+    "Works with any coding agent",
+    "No paid design tools",
+    "Usable in under five minutes before a build",
+    "Grounded in specific examples, not adjectives"
+  ],
+  "initialConstraints": [
+    "Works with any coding agent",
+    "No paid design tools",
+    "Usable in under five minutes before a build",
+    "Grounded in specific examples, not adjectives"
+  ],
+  "success": "Five before/after builds where a reviewer who did not see the prompt prefers the after.",
+  "mode": "live",
+  "preset": -1,
+  "generation": 6,
+  "population": [
+    {
+      "outcome": {
+        "why": "Keep type as the comparator: it can change what the reader notices first without removing a component.",
+        "ancestors": "The parent specified an inspectable hierarchy but supplied no preparation times or reviewer choices. It has not been shown to fail.",
+        "inherited": "Assign repeatable type roles to actual strings using the system font.",
+        "assumptions": "The author can identify the most important string from the brief, and the reviewer needs that string first.",
+        "killer": "The invoice can follow every type instruction and still emphasize the balance when the reader needs the invoice number.",
+        "experiment": "Use five fixed briefs. Time each from first reading through selecting the strings and finishing the paste-ready instruction. Stop testing the method for this run at the first time ≥300 seconds; a missing time leaves it pending. Only after five times <300 seconds, check five locked blind pair choices against the key. One tie or before preference rules out 5/5.",
+        "comparison": "Unlike the reference card, this method does not require recalling a comparable interface. Whether that saves time or earns preference is unmeasured.",
+        "improved": false
+      },
+      "name": "Set Type on Real Strings",
+      "thesis": "A reader checking an invoice may prefer the version where the amount due is easiest to find.",
+      "mechanism": "Assign three text roles using strings from the brief: ‘Balance due $48.20: 28px bold; Coffee beans × 2: 16px regular; Invoice #1048: 14px regular. Use the system font and repeat each role on equivalent strings.’",
+      "assumptions": [
+        "The balance is the reader’s first concern."
+      ],
+      "advantages": [
+        "Can change reading order while preserving content and layout."
+      ],
+      "vulnerabilities": [
+        "A precise hierarchy can emphasize the wrong value."
+      ],
+      "dependencies": [
+        "Three representative strings with different roles"
+      ],
+      "traits": [
+        "typographic hierarchy"
+      ],
+      "parents": [
+        "f6b37b1f-9a75-40bc-aac2-341a9cf773c1"
+      ],
+      "role": "mainstream",
+      "uncertainty": "medium",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "Works with any coding agent",
+          "verdict": "met",
+          "reason": "The instruction is plain text and needs no agent-specific feature."
+        },
+        {
+          "constraint": "No paid design tools",
+          "verdict": "met",
+          "reason": "It uses the system font."
+        },
+        {
+          "constraint": "Usable in under five minutes before a build",
+          "verdict": "met",
+          "reason": "No brief-level times include choosing and ranking the strings."
+        },
+        {
+          "constraint": "Grounded in specific examples, not adjectives",
+          "verdict": "met",
+          "reason": "Each invoice string has a specified size and weight."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Visible difference",
+          "score": 3,
+          "reason": "Emphasis can shift without changing the screen structure."
+        },
+        {
+          "dimension": "Fit to the task",
+          "score": 4,
+          "reason": "The hierarchy serves a reader checking the balance."
+        },
+        {
+          "dimension": "Instruction fidelity",
+          "score": 5,
+          "reason": "Rendered sizes and weights can be checked against the instruction."
+        }
+      ],
+      "reasoning": "Copying the invoice example would time transcription, not preparation on a fresh brief.\n\nVisible difference: Emphasis can shift without changing the screen structure.\nFit to the task: The hierarchy serves a reader checking the balance.\nInstruction fidelity: Rendered sizes and weights can be checked against the instruction.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+      "status": "survive",
+      "id": "d9fc393d-a7a2-45a5-9481-93d638a53484",
+      "generation": 6,
+      "similarity": 0,
+      "selection": 52,
+      "preserved": false,
+      "scores": {
+        "Visible difference": 77,
+        "Fit to the task": 74,
+        "Instruction fidelity": 5
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    },
+    {
+      "outcome": {
+        "why": "Keep subtraction as a structural alternative: it can put two related facts together and recover a row of space.",
+        "ancestors": "The parent made the replacement explicit but did not establish that the baseline had a redundant row, that preparation was fast enough, or that the reviewer preferred the change.",
+        "inherited": "Remove one predicted default while preserving its useful information at the point of use.",
+        "assumptions": "The author can predict a redundant component before seeing a build; the reader uses the date and count together.",
+        "killer": "If the baseline already puts the count beside the date, the instruction may produce no meaningful contrast. Keep that pair.",
+        "experiment": "Use the same five fixed briefs. Time each from first reading through predicting the default and finishing the replacement instruction, without inspecting the baseline. Stop at the first time ≥300 seconds; a missing time leaves it pending. Only after five times <300 seconds, decode five locked blind choices. Require five after preferences, with no replacement briefs.",
+        "comparison": "The reference card also omits a component, but it specifies a broader layout. There is no evidence that subtraction alone beats the card.",
+        "improved": false
+      },
+      "name": "Move the Count, Lose the Card",
+      "thesis": "A calendar may feel more intentional when the booking count sits beside the date it describes instead of occupying a separate card.",
+      "mechanism": "Name one likely default, then give its information a home: ‘No summary-card row above the calendar. Put “4 bookings” beside Tuesday 12 May and start the calendar directly below.’ Bind the count to the selected date.",
+      "assumptions": [
+        "The untreated screen separates the count from the selected date."
+      ],
+      "advantages": [
+        "Makes more room for the calendar without dropping the count."
+      ],
+      "vulnerabilities": [
+        "A mistaken prediction can leave nothing to remove."
+      ],
+      "dependencies": [
+        "A plausible redundant component identifiable from the brief alone"
+      ],
+      "traits": [
+        "subtraction"
+      ],
+      "parents": [
+        "a0a180cc-059f-468e-bc88-d14e75cefe43"
+      ],
+      "role": "contrarian",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "Works with any coding agent",
+          "verdict": "met",
+          "reason": "Removal, placement and data binding are ordinary text instructions."
+        },
+        {
+          "constraint": "No paid design tools",
+          "verdict": "met",
+          "reason": "No assets or mockup are needed."
+        },
+        {
+          "constraint": "Usable in under five minutes before a build",
+          "verdict": "met",
+          "reason": "No brief-level times include predicting the component and deciding where its information belongs."
+        },
+        {
+          "constraint": "Grounded in specific examples, not adjectives",
+          "verdict": "met",
+          "reason": "The instruction names the row, the date and the destination of the live count."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Visible difference",
+          "score": 4,
+          "reason": "Removing a whole row can change the first viewport if the row is present."
+        },
+        {
+          "dimension": "Fit to the task",
+          "score": 4,
+          "reason": "The count can be read alongside the day being considered."
+        },
+        {
+          "dimension": "Instruction fidelity",
+          "score": 5,
+          "reason": "Changing the selected date tests whether the relocated count still updates."
+        }
+      ],
+      "reasoning": "A potentially larger layout change is not evidence of stronger preference. Its effect depends on what the untreated agent builds.\n\nVisible difference: Removing a whole row can change the first viewport if the row is present.\nFit to the task: The count can be read alongside the day being considered.\nInstruction fidelity: Changing the selected date tests whether the relocated count still updates.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+      "status": "die",
+      "id": "037c655b-ad57-41ef-83fb-5f1bc162bb4a",
+      "generation": 6,
+      "similarity": 0,
+      "selection": 4.333333333333333,
+      "preserved": false,
+      "scores": {
+        "Visible difference": 4,
+        "Fit to the task": 4,
+        "Instruction fidelity": 5
+      },
+      "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+    }
+  ],
+  "history": [
+    [
+      {
+        "outcome": null,
+        "name": "Borrow One Relationship",
+        "thesis": "Borrow how two elements relate, rather than asking the agent to copy a visual style.",
+        "mechanism": "Pick a familiar artifact and write one transferable rule. Example: ‘On a railway departure board, times line up even when destinations vary in length. In the invoice list, give amounts a shared right edge and let client names wrap.’ Paste the rule, not an image.",
+        "assumptions": [
+          "The builder can recall a relevant artifact without searching."
+        ],
+        "advantages": [
+          "Transfers a specific decision without importing an unrelated theme."
+        ],
+        "vulnerabilities": [
+          "A well-aligned list may not change the impression of the whole screen."
+        ],
+        "dependencies": [
+          "One analogous artifact"
+        ],
+        "traits": [
+          "reference transfer"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "Uses ordinary text; no image ingestion."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "A remembered artifact suffices."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "Recall and translation time are unmeasured."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Maps departure times to invoice amounts."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "Likely localized to one region."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "Alignment helps compare amounts."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "A shared edge is easy to check."
+          }
+        ],
+        "reasoning": "Best when a familiar artifact solves the same reading problem.\n\nVisible difference: Likely localized to one region.\nFit to the task: Alignment helps compare amounts.\nInstruction fidelity: A shared edge is easy to check.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "born",
+        "id": "9059e61b-a9b3-49fd-858c-771a1c5b395b",
+        "generation": 1,
+        "similarity": 0,
+        "selection": 47,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 55,
+          "Fit to the task": 4,
+          "Instruction fidelity": 82
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Draw the Reading Order",
+        "thesis": "A small spatial brief can override the default stack of interchangeable cards.",
+        "mechanism": "Write a two-line layout before building. For a support inbox: ‘Wide: ticket list | selected conversation, with reply directly under the last message. Narrow: list first; selecting a ticket opens the conversation with a Back link.’",
+        "assumptions": [
+          "The most important screen and its reading sequence are known."
+        ],
+        "advantages": [
+          "Settles both placement and narrow-screen behavior."
+        ],
+        "vulnerabilities": [
+          "Can produce a conventional split pane with little identity."
+        ],
+        "dependencies": [
+          "One primary screen"
+        ],
+        "traits": [
+          "spatial specification"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "low",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "Layout is plain text."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "No wireframing software."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "Two lines bound the output, not the decision time."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Names panes, reply position and mobile navigation."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 5,
+            "reason": "Changes the screen silhouette."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "Keeps reply near the message being answered."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "Both layout states have observable tests."
+          }
+        ],
+        "reasoning": "Tests whether composition is the bottleneck rather than surface styling.\n\nVisible difference: Changes the screen silhouette.\nFit to the task: Keeps reply near the message being answered.\nInstruction fidelity: Both layout states have observable tests.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "born",
+        "id": "1138266c-43bf-40cc-a109-c8fb85b8fa39",
+        "generation": 1,
+        "similarity": 0.1,
+        "selection": 49.93333333333334,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 5,
+          "Fit to the task": 70,
+          "Instruction fidelity": 82
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Content Sets the Scale",
+        "thesis": "Realistic extremes in the data can produce more intentional layouts than styling instructions.",
+        "mechanism": "Supply three fictional specimen records: a short name, a long name, and a missing value. For a roster use ‘Li Wu’, ‘María del Carmen Villaseñor’, and ‘Shift not assigned’. Ask that the full name and assignment remain readable at phone width without shrinking the text.",
+        "assumptions": [
+          "The screen's content varies enough to constrain its form."
+        ],
+        "advantages": [
+          "Exposes clipping and vague placeholder copy before implementation."
+        ],
+        "vulnerabilities": [
+          "The benefit may be invisible on pristine sample data."
+        ],
+        "dependencies": [
+          "Representative field types"
+        ],
+        "traits": [
+          "content-first",
+          "edge cases"
+        ],
+        "parents": [],
+        "role": "reframe",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "Records and acceptance condition are text."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Fictional examples require no tools."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "Selecting representative extremes has not been timed."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Uses named specimens and a readability check."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "Depends on the records displayed."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 5,
+            "reason": "Protects information users need."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 4,
+            "reason": "Readable output is checkable; composition is open."
+          }
+        ],
+        "reasoning": "Asks whether genericness comes from building around placeholders.\n\nVisible difference: Depends on the records displayed.\nFit to the task: Protects information users need.\nInstruction fidelity: Readable output is checkable; composition is open.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "born",
+        "id": "42a7672a-f292-407f-800b-4757e92e28d5",
+        "generation": 1,
+        "similarity": 0.1,
+        "selection": 47.93333333333334,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 69,
+          "Fit to the task": 78,
+          "Instruction fidelity": 4
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Delete the Default",
+        "thesis": "Removing one gratuitous convention may outperform adding a signature style.",
+        "mechanism": "Name one likely default and where its useful information goes instead. For a booking screen: ‘No summary-card row above the calendar. Put the selected day’s booking count beside its date; start the calendar immediately below.’",
+        "assumptions": [
+          "The untreated build would use the targeted convention."
+        ],
+        "advantages": [
+          "Frees space without adding decoration."
+        ],
+        "vulnerabilities": [
+          "No effect if the baseline already omits the convention."
+        ],
+        "dependencies": [
+          "A plausible redundant component"
+        ],
+        "traits": [
+          "subtraction"
+        ],
+        "parents": [],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "One textual exclusion and replacement."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Needs no external assets."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "Finding a genuinely redundant element may take time."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Rehomes the count at the date."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 4,
+            "reason": "Removing a whole row changes the first viewport if present."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "Gives the calendar priority."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "Both absence and replacement are testable."
+          }
+        ],
+        "reasoning": "An independent test of restraint rather than elaboration.\n\nVisible difference: Removing a whole row changes the first viewport if present.\nFit to the task: Gives the calendar priority.\nInstruction fidelity: Both absence and replacement are testable.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "born",
+        "id": "31636e30-bdf1-4e2f-ba62-47793e22890d",
+        "generation": 1,
+        "similarity": 0.07692307692307693,
+        "selection": 23.82051282051282,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 4,
+          "Fit to the task": 68,
+          "Instruction fidelity": 5
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "One Semantic Mark",
+        "thesis": "A repeated visual mark feels deliberate when it consistently means something.",
+        "mechanism": "Choose one state and pair one mark with its text label. For an editing queue, put a narrow double rule beside each ‘Needs review’ row and repeat it beside that label in the detail view; use no double rules elsewhere.",
+        "assumptions": [
+          "A recurring state merits special recognition."
+        ],
+        "advantages": [
+          "Adds identity with a rule that survives across views."
+        ],
+        "vulnerabilities": [
+          "A rare state makes the mark nearly invisible."
+        ],
+        "dependencies": [
+          "Recurring meaningful state"
+        ],
+        "traits": [
+          "visual encoding"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "Describes the mark without prescribing a stack."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Uses rules and text, not licensed assets."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "Choosing the state-mark pair is untested."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Specifies a double rule, label and two locations."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "A small repeated cue, not a layout change."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "Flags work requiring review."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "Presence and misuse can be counted."
+          }
+        ],
+        "reasoning": "Tests identity through consistent meaning rather than novelty alone.\n\nVisible difference: A small repeated cue, not a layout change.\nFit to the task: Flags work requiring review.\nInstruction fidelity: Presence and misuse can be counted.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "born",
+        "id": "89cb3600-fc6b-46ec-8396-07324d983824",
+        "generation": 1,
+        "similarity": 0,
+        "selection": 27.666666666666668,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 3,
+          "Fit to the task": 75,
+          "Instruction fidelity": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Specify the Second Frame",
+        "thesis": "A screen may look generic because nothing about it anticipates what the user does next.",
+        "mechanism": "Describe one action as before → after. For a packing list: ‘Tap Packed on Rain jacket → the row moves under Packed (1), the remaining count falls to 3, and Undo appears beside the moved item.’",
+        "assumptions": [
+          "Reviewers interact with the build rather than judging only a screenshot."
+        ],
+        "advantages": [
+          "Makes the design legible through action and feedback."
+        ],
+        "vulnerabilities": [
+          "A first-glance review misses the intervention."
+        ],
+        "dependencies": [
+          "One consequential action",
+          "Interactive review"
+        ],
+        "traits": [
+          "state transition"
+        ],
+        "parents": [],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "Transition is given in ordinary language."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "No prototyping tool required."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "Writing a coherent transition has not been timed."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Names an item, changed counters and Undo location."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 2,
+            "reason": "Most of the change occurs after input."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 5,
+            "reason": "Explains completion and recovery."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 4,
+            "reason": "Clear endpoint but multiple state updates must agree."
+          }
+        ],
+        "reasoning": "Separates intentional behavior from intentional appearance.\n\nVisible difference: Most of the change occurs after input.\nFit to the task: Explains completion and recovery.\nInstruction fidelity: Clear endpoint but multiple state updates must agree.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "born",
+        "id": "75075f3f-4725-4ad2-8d42-5a13c6090501",
+        "generation": 1,
+        "similarity": 0.07692307692307693,
+        "selection": 25.82051282051282,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 2,
+          "Fit to the task": 77,
+          "Instruction fidelity": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Three Type Roles",
+        "thesis": "A small typographic hierarchy can establish priority without bespoke fonts or assets.",
+        "mechanism": "Assign roles to actual strings. For a receipt: ‘Total $48.20: 28px bold. Coffee beans × 2: 16px regular. Receipt #1048: 14px regular. Apply the same roles to other totals, items and identifiers; use the system font.’",
+        "assumptions": [
+          "Text hierarchy is a major source of the screen's sameness."
+        ],
+        "advantages": [
+          "Cheap, portable and inspectable."
+        ],
+        "vulnerabilities": [
+          "Precise sizes may be wrong for the available space."
+        ],
+        "dependencies": [
+          "Three distinguishable content roles"
+        ],
+        "traits": [
+          "typographic hierarchy"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "Textual roles map to native or web type styles."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Uses the system font."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "The role assignment is short but untimed."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Pairs three receipt strings with sizes and weights."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "Only type treatment changes."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "Makes the charged amount easy to find."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "Sizes, weights and strings are specified."
+          }
+        ],
+        "reasoning": "A low-complexity comparator for more structural interventions.\n\nVisible difference: Only type treatment changes.\nFit to the task: Makes the charged amount easy to find.\nInstruction fidelity: Sizes, weights and strings are specified.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "born",
+        "id": "4831d5fd-8ddc-4e09-8786-ab23410001a8",
+        "generation": 1,
+        "similarity": 0.1,
+        "selection": 78.93333333333332,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 76,
+          "Fit to the task": 78,
+          "Instruction fidelity": 90
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Choose the First Question",
+        "thesis": "The right first impression may depend on what the screen answers, not on how it is styled.",
+        "mechanism": "Write the arriving user's question and a specimen answer; require the first viewport to answer it from actual data. For a repair desk: ‘What must I call about today? → Call Sam about the brake estimate by 2pm.’ Put that action before monthly totals; do not hard-code Sam.",
+        "assumptions": [
+          "One question dominates arrival on this screen."
+        ],
+        "advantages": [
+          "Gives the agent a reason to prioritize one thing over another."
+        ],
+        "vulnerabilities": [
+          "Optimizing for the wrong visitor distorts the whole screen."
+        ],
+        "dependencies": [
+          "Known primary user and available data"
+        ],
+        "traits": [
+          "task-led prioritization"
+        ],
+        "parents": [],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "A question-answer pair travels as text."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Requires only domain knowledge."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "unknown",
+            "reason": "Agreement on the first question may require research."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Names a call, recipient, deadline and competing metric."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 4,
+            "reason": "Changes what occupies the first viewport."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 5,
+            "reason": "Directly serves the assumed arriving user."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 3,
+            "reason": "Selecting a live answer requires domain logic."
+          }
+        ],
+        "reasoning": "Tests whether the actual problem is an anonymous product brief rather than anonymous styling.\n\nVisible difference: Changes what occupies the first viewport.\nFit to the task: Directly serves the assumed arriving user.\nInstruction fidelity: Selecting a live answer requires domain logic.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "1da72bfc-8c75-4683-87bd-4d5259c1c4f5",
+        "generation": 1,
+        "similarity": 0.1,
+        "selection": 1.5999999999999996,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 4,
+          "Fit to the task": 5,
+          "Instruction fidelity": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Set Type on Real Strings",
+        "thesis": "Test typography alone before asking the agent to redesign a screen.",
+        "mechanism": "Assign three text roles using strings from the brief: ‘Balance due $48.20: 28px bold; Coffee beans × 2: 16px regular; Invoice #1048: 14px regular. Use the system font and repeat each role on equivalent strings.’",
+        "assumptions": [
+          "The three strings have a clear order of importance."
+        ],
+        "advantages": [
+          "Changes emphasis without changing content or navigation."
+        ],
+        "vulnerabilities": [
+          "A long primary value may wrap badly at 28px."
+        ],
+        "dependencies": [
+          "Three representative strings"
+        ],
+        "traits": [
+          "typographic hierarchy"
+        ],
+        "parents": [
+          "4831d5fd-8ddc-4e09-8786-ab23410001a8"
+        ],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "The roles are plain-text instructions."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Uses the system font."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "Time must include deciding which string deserves emphasis."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Each size and weight has a specimen string."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "Changes the reading hierarchy, not the layout."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "Useful if the balance is what the reader needs first."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "Sizes and weights can be inspected directly."
+          }
+        ],
+        "reasoning": "Keep a visual comparator: if type alone wins, a more elaborate briefing method may be unnecessary.\n\nVisible difference: Changes the reading hierarchy, not the layout.\nFit to the task: Useful if the balance is what the reader needs first.\nInstruction fidelity: Sizes and weights can be inspected directly.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "44633b91-8e23-49e3-9db0-2792e6792348",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 4,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 3,
+          "Fit to the task": 4,
+          "Instruction fidelity": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Move the Count, Lose the Card",
+        "thesis": "Removing an unnecessary component can make the main task easier to find.",
+        "mechanism": "Name one likely default, then give its information a home: ‘No summary-card row above the calendar. Put “4 bookings” beside Tuesday 12 May and start the calendar directly below.’ Bind the count to the selected date.",
+        "assumptions": [
+          "The baseline would devote separate space to the count."
+        ],
+        "advantages": [
+          "Preserves useful information while reclaiming the first viewport."
+        ],
+        "vulnerabilities": [
+          "If the baseline already puts the count beside the date, there is little contrast."
+        ],
+        "dependencies": [
+          "One plausible redundancy identifiable without seeing the baseline"
+        ],
+        "traits": [
+          "subtraction"
+        ],
+        "parents": [
+          "31636e30-bdf1-4e2f-ba62-47793e22890d"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "Only an exclusion and a placement rule are needed."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "No assets or design software are needed."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "Predicting a redundant component from a cold brief is untimed."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Names the removed row and the destination of its count."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 4,
+            "reason": "Removing a row matters if the baseline has it."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "Date and booking count can be read together."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "Check both the missing row and the live count."
+          }
+        ],
+        "reasoning": "Record baseline redundancy after review as a diagnostic; never discard a pair because the predicted default was absent.\n\nVisible difference: Removing a row matters if the baseline has it.\nFit to the task: Date and booking count can be read together.\nInstruction fidelity: Check both the missing row and the live count.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "c4263329-943c-4498-b8a9-f3256cadf8bb",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 29.333333333333332,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 4,
+          "Fit to the task": 4,
+          "Instruction fidelity": 80
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Fit the Awkward Record",
+        "thesis": "A screen may look generic because it fits placeholders but not the records people need to read.",
+        "mechanism": "Select short, long and missing values from the shared fixture. Example: ‘At phone width, keep both Li Wu and María del Carmen Villaseñor readable in full. If the shift is missing, show “Shift not assigned”; let the row grow rather than shrinking type.’",
+        "assumptions": [
+          "Record variation affects a decision in the review task."
+        ],
+        "advantages": [
+          "Tests layout against actual content without giving the after build better data."
+        ],
+        "vulnerabilities": [
+          "Extra wrapping can make a roster slower to scan."
+        ],
+        "dependencies": [
+          "A fixture with realistic variation in both builds"
+        ],
+        "traits": [
+          "content-first",
+          "edge cases"
+        ],
+        "parents": [
+          "42a7672a-f292-407f-800b-4757e92e28d5"
+        ],
+        "role": "reframe",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "Specimens and expected behavior are text."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Uses the existing fixture."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "unknown",
+            "reason": "Finding representative extremes counts toward preparation time."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Names two people and specifies the missing-shift text."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "Most apparent in constrained rows."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 5,
+            "reason": "A readable name distinguishes the person to assign."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 4,
+            "reason": "Full strings are checkable; row composition is unspecified."
+          }
+        ],
+        "reasoning": "Keep content independent of styling. If the baseline already handles the specimens well, that is an informative comparison.\n\nVisible difference: Most apparent in constrained rows.\nFit to the task: A readable name distinguishes the person to assign.\nInstruction fidelity: Full strings are checkable; row composition is unspecified.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "eeb6355a-e207-4422-be94-3c37ae9c9c3d",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 54,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 76,
+          "Fit to the task": 82,
+          "Instruction fidelity": 4
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Show Where the Item Went",
+        "thesis": "Intent may become apparent after an action even when the opening screen looks ordinary.",
+        "mechanism": "Write one before-and-after transition: ‘Tap Packed on Rain jacket. Move it under Packed (1), change Remaining from 4 to 3, and put Undo beside Rain jacket.’",
+        "assumptions": [
+          "The reviewer performs the action before choosing."
+        ],
+        "advantages": [
+          "Makes completion and recovery visible at the point of change."
+        ],
+        "vulnerabilities": [
+          "Moving the row can make the Undo control hard to find."
+        ],
+        "dependencies": [
+          "A state-changing task in the base brief"
+        ],
+        "traits": [
+          "interaction feedback"
+        ],
+        "parents": [
+          "75075f3f-4725-4ad2-8d42-5a13c6090501"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "The transition is specified in ordinary language."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Requires no prototype or assets."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "Time must include reconciling both counts and choosing a recovery point."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Names the item, starting count, destination and Undo location."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 2,
+            "reason": "Little initial contrast is expected."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 5,
+            "reason": "Confirms which item changed and permits reversal."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 4,
+            "reason": "Destination and counts are explicit but must stay synchronized."
+          }
+        ],
+        "reasoning": "Judge the same task in both builds, not screenshots. A reviewer should be asked to pack the jacket, not told where to expect it.\n\nVisible difference: Little initial contrast is expected.\nFit to the task: Confirms which item changed and permits reversal.\nInstruction fidelity: Destination and counts are explicit but must stay synchronized.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "ee50b62a-e33f-42e9-9508-3c5b73fcdb74",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 3.6666666666666665,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 2,
+          "Fit to the task": 5,
+          "Instruction fidelity": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Set Type on Real Strings",
+        "thesis": "A reader may prefer the screen because the most important value is the easiest to find.",
+        "mechanism": "Assign three text roles using strings from the brief: ‘Balance due $48.20: 28px bold; Coffee beans × 2: 16px regular; Invoice #1048: 14px regular. Use the system font and repeat each role on equivalent strings.’",
+        "assumptions": [
+          "The most prominent string answers the reader’s first question."
+        ],
+        "advantages": [
+          "Isolates hierarchy without changing the task."
+        ],
+        "vulnerabilities": [
+          "Emphasizing the balance may distract a reader looking for the invoice number."
+        ],
+        "dependencies": [
+          "Three strings from the brief with distinct roles"
+        ],
+        "traits": [
+          "typographic hierarchy"
+        ],
+        "parents": [
+          "44633b91-8e23-49e3-9db0-2792e6792348"
+        ],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "The instruction is pasteable text with no agent-specific feature."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Uses the system font."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "No elapsed times include choosing and ranking the three strings."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Each specimen has a size and weight."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "Likely to change the first fixation rather than the screen structure."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "Depends on whether the highlighted value guides the next decision."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "The specified sizes and weights can be inspected."
+          }
+        ],
+        "reasoning": "Keep typography alone as the comparator for the three methods that change layout or behavior.\n\nVisible difference: Likely to change the first fixation rather than the screen structure.\nFit to the task: Depends on whether the highlighted value guides the next decision.\nInstruction fidelity: The specified sizes and weights can be inspected.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "269a6eb2-90c1-41f6-a819-fd63f521b9f2",
+        "generation": 3,
+        "similarity": 0.07142857142857142,
+        "selection": 25.619047619047617,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 73,
+          "Fit to the task": 4,
+          "Instruction fidelity": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Move the Count, Lose the Card",
+        "thesis": "Intent can come from removing a detour rather than adding a visual signature.",
+        "mechanism": "Name one likely default, then give its information a home: ‘No summary-card row above the calendar. Put “4 bookings” beside Tuesday 12 May and start the calendar directly below.’ Bind the count to the selected date.",
+        "assumptions": [
+          "The predicted component would separate information the reader uses together."
+        ],
+        "advantages": [
+          "Reclaims space without losing the count."
+        ],
+        "vulnerabilities": [
+          "There may be nothing redundant to remove."
+        ],
+        "dependencies": [
+          "A plausible redundant component identifiable before the build"
+        ],
+        "traits": [
+          "subtraction"
+        ],
+        "parents": [
+          "c4263329-943c-4498-b8a9-f3256cadf8bb"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "The exclusion, replacement and data binding are ordinary text."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Requires no design assets or software."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "Predicting the redundancy without inspecting a baseline is untimed."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Names the excluded row and the new location of its live count."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 4,
+            "reason": "Removing a whole row matters if the baseline contains it."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "The count is useful beside the date when choosing a day."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "Changing the date tests whether the replacement count is live."
+          }
+        ],
+        "reasoning": "Record whether the baseline had the predicted component, but keep the pair even when the prediction was wrong.\n\nVisible difference: Removing a whole row matters if the baseline contains it.\nFit to the task: The count is useful beside the date when choosing a day.\nInstruction fidelity: Changing the date tests whether the replacement count is live.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "2d79d0fe-9aed-4a6c-8f40-cfc892d0acd0",
+        "generation": 3,
+        "similarity": 0.07142857142857142,
+        "selection": 25.952380952380953,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 4,
+          "Fit to the task": 74,
+          "Instruction fidelity": 5
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Fit the Awkward Record",
+        "thesis": "What looks like generic styling may be a layout designed around unrepresentative data.",
+        "mechanism": "Select short, long and missing values from the shared fixture. Example: ‘At phone width, keep both Li Wu and María del Carmen Villaseñor readable in full. If the shift is missing, show “Shift not assigned”; let the row grow rather than shrinking type.’",
+        "assumptions": [
+          "The reader needs to distinguish records with long or missing values."
+        ],
+        "advantages": [
+          "Tests content fit without giving the after build better data."
+        ],
+        "vulnerabilities": [
+          "Taller rows may slow scanning even when every name is legible."
+        ],
+        "dependencies": [
+          "Shared records with realistic variation"
+        ],
+        "traits": [
+          "content-first",
+          "edge cases"
+        ],
+        "parents": [
+          "eeb6355a-e207-4422-be94-3c37ae9c9c3d"
+        ],
+        "role": "reframe",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "Specimen values and expected behavior are text."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Uses records already in the fixture."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "There is no timing for finding the records and deciding how they should fit."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Gives two names, a missing-value label and a wrapping rule."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "Contrast is likely to be localized to constrained rows."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 5,
+            "reason": "A full name may be necessary to choose the correct person."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 4,
+            "reason": "Readability is checkable, but several row layouts could satisfy it."
+          }
+        ],
+        "reasoning": "Use the same viewport and records in both builds. Otherwise a preference could reflect the specimen rather than the layout.\n\nVisible difference: Contrast is likely to be localized to constrained rows.\nFit to the task: A full name may be necessary to choose the correct person.\nInstruction fidelity: Readability is checkable, but several row layouts could satisfy it.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "ad0a9a56-d4fe-4d50-8974-1b1e1b4806c5",
+        "generation": 3,
+        "similarity": 0.08333333333333333,
+        "selection": 2,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 3,
+          "Fit to the task": 5,
+          "Instruction fidelity": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Show Where the Item Went",
+        "thesis": "A screen can feel designed for the task because the user understands what changed after an action.",
+        "mechanism": "Write one before-and-after transition: ‘Tap Packed on Rain jacket. Move it under Packed (1), change Remaining from 4 to 3, and put Undo beside Rain jacket.’",
+        "assumptions": [
+          "The user needs to verify or reverse the action."
+        ],
+        "advantages": [
+          "Connects confirmation and recovery to the affected item."
+        ],
+        "vulnerabilities": [
+          "Moving the item may put Undo outside the viewport."
+        ],
+        "dependencies": [
+          "A reversible action in the base brief",
+          "Interactive review"
+        ],
+        "traits": [
+          "interaction feedback"
+        ],
+        "parents": [
+          "ee50b62a-e33f-42e9-9508-3c5b73fcdb74"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "The state transition needs no agent-specific syntax."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "The transition can be specified without a prototype."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "Choosing the destination and reconciling the counts have not been timed."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Names the jacket, its destination, both counts and the recovery control."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 2,
+            "reason": "The opening frame may barely change."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 5,
+            "reason": "Visible confirmation could prevent the user repeating a completed action."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 4,
+            "reason": "The destination is explicit, but movement, counts and Undo must agree."
+          }
+        ],
+        "reasoning": "Ask the reviewer to complete and reverse the action without naming the expected control or its location.\n\nVisible difference: The opening frame may barely change.\nFit to the task: Visible confirmation could prevent the user repeating a completed action.\nInstruction fidelity: The destination is explicit, but movement, counts and Undo must agree.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "74cca30e-e7b7-4766-9934-4278abf1b177",
+        "generation": 3,
+        "similarity": 0.08333333333333333,
+        "selection": 25.333333333333332,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 73,
+          "Fit to the task": 5,
+          "Instruction fidelity": 4
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Set Type on Real Strings",
+        "thesis": "A reader may prefer the invoice that makes the amount due easiest to find.",
+        "mechanism": "Assign three text roles using strings from the brief: ‘Balance due $48.20: 28px bold; Coffee beans × 2: 16px regular; Invoice #1048: 14px regular. Use the system font and repeat each role on equivalent strings.’",
+        "assumptions": [
+          "The reader needs the balance before the invoice number."
+        ],
+        "advantages": [
+          "Changes emphasis without changing the content."
+        ],
+        "vulnerabilities": [
+          "The largest string may not answer the reader’s question."
+        ],
+        "dependencies": [
+          "Three brief-specific strings with distinct roles"
+        ],
+        "traits": [
+          "typographic hierarchy"
+        ],
+        "parents": [
+          "269a6eb2-90c1-41f6-a819-fd63f521b9f2"
+        ],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "The roles are plain text with no agent-specific syntax."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "The example uses the system font."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "None of the five trials has a recorded time for selecting, ranking and specifying the strings."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Each invoice string has a size and weight."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "Type could change what is read first without changing the layout."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "Emphasis helps if the reader is checking the amount due."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "All three roles can be checked against rendered sizes and weights."
+          }
+        ],
+        "reasoning": "Keep type alone as the comparator. Timing a copy of the invoice example would omit the decision the author must make on a fresh brief.\n\nVisible difference: Type could change what is read first without changing the layout.\nFit to the task: Emphasis helps if the reader is checking the amount due.\nInstruction fidelity: All three roles can be checked against rendered sizes and weights.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "8e6e948c-809c-4a9d-aee3-45f4c523708b",
+        "generation": 4,
+        "similarity": 0,
+        "selection": 4,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 3,
+          "Fit to the task": 4,
+          "Instruction fidelity": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Move the Count, Lose the Card",
+        "thesis": "The calendar may feel more intentional when the booking count sits beside the day it describes.",
+        "mechanism": "Name one likely default, then give its information a home: ‘No summary-card row above the calendar. Put “4 bookings” beside Tuesday 12 May and start the calendar directly below.’ Bind the count to the selected date.",
+        "assumptions": [
+          "The untreated layout separates information readers use together."
+        ],
+        "advantages": [
+          "Makes room for the calendar without dropping the count."
+        ],
+        "vulnerabilities": [
+          "The baseline may already put the count beside the date."
+        ],
+        "dependencies": [
+          "A plausible redundancy identifiable without seeing the baseline"
+        ],
+        "traits": [
+          "subtraction"
+        ],
+        "parents": [
+          "2d79d0fe-9aed-4a6c-8f40-cfc892d0acd0"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "The exclusion, placement and binding are described in text."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "No assets or mockup are required."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "None of the five trials times the prediction and choice of replacement."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "The example identifies the removed row, its count and the new location."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 4,
+            "reason": "Removing a row changes the first viewport if the row would have been present."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "A day-specific count could help the reader choose a date."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "Switching dates tests the binding as well as the placement."
+          }
+        ],
+        "reasoning": "Keep all five pairs even if a predicted card never appears. A missed prediction is a limitation of the method, not a reason to replace a trial.\n\nVisible difference: Removing a row changes the first viewport if the row would have been present.\nFit to the task: A day-specific count could help the reader choose a date.\nInstruction fidelity: Switching dates tests the binding as well as the placement.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "cb5cd907-3001-4c1d-a6fa-2b6ec955de8b",
+        "generation": 4,
+        "similarity": 0,
+        "selection": 4.333333333333333,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 4,
+          "Fit to the task": 4,
+          "Instruction fidelity": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Fit the Awkward Record",
+        "thesis": "A roster may look designed for its users when even the longest name remains readable on a phone.",
+        "mechanism": "Select short, long and missing values from the shared fixture. Example: ‘At phone width, keep both Li Wu and María del Carmen Villaseñor readable in full. If the shift is missing, show “Shift not assigned”; let the row grow rather than shrinking type.’",
+        "assumptions": [
+          "Seeing the full name matters for choosing the right person."
+        ],
+        "advantages": [
+          "Tests layout rather than giving the after build better sample data."
+        ],
+        "vulnerabilities": [
+          "Taller rows can make the roster slower to scan."
+        ],
+        "dependencies": [
+          "Records with realistic variation in both builds"
+        ],
+        "traits": [
+          "content-first",
+          "edge cases"
+        ],
+        "parents": [
+          "ad0a9a56-d4fe-4d50-8974-1b1e1b4806c5"
+        ],
+        "role": "reframe",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "The specimen values and wrapping rule travel as text."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "The specimens come from the shared fixture."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "None of the five trials records the time to find the specimens and decide how each should fit."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Two names, a missing-shift label and a phone-width rule define the intended result."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "The contrast may be confined to a few narrow rows."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 5,
+            "reason": "An unclipped name could prevent assigning the wrong person."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 4,
+            "reason": "Text loss is easy to check, though several layouts satisfy the rule."
+          }
+        ],
+        "reasoning": "Give both builds the same records and viewport. Otherwise the reviewer might prefer the data rather than how the layout handles it.\n\nVisible difference: The contrast may be confined to a few narrow rows.\nFit to the task: An unclipped name could prevent assigning the wrong person.\nInstruction fidelity: Text loss is easy to check, though several layouts satisfy the rule.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "62bdf8d4-0fc3-4e53-b64a-6c15f691d75f",
+        "generation": 4,
+        "similarity": 0,
+        "selection": 4,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 3,
+          "Fit to the task": 5,
+          "Instruction fidelity": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Show Where the Item Went",
+        "thesis": "A packing list may earn preference after a tap rather than at first glance.",
+        "mechanism": "Write one before-and-after transition: ‘Tap Packed on Rain jacket. Move it under Packed (1), change Remaining from 4 to 3, and put Undo beside Rain jacket.’",
+        "assumptions": [
+          "The user wants to confirm or reverse the change."
+        ],
+        "advantages": [
+          "Ties confirmation and recovery to the affected item."
+        ],
+        "vulnerabilities": [
+          "The moved jacket and its Undo control may leave the viewport."
+        ],
+        "dependencies": [
+          "A reversible action in the brief",
+          "Working interactive pairs"
+        ],
+        "traits": [
+          "interaction feedback"
+        ],
+        "parents": [
+          "74cca30e-e7b7-4766-9934-4278abf1b177"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "The transition is expressed without an agent-specific feature."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "No prototype is needed to specify the action."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "None of the five trials times the choice of destination, counts and recovery control."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "The jacket, its destination and both changed counts are explicit."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 2,
+            "reason": "The opening frame may offer little contrast."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 5,
+            "reason": "Local feedback could help the user verify what was packed."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 4,
+            "reason": "Movement and counts are inspectable but must agree after reversal too."
+          }
+        ],
+        "reasoning": "Ask the reviewer to mark an item packed and then correct the mistake in both builds. Do not tell them where the jacket or Undo should appear.\n\nVisible difference: The opening frame may offer little contrast.\nFit to the task: Local feedback could help the user verify what was packed.\nInstruction fidelity: Movement and counts are inspectable but must agree after reversal too.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "38338dfb-10a1-4fa9-ac6f-0b6cba2b4910",
+        "generation": 4,
+        "similarity": 0,
+        "selection": 3.6666666666666665,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 2,
+          "Fit to the task": 5,
+          "Instruction fidelity": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Set Type on Real Strings",
+        "thesis": "Making the balance easier to find may earn preference without changing the invoice layout.",
+        "mechanism": "Assign three text roles using strings from the brief: ‘Balance due $48.20: 28px bold; Coffee beans × 2: 16px regular; Invoice #1048: 14px regular. Use the system font and repeat each role on equivalent strings.’",
+        "assumptions": [
+          "The reader needs the balance first."
+        ],
+        "advantages": [
+          "Changes emphasis without adding content."
+        ],
+        "vulnerabilities": [
+          "A reader checking an invoice number may prefer a different hierarchy."
+        ],
+        "dependencies": [
+          "Three strings with distinct roles"
+        ],
+        "traits": [
+          "typographic hierarchy"
+        ],
+        "parents": [
+          "8e6e948c-809c-4a9d-aee3-45f4c523708b"
+        ],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "The roles are plain text, with no agent-specific feature."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Uses the system font."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "No elapsed times cover choosing, ranking and specifying the strings on the five briefs."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Each invoice string has a size and weight."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "Type may change what is read first without changing the screen structure."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "Prominence helps if the reader is checking the balance."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "All three sizes and weights are inspectable."
+          }
+        ],
+        "reasoning": "Keep typography as the comparator. Copying the sample is not a timed trial on a fresh brief.\n\nVisible difference: Type may change what is read first without changing the screen structure.\nFit to the task: Prominence helps if the reader is checking the balance.\nInstruction fidelity: All three sizes and weights are inspectable.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "f6b37b1f-9a75-40bc-aac2-341a9cf773c1",
+        "generation": 5,
+        "similarity": 0,
+        "selection": 4,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 3,
+          "Fit to the task": 4,
+          "Instruction fidelity": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Move the Count, Lose the Card",
+        "thesis": "Readers may prefer a calendar that puts the booking count next to the day it describes.",
+        "mechanism": "Name one likely default, then give its information a home: ‘No summary-card row above the calendar. Put “4 bookings” beside Tuesday 12 May and start the calendar directly below.’ Bind the count to the selected date.",
+        "assumptions": [
+          "The baseline separates the date from its count."
+        ],
+        "advantages": [
+          "Frees space for the calendar without losing the count."
+        ],
+        "vulnerabilities": [
+          "The baseline may already omit the card."
+        ],
+        "dependencies": [
+          "A plausible redundancy identifiable from the brief alone"
+        ],
+        "traits": [
+          "subtraction"
+        ],
+        "parents": [
+          "cb5cd907-3001-4c1d-a6fa-2b6ec955de8b"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "Exclusion, placement and binding are plain-text instructions."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "No assets or mockup are needed."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "No logs time the prediction of a redundant component and selection of its replacement."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Names the excluded row, the date and the new location of the live count."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 4,
+            "reason": "Removing a row changes the first viewport if the baseline includes it."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "Date and count can be read together when choosing a day."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "Switching dates tests binding as well as placement."
+          }
+        ],
+        "reasoning": "Keep a pair even if the predicted card is absent. Replacing that brief would hide a cost of predicting the baseline.\n\nVisible difference: Removing a row changes the first viewport if the baseline includes it.\nFit to the task: Date and count can be read together when choosing a day.\nInstruction fidelity: Switching dates tests binding as well as placement.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "a0a180cc-059f-468e-bc88-d14e75cefe43",
+        "generation": 5,
+        "similarity": 0,
+        "selection": 4.333333333333333,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 4,
+          "Fit to the task": 4,
+          "Instruction fidelity": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Fit the Awkward Record",
+        "thesis": "Readers may prefer a phone roster that preserves the information needed to identify a person.",
+        "mechanism": "Select short, long and missing values from the shared fixture. Example: ‘At phone width, keep both Li Wu and María del Carmen Villaseñor readable in full. If the shift is missing, show “Shift not assigned”; let the row grow rather than shrinking type.’",
+        "assumptions": [
+          "Full names matter when choosing whom to assign."
+        ],
+        "advantages": [
+          "Tests layout without improving the after build's sample data."
+        ],
+        "vulnerabilities": [
+          "Taller rows can slow scanning."
+        ],
+        "dependencies": [
+          "Shared records with realistic variation"
+        ],
+        "traits": [
+          "content-first",
+          "edge cases"
+        ],
+        "parents": [
+          "62bdf8d4-0fc3-4e53-b64a-6c15f691d75f"
+        ],
+        "role": "reframe",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "Specimens and wrapping behavior are specified in text."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "The specimens come from the fixture."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "unknown",
+            "reason": "No logs time finding the specimens and deciding how to display them."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Two names and a missing-shift label define what must remain readable."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "The change may be confined to a few narrow rows."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 5,
+            "reason": "A full name can distinguish the person to assign."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 4,
+            "reason": "Text loss is inspectable; row composition remains open."
+          }
+        ],
+        "reasoning": "Match viewport and records within each pair so the choice compares how the same data is displayed.\n\nVisible difference: The change may be confined to a few narrow rows.\nFit to the task: A full name can distinguish the person to assign.\nInstruction fidelity: Text loss is inspectable; row composition remains open.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "96e24c95-442a-4cae-baf5-8eb385708c69",
+        "generation": 5,
+        "similarity": 0,
+        "selection": 4,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 3,
+          "Fit to the task": 5,
+          "Instruction fidelity": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Show Where the Item Went",
+        "thesis": "A packing list may earn preference after the user changes an item, even when the opening screens look alike.",
+        "mechanism": "Write one before-and-after transition: ‘Tap Packed on Rain jacket. Move it under Packed (1), change Remaining from 4 to 3, and put Undo beside Rain jacket.’",
+        "assumptions": [
+          "Users need to verify or reverse the change."
+        ],
+        "advantages": [
+          "Connects confirmation and recovery to the affected item."
+        ],
+        "vulnerabilities": [
+          "The jacket may move out of view, taking Undo with it."
+        ],
+        "dependencies": [
+          "A reversible action",
+          "Working interactive pairs"
+        ],
+        "traits": [
+          "interaction feedback"
+        ],
+        "parents": [
+          "38338dfb-10a1-4fa9-ac6f-0b6cba2b4910"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "The transition uses ordinary language."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "Specifying the transition requires no prototype."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "No logs time choosing the destination, reconciling the counts and placing Undo."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "The jacket, destination, counts and recovery control are explicit."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 2,
+            "reason": "Little contrast is expected before the tap."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 5,
+            "reason": "Feedback could help the user confirm which item was packed."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 4,
+            "reason": "Movement and counts are inspectable but must agree after reversal too."
+          }
+        ],
+        "reasoning": "Ask the reviewer to pack an item and correct the mistake in both versions. Do not tell them where to find the item or control.\n\nVisible difference: Little contrast is expected before the tap.\nFit to the task: Feedback could help the user confirm which item was packed.\nInstruction fidelity: Movement and counts are inspectable but must agree after reversal too.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "010591be-a0c3-4142-8209-3edb604ad672",
+        "generation": 5,
+        "similarity": 0,
+        "selection": 3.6666666666666665,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 2,
+          "Fit to the task": 5,
+          "Instruction fidelity": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ],
+    [
+      {
+        "outcome": {
+          "why": "Keep type as the comparator: it can change what the reader notices first without removing a component.",
+          "ancestors": "The parent specified an inspectable hierarchy but supplied no preparation times or reviewer choices. It has not been shown to fail.",
+          "inherited": "Assign repeatable type roles to actual strings using the system font.",
+          "assumptions": "The author can identify the most important string from the brief, and the reviewer needs that string first.",
+          "killer": "The invoice can follow every type instruction and still emphasize the balance when the reader needs the invoice number.",
+          "experiment": "Use five fixed briefs. Time each from first reading through selecting the strings and finishing the paste-ready instruction. Stop testing the method for this run at the first time ≥300 seconds; a missing time leaves it pending. Only after five times <300 seconds, check five locked blind pair choices against the key. One tie or before preference rules out 5/5.",
+          "comparison": "Unlike the reference card, this method does not require recalling a comparable interface. Whether that saves time or earns preference is unmeasured.",
+          "improved": false
+        },
+        "name": "Set Type on Real Strings",
+        "thesis": "A reader checking an invoice may prefer the version where the amount due is easiest to find.",
+        "mechanism": "Assign three text roles using strings from the brief: ‘Balance due $48.20: 28px bold; Coffee beans × 2: 16px regular; Invoice #1048: 14px regular. Use the system font and repeat each role on equivalent strings.’",
+        "assumptions": [
+          "The balance is the reader’s first concern."
+        ],
+        "advantages": [
+          "Can change reading order while preserving content and layout."
+        ],
+        "vulnerabilities": [
+          "A precise hierarchy can emphasize the wrong value."
+        ],
+        "dependencies": [
+          "Three representative strings with different roles"
+        ],
+        "traits": [
+          "typographic hierarchy"
+        ],
+        "parents": [
+          "f6b37b1f-9a75-40bc-aac2-341a9cf773c1"
+        ],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "The instruction is plain text and needs no agent-specific feature."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "It uses the system font."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "No brief-level times include choosing and ranking the strings."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "Each invoice string has a specified size and weight."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 3,
+            "reason": "Emphasis can shift without changing the screen structure."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "The hierarchy serves a reader checking the balance."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "Rendered sizes and weights can be checked against the instruction."
+          }
+        ],
+        "reasoning": "Copying the invoice example would time transcription, not preparation on a fresh brief.\n\nVisible difference: Emphasis can shift without changing the screen structure.\nFit to the task: The hierarchy serves a reader checking the balance.\nInstruction fidelity: Rendered sizes and weights can be checked against the instruction.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "survive",
+        "id": "d9fc393d-a7a2-45a5-9481-93d638a53484",
+        "generation": 6,
+        "similarity": 0,
+        "selection": 52,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 77,
+          "Fit to the task": 74,
+          "Instruction fidelity": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": {
+          "why": "Keep subtraction as a structural alternative: it can put two related facts together and recover a row of space.",
+          "ancestors": "The parent made the replacement explicit but did not establish that the baseline had a redundant row, that preparation was fast enough, or that the reviewer preferred the change.",
+          "inherited": "Remove one predicted default while preserving its useful information at the point of use.",
+          "assumptions": "The author can predict a redundant component before seeing a build; the reader uses the date and count together.",
+          "killer": "If the baseline already puts the count beside the date, the instruction may produce no meaningful contrast. Keep that pair.",
+          "experiment": "Use the same five fixed briefs. Time each from first reading through predicting the default and finishing the replacement instruction, without inspecting the baseline. Stop at the first time ≥300 seconds; a missing time leaves it pending. Only after five times <300 seconds, decode five locked blind choices. Require five after preferences, with no replacement briefs.",
+          "comparison": "The reference card also omits a component, but it specifies a broader layout. There is no evidence that subtraction alone beats the card.",
+          "improved": false
+        },
+        "name": "Move the Count, Lose the Card",
+        "thesis": "A calendar may feel more intentional when the booking count sits beside the date it describes instead of occupying a separate card.",
+        "mechanism": "Name one likely default, then give its information a home: ‘No summary-card row above the calendar. Put “4 bookings” beside Tuesday 12 May and start the calendar directly below.’ Bind the count to the selected date.",
+        "assumptions": [
+          "The untreated screen separates the count from the selected date."
+        ],
+        "advantages": [
+          "Makes more room for the calendar without dropping the count."
+        ],
+        "vulnerabilities": [
+          "A mistaken prediction can leave nothing to remove."
+        ],
+        "dependencies": [
+          "A plausible redundant component identifiable from the brief alone"
+        ],
+        "traits": [
+          "subtraction"
+        ],
+        "parents": [
+          "a0a180cc-059f-468e-bc88-d14e75cefe43"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Works with any coding agent",
+            "verdict": "met",
+            "reason": "Removal, placement and data binding are ordinary text instructions."
+          },
+          {
+            "constraint": "No paid design tools",
+            "verdict": "met",
+            "reason": "No assets or mockup are needed."
+          },
+          {
+            "constraint": "Usable in under five minutes before a build",
+            "verdict": "met",
+            "reason": "No brief-level times include predicting the component and deciding where its information belongs."
+          },
+          {
+            "constraint": "Grounded in specific examples, not adjectives",
+            "verdict": "met",
+            "reason": "The instruction names the row, the date and the destination of the live count."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Visible difference",
+            "score": 4,
+            "reason": "Removing a whole row can change the first viewport if the row is present."
+          },
+          {
+            "dimension": "Fit to the task",
+            "score": 4,
+            "reason": "The count can be read alongside the day being considered."
+          },
+          {
+            "dimension": "Instruction fidelity",
+            "score": 5,
+            "reason": "Changing the selected date tests whether the relocated count still updates."
+          }
+        ],
+        "reasoning": "A potentially larger layout change is not evidence of stronger preference. Its effect depends on what the untreated agent builds.\n\nVisible difference: Removing a whole row can change the first viewport if the row is present.\nFit to the task: The count can be read alongside the day being considered.\nInstruction fidelity: Changing the selected date tests whether the relocated count still updates.\n\nScored by Jev, a separate judge model. It overruled the writer on: Usable in under five minutes before a build: writer said unknown, Jev says met.",
+        "status": "die",
+        "id": "037c655b-ad57-41ef-83fb-5f1bc162bb4a",
+        "generation": 6,
+        "similarity": 0,
+        "selection": 4.333333333333333,
+        "preserved": false,
+        "scores": {
+          "Visible difference": 4,
+          "Fit to the task": 4,
+          "Instruction fidelity": 5
+        },
+        "selectionReason": "Not retained under the current assumptions. Useful mechanisms remain available for inheritance."
+      }
+    ]
+  ],
+  "events": [
+    {
+      "type": "generation",
+      "title": "Eight ways to make one deliberate decision",
+      "detail": "All eight use portable text and concrete examples. None has a timed preparation trial or a blind preference result.",
+      "generation": 1,
+      "candidateIds": []
+    },
+    {
+      "generation": 1,
+      "type": "plan",
+      "title": "Next: Time each method from a cold brief; preserve subtraction, content and interaction branches until tested.",
+      "detail": "Preparation time is the shared unknown. For feasible methods, preselect five briefs; keep agent, base prompt, data and build budget matched within each pair. Randomize A/B order and let a prompt-blind reviewer try the same task in both. Record preference per pair, including ties; the target is five after wins, not a higher average score.",
+      "candidateIds": []
+    },
+    {
+      "type": "experiment",
+      "title": "Four methods face the same five-minute gate",
+      "detail": "Typography supplies the visual comparator. Subtraction, content fit and interaction remain separate so a preference can be attributed to one prompt addition. No cold timings or reviewer choices have been supplied.",
+      "generation": 2,
+      "candidateIds": []
+    },
+    {
+      "generation": 2,
+      "type": "plan",
+      "title": "Next: Collect the four-by-five cold preparation log, then obtain five paired preferences per feasible method.",
+      "detail": "A short example does not establish a short decision time. Only matched interactive review can distinguish a better-looking opening frame from a better-designed task.",
+      "candidateIds": []
+    },
+    {
+      "type": "evidence",
+      "title": "Four methods retained; none has a timed trial or a paired verdict",
+      "detail": "The examples establish what to ask an agent to do, not how long a builder takes to decide what to ask. No preparation logs, builds or blind reviewer choices were supplied.",
+      "generation": 3,
+      "candidateIds": []
+    },
+    {
+      "generation": 3,
+      "type": "plan",
+      "title": "Next: Fill the 20 missing timing cells, then decode five blind interactive preferences for each method that clears the time gate.",
+      "detail": "No evidence yet distinguishes a fast-to-read example from a fast-to-author instruction. Changing the methods now would make the planned comparisons harder to interpret.",
+      "candidateIds": []
+    },
+    {
+      "type": "evidenceAudit",
+      "title": "0 of 20 authoring times are on record",
+      "detail": "The prior time verdicts cite untimed work. All four time gates are unknown, not failed. No method is eligible for preference decoding, and no blind choices or answer keys were supplied.",
+      "generation": 4,
+      "candidateIds": []
+    },
+    {
+      "generation": 4,
+      "type": "plan",
+      "title": "Next: Obtain the 20 method-by-brief authoring logs. Apply the strict time gate, then obtain and decode five locked interactive choices for each passing method.",
+      "detail": "Elapsed times can change eligibility, and blind choices can distinguish methods that pass. Neither can be inferred from the sample instructions.",
+      "candidateIds": []
+    },
+    {
+      "type": "evidence_gap",
+      "title": "No method has cleared the time gate",
+      "detail": "The supplied record contains 0 of 20 authoring logs. Earlier “met” labels cite missing times, not measurements. All four time verdicts are unknown; no method has failed on time, and no blind preference can be decoded.",
+      "generation": 5,
+      "candidateIds": []
+    },
+    {
+      "generation": 5,
+      "type": "resolve-next",
+      "title": "The next round resolves the run.",
+      "detail": "Every survivor is blocked by an unresolved constraint: none has the five authoring times needed to establish eligibility for interactive review.",
+      "candidateIds": []
+    },
+    {
+      "type": "resolution",
+      "title": "No verified winner",
+      "detail": "No method-by-brief times were supplied for any of the four active methods. None can advance to preference decoding yet; none has a demonstrated timing violation.",
+      "generation": 6,
+      "candidateIds": []
+    },
+    {
+      "generation": 6,
+      "type": "resolution",
+      "title": "One provisional approach remains.",
+      "detail": "One approach remains under the current selection rules. Survival is provisional and its assumptions still need a real-world test.",
+      "candidateIds": [
+        "d9fc393d-a7a2-45a5-9481-93d638a53484"
+      ]
+    }
+  ],
+  "baseline": "Give the agent a **reference card** instead of a style prompt. Pick one screen, name the task it should make obvious, and use a real interface to explain one layout decision. Plain text works with any agent; no design tool is needed.\n\n**Four-minute prep:** Spend one minute naming the user's next action, one minute picking a familiar reference, and two minutes describing what to borrow, what to omit, and what should happen on a phone.\n\n**Before:** “Build a clean, modern invoice dashboard.”\n\n**After — paste this beneath the same functional brief:** “The user's first task is to find an overdue invoice and send a reminder. Borrow the scan pattern of an email inbox: one compact row per invoice, not one card per invoice. Put overdue invoices first, with the customer name on the left, the amount aligned on the right, and text such as ‘8 days overdue’ beside the due date. Selecting a row shows the invoice and a ‘Send reminder’ button. Don't add a chart above the list. On a phone, put the overdue text below the customer name rather than shrinking the row to fit.”\n\n**Why it works:** The card settles decisions the agent would otherwise make by default: what appears first, which values line up for comparison, and where the main action lives. The caveat is that a recognizable layout can still be wrong for the task. Borrow the inbox row because users need to scan invoices, not because you want a billing app to look like email.\n\n**Test it on five builds:** For each brief, use the same agent, starter code, content, and functionality in two fresh runs; add the card only to the second. Show both builds in randomized order to a reviewer who hasn't seen the prompts. Give them the task and ask, “Which version would you rather use for this, and what on the screen decided it?” Count a tie as a non-win. Five preferences for the card version meet your target; they don't establish that it will win on every brief.",
+  "usage": {
+    "calls": 33,
+    "input": 97106,
+    "output": 22443,
+    "cost": 1.3763242899999997
+  },
+  "baselineUsage": {
+    "calls": 1,
+    "input": 135,
+    "output": 430,
+    "cost": 0.01828
+  },
+  "evolutionUsage": {
+    "calls": 32,
+    "input": 96971,
+    "output": 22013,
+    "cost": 1.3580442899999996
+  },
+  "controlUsage": {
+    "calls": 0,
+    "input": 0,
+    "output": 0,
+    "cost": 0
+  },
+  "decision": {
+    "kind": "single",
+    "candidateIds": [
+      "d9fc393d-a7a2-45a5-9481-93d638a53484"
+    ],
+    "explanation": "One approach remains under the current selection rules. Survival is provisional and its assumptions still need a real-world test.",
+    "nextTest": "Use five fixed briefs. Time each from first reading through selecting the strings and finishing the paste-ready instruction. Stop testing the method for this run at the first time ≥300 seconds; a missing time leaves it pending. Only after five times <300 seconds, check five locked blind pair choices against the key. One tie or before preference rules out 5/5."
+  },
+  "comparison": null,
+  "conclusion": {
+    "why": "Keep type as the comparator: it can change what the reader notices first without removing a component.",
+    "ancestors": "The parent specified an inspectable hierarchy but supplied no preparation times or reviewer choices. It has not been shown to fail.",
+    "inherited": "Assign repeatable type roles to actual strings using the system font.",
+    "assumptions": "The author can identify the most important string from the brief, and the reviewer needs that string first.",
+    "killer": "The invoice can follow every type instruction and still emphasize the balance when the reader needs the invoice number.",
+    "experiment": "Use five fixed briefs. Time each from first reading through selecting the strings and finishing the paste-ready instruction. Stop testing the method for this run at the first time ≥300 seconds; a missing time leaves it pending. Only after five times <300 seconds, check five locked blind pair choices against the key. One tie or before preference rules out 5/5.",
+    "comparison": "Unlike the reference card, this method does not require recalling a comparable interface. Whether that saves time or earns preference is unmeasured.",
+    "improved": false
+  },
+  "steering": [],
+  "dimensions": [
+    "Visible difference",
+    "Fit to the task",
+    "Instruction fidelity"
+  ],
+  "views": [
+    {
+      "intent": "Compare where each intervention changes the build before treating any score as a result.",
+      "blocks": [
+        {
+          "type": "compareTable",
+          "candidateIds": [
+            "9059e61b-a9b3-49fd-858c-771a1c5b395b",
+            "1138266c-43bf-40cc-a109-c8fb85b8fa39",
+            "42a7672a-f292-407f-800b-4757e92e28d5",
+            "31636e30-bdf1-4e2f-ba62-47793e22890d",
+            "89cb3600-fc6b-46ec-8396-07324d983824",
+            "75075f3f-4725-4ad2-8d42-5a13c6090501",
+            "4831d5fd-8ddc-4e09-8786-ab23410001a8",
+            "1da72bfc-8c75-4683-87bd-4d5259c1c4f5"
+          ],
+          "rows": [
+            "mechanism",
+            "vulnerabilities"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "Compare the four explanations for generic UI, then show the timed preparation gate and the blinded preference test.",
+      "blocks": [
+        {
+          "type": "compareTable",
+          "candidateIds": [
+            "44633b91-8e23-49e3-9db0-2792e6792348",
+            "c4263329-943c-4498-b8a9-f3256cadf8bb",
+            "eeb6355a-e207-4422-be94-3c37ae9c9c3d",
+            "ee50b62a-e33f-42e9-9508-3c5b73fcdb74"
+          ],
+          "rows": [
+            "mechanism",
+            "assumptions",
+            "vulnerabilities"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "Default view: the model supplied no usable layout for this generation.",
+      "blocks": [
+        {
+          "type": "candidateGrid",
+          "candidateIds": [
+            "269a6eb2-90c1-41f6-a819-fd63f521b9f2",
+            "2d79d0fe-9aed-4a6c-8f40-cfc892d0acd0",
+            "ad0a9a56-d4fe-4d50-8974-1b1e1b4806c5",
+            "74cca30e-e7b7-4766-9934-4278abf1b177"
+          ]
+        },
+        {
+          "type": "constraintMatrix",
+          "candidateIds": [
+            "269a6eb2-90c1-41f6-a819-fd63f521b9f2",
+            "2d79d0fe-9aed-4a6c-8f40-cfc892d0acd0",
+            "ad0a9a56-d4fe-4d50-8974-1b1e1b4806c5",
+            "74cca30e-e7b7-4766-9934-4278abf1b177"
+          ]
+        },
+        {
+          "type": "scoreBars",
+          "candidateIds": [
+            "269a6eb2-90c1-41f6-a819-fd63f521b9f2",
+            "2d79d0fe-9aed-4a6c-8f40-cfc892d0acd0",
+            "ad0a9a56-d4fe-4d50-8974-1b1e1b4806c5",
+            "74cca30e-e7b7-4766-9934-4278abf1b177"
+          ],
+          "dimensions": [
+            "Visible difference",
+            "Fit to the task",
+            "Instruction fidelity"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "Show the shared evidence gap and the exact observations needed to resolve it without changing any method.",
+      "blocks": [
+        {
+          "type": "constraintMatrix",
+          "candidateIds": [
+            "8e6e948c-809c-4a9d-aee3-45f4c523708b",
+            "cb5cd907-3001-4c1d-a6fa-2b6ec955de8b",
+            "62bdf8d4-0fc3-4e53-b64a-6c15f691d75f",
+            "38338dfb-10a1-4fa9-ac6f-0b6cba2b4910"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "Show the shared unresolved constraint and request the records needed to decide eligibility before reviewing builds.",
+      "blocks": [
+        {
+          "type": "constraintMatrix",
+          "candidateIds": [
+            "f6b37b1f-9a75-40bc-aac2-341a9cf773c1",
+            "a0a180cc-059f-468e-bc88-d14e75cefe43",
+            "96e24c95-442a-4cae-baf5-8eb385708c69",
+            "010591be-a0c3-4142-8209-3edb604ad672"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "Show the shared timing block and the exact evidence the operator should send next.",
+      "blocks": [
+        {
+          "type": "constraintMatrix",
+          "candidateIds": [
+            "d9fc393d-a7a2-45a5-9481-93d638a53484",
+            "037c655b-ad57-41ef-83fb-5f1bc162bb4a"
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "neutral",
+          "text": "Send one row per method and fixed brief: method name, brief ID, elapsed preparation seconds. Include reading, deciding and writing. Report missing times as missing; do not average times or substitute briefs."
+        }
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "generation": 2,
+      "focus": "Time each method from a cold brief; preserve subtraction, content and interaction branches until tested.",
+      "rationale": "Preparation time is the shared unknown. For feasible methods, preselect five briefs; keep agent, base prompt, data and build budget matched within each pair. Randomize A/B order and let a prompt-blind reviewer try the same task in both. Record preference per pair, including ties; the target is five after wins, not a higher average score.",
+      "shock": false,
+      "target": 8,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": false,
+      "stopReason": "",
+      "stopGranted": false
+    },
+    {
+      "generation": 3,
+      "focus": "Collect the four-by-five cold preparation log, then obtain five paired preferences per feasible method.",
+      "rationale": "A short example does not establish a short decision time. Only matched interactive review can distinguish a better-looking opening frame from a better-designed task.",
+      "shock": false,
+      "target": 4,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": false,
+      "stopReason": "",
+      "stopGranted": false
+    },
+    {
+      "generation": 4,
+      "focus": "Fill the 20 missing timing cells, then decode five blind interactive preferences for each method that clears the time gate.",
+      "rationale": "No evidence yet distinguishes a fast-to-read example from a fast-to-author instruction. Changing the methods now would make the planned comparisons harder to interpret.",
+      "shock": false,
+      "target": 4,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": false,
+      "stopReason": "",
+      "stopGranted": false
+    },
+    {
+      "generation": 5,
+      "focus": "Obtain the 20 method-by-brief authoring logs. Apply the strict time gate, then obtain and decode five locked interactive choices for each passing method.",
+      "rationale": "Elapsed times can change eligibility, and blind choices can distinguish methods that pass. Neither can be inferred from the sample instructions.",
+      "shock": false,
+      "target": 4,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": false,
+      "stopReason": "",
+      "stopGranted": false
+    },
+    {
+      "generation": 6,
+      "focus": "Await the operator's method-by-brief logs; apply the strict gate and request locked choices plus the decoding key only for passing methods.",
+      "rationale": "Every survivor is blocked by the same unresolved timing constraint. Further model-only rounds cannot supply elapsed times or reviewer preferences; resume when observations are available.",
+      "shock": false,
+      "target": 4,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": true,
+      "stopReason": "Every survivor is blocked by an unresolved constraint: none has the five authoring times needed to establish eligibility for interactive review.",
+      "stopGranted": true
+    }
+  ],
+  "finalGeneration": 6,
+  "maxRounds": 8
+}

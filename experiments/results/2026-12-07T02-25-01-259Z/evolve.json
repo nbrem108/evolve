@@ -1,0 +1,2845 @@
+{
+  "id": "8d1c718a-e723-46ef-802f-57fb9428db2e",
+  "problem": "Stress-test an idea before spending weeks building it.",
+  "constraints": [
+    "Costs under five dollars per idea",
+    "Can honestly conclude that no idea survived",
+    "The result fits on one screen",
+    "Never presents model judgments as evidence"
+  ],
+  "initialConstraints": [
+    "Costs under five dollars per idea",
+    "Can honestly conclude that no idea survived",
+    "The result fits on one screen",
+    "Never presents model judgments as evidence"
+  ],
+  "success": "Ten ideas run, with the cheapest falsification test actually performed for at least three.",
+  "mode": "live",
+  "preset": -1,
+  "generation": 4,
+  "population": [
+    {
+      "outcome": null,
+      "name": "Manual shortlist or reminder",
+      "thesis": "For ideas 4 and 5, the pilot needs someone to submit a brief or forward a test date, respectively.",
+      "mechanism": "Offer one free manual delivery to three intended users per service. After confirmed exposure, count submitted briefs or forwarded test dates within 48 hours. Zero actions misses a pilot minimum of one.",
+      "assumptions": [
+        "The pilot needs at least one immediate participant."
+      ],
+      "advantages": [
+        "A submission is enough to start serving a user."
+      ],
+      "vulnerabilities": [
+        "An unopened invitation says nothing about uptake."
+      ],
+      "dependencies": [
+        "A reachable intended recipient for the selected offer; interpreting zero requires three confirmed exposures."
+      ],
+      "traits": [
+        "Behavioral demand"
+      ],
+      "parents": [
+        "6c116504-21c7-4c81-a509-4d42a46baabf"
+      ],
+      "role": "mainstream",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "Costs under five dollars per idea",
+          "verdict": "met",
+          "reason": "Free outreach and volunteer delivery only."
+        },
+        {
+          "constraint": "Can honestly conclude that no idea survived",
+          "verdict": "met",
+          "reason": "Both offers may miss independently."
+        },
+        {
+          "constraint": "The result fits on one screen",
+          "verdict": "met",
+          "reason": "One submissions/exposures row per offer."
+        },
+        {
+          "constraint": "Never presents model judgments as evidence",
+          "verdict": "met",
+          "reason": "No recipient action is claimed."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Failure specificity",
+          "score": 3,
+          "reason": "A miss concerns this audience, offer and deadline."
+        },
+        {
+          "dimension": "Three-test readiness",
+          "score": 2,
+          "reason": "No recipient identified."
+        },
+        {
+          "dimension": "Build decision relevance",
+          "score": 4,
+          "reason": "Direct if participation determines whether to launch the pilot."
+        }
+      ],
+      "reasoning": "Count each service separately; a reminder request is not demand for a shortlist.\n\nFailure specificity: A miss concerns this audience, offer and deadline.\nThree-test readiness: No recipient identified.\nBuild decision relevance: Direct if participation determines whether to launch the pilot.\n\nScored by Jev, a separate judge model.",
+      "status": "survive",
+      "id": "d8ce55e0-fbb7-43dc-8012-778786e93e31",
+      "generation": 4,
+      "similarity": 0,
+      "selection": 3,
+      "preserved": false,
+      "scores": {
+        "Failure specificity": 3,
+        "Three-test readiness": 2,
+        "Build decision relevance": 4
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    },
+    {
+      "outcome": null,
+      "name": "Action card versus current brief",
+      "thesis": "Idea 6 should not replace a brief if the card loses a required next action.",
+      "mechanism": "Give the decision owner unlabeled versions for the same real case in randomized order. If the card omits a required next action the incumbent conveys, reject the replacement for that case.",
+      "assumptions": [
+        "Required actions are fixed before comparison."
+      ],
+      "advantages": [
+        "The current brief can win on the task it already serves."
+      ],
+      "vulnerabilities": [
+        "The owner might recognize the incumbent."
+      ],
+      "dependencies": [
+        "One authorized redacted brief to start; the comparison needs the owner's action key and responses."
+      ],
+      "traits": [
+        "Paired comparison"
+      ],
+      "parents": [
+        "d43d4bf6-3d6d-477d-9218-f74917cb0a2f"
+      ],
+      "role": "contrarian",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "Costs under five dollars per idea",
+          "verdict": "met",
+          "reason": "Manual card and volunteer review only."
+        },
+        {
+          "constraint": "Can honestly conclude that no idea survived",
+          "verdict": "met",
+          "reason": "Keeping the current brief is allowed."
+        },
+        {
+          "constraint": "The result fits on one screen",
+          "verdict": "met",
+          "reason": "One row compares the action recovered from each version."
+        },
+        {
+          "constraint": "Never presents model judgments as evidence",
+          "verdict": "met",
+          "reason": "No owner response is simulated."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Failure specificity",
+          "score": 4,
+          "reason": "A paired omission identifies a concrete loss."
+        },
+        {
+          "dimension": "Three-test readiness",
+          "score": 2,
+          "reason": "No live case supplied."
+        },
+        {
+          "dimension": "Build decision relevance",
+          "score": 4,
+          "reason": "A loss matters if action completeness is mandatory."
+        }
+      ],
+      "reasoning": "A shorter document alone does not establish that a reader knows what to do.\n\nFailure specificity: A paired omission identifies a concrete loss.\nThree-test readiness: No live case supplied.\nBuild decision relevance: A loss matters if action completeness is mandatory.\n\nScored by Jev, a separate judge model.",
+      "status": "survive",
+      "id": "05dcc056-4477-4ddd-b4be-a425f2ef4957",
+      "generation": 4,
+      "similarity": 0.1,
+      "selection": 27.53333333333333,
+      "preserved": false,
+      "scores": {
+        "Failure specificity": 4,
+        "Three-test readiness": 2,
+        "Build decision relevance": 79
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    },
+    {
+      "outcome": null,
+      "name": "Gallery sharing rule",
+      "thesis": "Idea 7 needs permission to publish a particular collection of internal notes verbatim.",
+      "mechanism": "Check the controlling sharing rule for one required collection. An explicit prohibition on publishing it blocks that gallery.",
+      "assumptions": [
+        "The collection is indispensable and the rule covers the intended audience."
+      ],
+      "advantages": [
+        "The rule can be checked without exposing any notes."
+      ],
+      "vulnerabilities": [
+        "Internal access rights may not address publication."
+      ],
+      "dependencies": [
+        "One shareable current rule passage or attributable owner ruling covering the proposed publication."
+      ],
+      "traits": [
+        "Authority"
+      ],
+      "parents": [
+        "b0da78e6-a830-4794-a8a7-ba63da532692"
+      ],
+      "role": "mainstream",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "Costs under five dollars per idea",
+          "verdict": "met",
+          "reason": "Inspect a freely available ruling only."
+        },
+        {
+          "constraint": "Can honestly conclude that no idea survived",
+          "verdict": "met",
+          "reason": "A prohibition can stop the gallery without advancing another idea."
+        },
+        {
+          "constraint": "The result fits on one screen",
+          "verdict": "met",
+          "reason": "One row for permitted use and citation."
+        },
+        {
+          "constraint": "Never presents model judgments as evidence",
+          "verdict": "met",
+          "reason": "No ruling supplied; permission remains unknown."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Failure specificity",
+          "score": 5,
+          "reason": "An applicable denial identifies the exact blocked use."
+        },
+        {
+          "dimension": "Three-test readiness",
+          "score": 2,
+          "reason": "No controlling passage available."
+        },
+        {
+          "dimension": "Build decision relevance",
+          "score": 5,
+          "reason": "A denial stops this design if the collection is indispensable."
+        }
+      ],
+      "reasoning": "Permission would clear one dependency, not prove anyone wants the gallery.\n\nFailure specificity: An applicable denial identifies the exact blocked use.\nThree-test readiness: No controlling passage available.\nBuild decision relevance: A denial stops this design if the collection is indispensable.\n\nScored by Jev, a separate judge model.",
+      "status": "survive",
+      "id": "6c991a2a-0290-4442-9e38-954a59a5ca4c",
+      "generation": 4,
+      "similarity": 0,
+      "selection": 4,
+      "preserved": false,
+      "scores": {
+        "Failure specificity": 5,
+        "Three-test readiness": 2,
+        "Build decision relevance": 5
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    },
+    {
+      "outcome": null,
+      "name": "Count incidents before building",
+      "thesis": "Ideas 8 and 9 depend on enough repeated briefs or overdue tests to justify their respective pilots.",
+      "mechanism": "For a pilot justified only by at least two affected items in the team's last complete ten-item batch, count repeated briefs in the brief queue and overdue tests in the dated test queue separately. Fewer than two defeats that pilot trigger.",
+      "assumptions": [
+        "The owner agrees to the cutoff and incident definition before inspection."
+      ],
+      "advantages": [
+        "Needs no prototype or retrospective interview."
+      ],
+      "vulnerabilities": [
+        "A batch does not establish a long-run rate."
+      ],
+      "dependencies": [
+        "One authorized last complete ten-item batch from the matched queue, with identifiers or due dates and completion status as applicable."
+      ],
+      "traits": [
+        "Base-rate test"
+      ],
+      "parents": [
+        "a2d9aa5a-32f5-4dcd-84fb-5796e95c7623"
+      ],
+      "role": "reframe",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "Costs under five dollars per idea",
+          "verdict": "met",
+          "reason": "Inspect existing records without buying data."
+        },
+        {
+          "constraint": "Can honestly conclude that no idea survived",
+          "verdict": "met",
+          "reason": "Both queues can miss their pilot triggers."
+        },
+        {
+          "constraint": "The result fits on one screen",
+          "verdict": "met",
+          "reason": "One count out of ten per tested queue."
+        },
+        {
+          "constraint": "Never presents model judgments as evidence",
+          "verdict": "met",
+          "reason": "No batch supplied; no incident count reported."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Failure specificity",
+          "score": 4,
+          "reason": "A complete denominator settles the agreed batch rule."
+        },
+        {
+          "dimension": "Three-test readiness",
+          "score": 2,
+          "reason": "No complete queue available."
+        },
+        {
+          "dimension": "Build decision relevance",
+          "score": 3,
+          "reason": "Frequency informs pilot priority, not remedy effectiveness."
+        }
+      ],
+      "reasoning": "A list containing only overdue tests cannot establish how often tests are overdue.\n\nFailure specificity: A complete denominator settles the agreed batch rule.\nThree-test readiness: No complete queue available.\nBuild decision relevance: Frequency informs pilot priority, not remedy effectiveness.\n\nScored by Jev, a separate judge model.",
+      "status": "survive",
+      "id": "c35f5178-aa0e-4109-bb45-d0a4b5c59107",
+      "generation": 4,
+      "similarity": 0.09090909090909091,
+      "selection": 2.2727272727272725,
+      "preserved": false,
+      "scores": {
+        "Failure specificity": 4,
+        "Three-test readiness": 2,
+        "Build decision relevance": 3
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    },
+    {
+      "outcome": null,
+      "name": "Unassisted reviewer lookup",
+      "thesis": "Idea 10 requires a second reviewer to find the observation behind a one-line verdict.",
+      "mechanism": "Give one real reviewer a sanitized verdict through the normal channel. If they cannot locate the cited observation without asking the sender, the unassisted handoff fails.",
+      "assumptions": [
+        "The reviewer has normal access and independent retrieval is required."
+      ],
+      "advantages": [
+        "Checks what the recipient can do, not what the sender thinks is clear."
+      ],
+      "vulnerabilities": [
+        "An access outage does not implicate the verdict's wording."
+      ],
+      "dependencies": [
+        "One willing reviewer to start; execution needs a sender and an authorized verdict pointing to an accessible source."
+      ],
+      "traits": [
+        "Operational rehearsal"
+      ],
+      "parents": [
+        "bb7b0e2d-e935-4734-bde8-812234f1831f"
+      ],
+      "role": "mainstream",
+      "uncertainty": "high",
+      "fatalFlaws": [],
+      "constraintChecks": [
+        {
+          "constraint": "Costs under five dollars per idea",
+          "verdict": "met",
+          "reason": "Use volunteers and the existing channel."
+        },
+        {
+          "constraint": "Can honestly conclude that no idea survived",
+          "verdict": "met",
+          "reason": "An unsuccessful handoff need not advance another idea."
+        },
+        {
+          "constraint": "The result fits on one screen",
+          "verdict": "met",
+          "reason": "One retrieval result with any blocker."
+        },
+        {
+          "constraint": "Never presents model judgments as evidence",
+          "verdict": "met",
+          "reason": "No reviewer attempt observed or inferred."
+        }
+      ],
+      "changes": [],
+      "evaluations": [
+        {
+          "dimension": "Failure specificity",
+          "score": 3,
+          "reason": "Missing context and missing access have different implications."
+        },
+        {
+          "dimension": "Three-test readiness",
+          "score": 2,
+          "reason": "No real reviewer available."
+        },
+        {
+          "dimension": "Build decision relevance",
+          "score": 4,
+          "reason": "Retrieval tests the claimed handoff benefit directly."
+        }
+      ],
+      "reasoning": "The earlier one-off ID lookup was not a second person's handoff attempt.\n\nFailure specificity: Missing context and missing access have different implications.\nThree-test readiness: No real reviewer available.\nBuild decision relevance: Retrieval tests the claimed handoff benefit directly.\n\nScored by Jev, a separate judge model.",
+      "status": "survive",
+      "id": "d070f799-7646-40ed-9861-ef81130d448f",
+      "generation": 4,
+      "similarity": 0.1,
+      "selection": 2.2,
+      "preserved": false,
+      "scores": {
+        "Failure specificity": 3,
+        "Three-test readiness": 2,
+        "Build decision relevance": 4
+      },
+      "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+    }
+  ],
+  "history": [
+    [
+      {
+        "outcome": null,
+        "name": "Promise Trial",
+        "thesis": "Test whether one intended user will take the smallest action the idea promises to make worthwhile.",
+        "mechanism": "Offer a manually deliverable version on honest terms. Before sending, specify the action, deadline and minimum uptake. Count actions among confirmed exposures, not compliments or unopened invitations.",
+        "assumptions": [
+          "Reachable users face the proposed problem.",
+          "The action costs the user enough to be informative."
+        ],
+        "advantages": [
+          "Tests behavior without building the product."
+        ],
+        "vulnerabilities": [
+          "A poor invitation can look like poor demand."
+        ],
+        "dependencies": [
+          "A free contact channel",
+          "A deliverable offer"
+        ],
+        "traits": [
+          "Behavioral",
+          "Demand-side"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Use free outreach and a no-purchase offer; do not promise paid fulfillment."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "No uptake threshold implies a winner; all ten can miss their thresholds."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "Each row shows offer, actions/exposures and verdict."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Only logged recipient actions count."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 3,
+            "reason": "Misses can implicate the offer or its channel."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 3,
+            "reason": "Depends on three reachable audiences."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 5,
+            "reason": "Actual uptake bears directly on demand-led builds."
+          }
+        ],
+        "reasoning": "Best when adoption, rather than feasibility, is the hinge.\n\nFailure specificity: Misses can implicate the offer or its channel.\nThree-test readiness: Depends on three reachable audiences.\nBuild decision relevance: Actual uptake bears directly on demand-led builds.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "b2bd6b53-396b-4f2d-b033-d9fb4dddc90f",
+        "generation": 1,
+        "similarity": 0.058823529411764705,
+        "selection": 2.2549019607843137,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 3,
+          "Three-test readiness": 3,
+          "Build decision relevance": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Hard Limit",
+        "thesis": "A measured bound can rule out an implementation before prototyping.",
+        "mechanism": "Identify a necessary inequality, such as available minutes per order exceeding minimum handling time. Measure the limiting step or obtain an applicable published bound. Reject only if even the favorable bound fails.",
+        "assumptions": [
+          "A necessary bound exists.",
+          "Its units and operating conditions match the idea."
+        ],
+        "advantages": [
+          "Can give a decisive negative from little data."
+        ],
+        "vulnerabilities": [
+          "Passing one bound says nothing about demand."
+        ],
+        "dependencies": [
+          "A measurable or documented limit"
+        ],
+        "traits": [
+          "Quantitative",
+          "Feasibility"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Use owned instruments or free references only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Every tested design can exceed its limit."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One inequality and source pointer per row."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Inputs require measurement records or applicable source passages."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 5,
+            "reason": "A necessary bound isolates impossibility under stated conditions."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 3,
+            "reason": "Not all ideas expose an accessible bound."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 5,
+            "reason": "A robust contradiction blocks the specified build."
+          }
+        ],
+        "reasoning": "Prefer this over a user survey when no amount of demand fixes the arithmetic.\n\nFailure specificity: A necessary bound isolates impossibility under stated conditions.\nThree-test readiness: Not all ideas expose an accessible bound.\nBuild decision relevance: A robust contradiction blocks the specified build.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "5b3c780d-89d4-4062-ae39-4e34ff162063",
+        "generation": 1,
+        "similarity": 0.16666666666666666,
+        "selection": 0.33333333333333304,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 5,
+          "Three-test readiness": 3,
+          "Build decision relevance": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Blind Substitute",
+        "thesis": "The idea may solve a task but add nothing over today's workaround.",
+        "mechanism": "Produce one representative output manually. Have an intended user evaluate it beside the incumbent output in randomized, unlabeled order against a predeclared must-win criterion.",
+        "assumptions": [
+          "Outputs can be compared blind.",
+          "Manual production represents the proposed benefit."
+        ],
+        "advantages": [
+          "Tests incremental value, not generic liking."
+        ],
+        "vulnerabilities": [
+          "One task cannot establish population preference."
+        ],
+        "dependencies": [
+          "A free incumbent sample",
+          "An independent evaluator"
+        ],
+        "traits": [
+          "Comparative",
+          "Blinded"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Use free samples and volunteer evaluation or skip."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "No forced winner among ideas; each can lose to its incumbent."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "Show comparator, criterion and observed choice per row."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Record the evaluator's actual response, not simulated preferences."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 4,
+            "reason": "Matched task controls some nuisance differences."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 3,
+            "reason": "Needs credible paired outputs and judges."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "Useful where switching depends on a visible improvement."
+          }
+        ],
+        "reasoning": "A tie is informative only if improvement was necessary for this use case.\n\nFailure specificity: Matched task controls some nuisance differences.\nThree-test readiness: Needs credible paired outputs and judges.\nBuild decision relevance: Useful where switching depends on a visible improvement.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "99e22c53-112e-40b6-9031-55852b01a76c",
+        "generation": 1,
+        "similarity": 0.07142857142857142,
+        "selection": 24.952380952380953,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 4,
+          "Three-test readiness": 3,
+          "Build decision relevance": 73
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Permission Gate",
+        "thesis": "Check whether the idea is allowed to operate before asking whether people want it.",
+        "mechanism": "Name one indispensable dependency, such as permission to export a particular field. Seek the controlling policy passage or a written decision from its owner for that exact use. Treat silence as unknown.",
+        "assumptions": [
+          "The dependency is indispensable to the scoped idea.",
+          "The authority and terms are current."
+        ],
+        "advantages": [
+          "Can prevent weeks spent on a blocked integration."
+        ],
+        "vulnerabilities": [
+          "An alternative design may avoid the dependency."
+        ],
+        "dependencies": [
+          "Accessible authoritative terms or owner"
+        ],
+        "traits": [
+          "Institutional",
+          "Dependency-first"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Use public terms or a free inquiry only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Independent denials can block every scoped design."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "Show dependency, ruling and citation in one row."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Require an attributable decision or explicit term; ambiguity remains open."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 5,
+            "reason": "An explicit denial isolates the blocked dependency."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 3,
+            "reason": "Published terms are quick; owner responses may not arrive."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 5,
+            "reason": "An indispensable denied input stops that design."
+          }
+        ],
+        "reasoning": "Authority is an independent failure mode even for desirable, feasible products.\n\nFailure specificity: An explicit denial isolates the blocked dependency.\nThree-test readiness: Published terms are quick; owner responses may not arrive.\nBuild decision relevance: An indispensable denied input stops that design.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "f94f16f6-0a28-4974-992c-2951a56fd83f",
+        "generation": 1,
+        "similarity": 0.07142857142857142,
+        "selection": 2.6190476190476186,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 5,
+          "Three-test readiness": 3,
+          "Build decision relevance": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "One Bad Case",
+        "thesis": "If the promise requires handling every case in a class, one valid counterexample suffices.",
+        "mechanism": "Write the universal claim and inclusion rule first. Find a genuine in-scope artifact likely to break it, then walk it through the specified workflow. Save the artifact and the first step that cannot be completed.",
+        "assumptions": [
+          "The promise really is universal.",
+          "The failure follows from the design, not a missing prototype."
+        ],
+        "advantages": [
+          "No representative sample needed to disprove a universal."
+        ],
+        "vulnerabilities": [
+          "A rare exception may justify narrowing rather than abandoning the idea."
+        ],
+        "dependencies": [
+          "An inspectable artifact",
+          "A sufficiently specified workflow"
+        ],
+        "traits": [
+          "Adversarial case",
+          "Scope-sensitive"
+        ],
+        "parents": [],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Restrict search to freely usable artifacts."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "All original promises can have valid counterexamples."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "List claim, counterexample pointer and failed step per idea."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Require a checkable artifact and reproducible mismatch."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 5,
+            "reason": "A valid exception refutes the scoped universal."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 3,
+            "reason": "Finding real counterexamples may take searching."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 3,
+            "reason": "Refutation can change scope without ending the build."
+          }
+        ],
+        "reasoning": "Deliberately sample the worst case, but never use it to estimate frequency.\n\nFailure specificity: A valid exception refutes the scoped universal.\nThree-test readiness: Finding real counterexamples may take searching.\nBuild decision relevance: Refutation can change scope without ending the build.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "ab872967-d160-4da1-a07c-e869a1ed6d6c",
+        "generation": 1,
+        "similarity": 0,
+        "selection": 3.6666666666666665,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 5,
+          "Three-test readiness": 3,
+          "Build decision relevance": 3
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Incident Audit",
+        "thesis": "Check whether the problem happens often enough before testing a proposed cure.",
+        "mechanism": "Set the minimum incident rate the idea needs. Inspect a defined window of existing tickets or work logs, counting eligible opportunities as well as incidents. Use a negative result only when coverage and sample size support the cutoff.",
+        "assumptions": [
+          "Incidents leave recognizable records.",
+          "The window represents intended use."
+        ],
+        "advantages": [
+          "Uses past behavior rather than remembered frustration."
+        ],
+        "vulnerabilities": [
+          "Silent or unlogged problems can be missed."
+        ],
+        "dependencies": [
+          "Authorized access to existing records"
+        ],
+        "traits": [
+          "Retrospective",
+          "Base-rate test"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Use existing authorized records without buying data."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Every idea can fall below its required rate."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "Show observed count/denominator, cutoff and status per idea."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Counts must trace to actual reviewed records; missing logs are not zeros."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 3,
+            "reason": "Low counts may reflect incomplete capture."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 4,
+            "reason": "Existing accessible logs permit immediate checks."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "Frequency limits the payoff even for effective solutions."
+          }
+        ],
+        "reasoning": "Test problem prevalence independently of willingness to try a novelty.\n\nFailure specificity: Low counts may reflect incomplete capture.\nThree-test readiness: Existing accessible logs permit immediate checks.\nBuild decision relevance: Frequency limits the payoff even for effective solutions.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "7e70bae5-364d-4da3-b31a-3fdbfb328476",
+        "generation": 1,
+        "similarity": 0.13333333333333333,
+        "selection": 24.8,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 3,
+          "Three-test readiness": 4,
+          "Build decision relevance": 77
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Walk the Handoff",
+        "thesis": "A workflow can fail between people even when each individual step is feasible.",
+        "mechanism": "Use a harmless sample to rehearse one real handoff with the intended roles and normal tools. Specify required information and a deadline. Record whether the receiving role can complete the next action without coaching.",
+        "assumptions": [
+          "Participants and conditions resemble actual use.",
+          "The handoff is necessary."
+        ],
+        "advantages": [
+          "Exposes missing context and coordination cost."
+        ],
+        "vulnerabilities": [
+          "Scheduling noise can mimic a structural blocker."
+        ],
+        "dependencies": [
+          "Two available role holders",
+          "A representative sample"
+        ],
+        "traits": [
+          "Operational",
+          "Cross-role"
+        ],
+        "parents": [],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Use volunteers, existing tools and no purchased materials."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "No workflow advances merely for ranking highest."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "Show handoff, observed blocker or completion, and verdict."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Only the real rehearsal and its recorded next action count."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 3,
+            "reason": "One missed handoff may be incidental."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "Coordinating role holders adds friction."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "Strong for ideas that depend on repeated coordination."
+          }
+        ],
+        "reasoning": "Distinguish missing information intrinsic to the design from a participant being late.\n\nFailure specificity: One missed handoff may be incidental.\nThree-test readiness: Coordinating role holders adds friction.\nBuild decision relevance: Strong for ideas that depend on repeated coordination.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "971728c5-d6ba-478a-bd79-37298f738218",
+        "generation": 1,
+        "similarity": 0.16666666666666666,
+        "selection": 47.333333333333336,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 71,
+          "Three-test readiness": 2,
+          "Build decision relevance": 81
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Build Nothing First",
+        "thesis": "The decision is not which idea is best, but whether any new build is necessary.",
+        "mechanism": "State the user's minimum acceptable result and time limit. Attempt the actual task with an existing free setting, template or process. If it meets all must-haves including effort, decline the build for that task.",
+        "assumptions": [
+          "Must-haves include ongoing effort and constraints.",
+          "The trial task represents the intended job."
+        ],
+        "advantages": [
+          "Tests the opportunity cost of building directly."
+        ],
+        "vulnerabilities": [
+          "A workaround that scales poorly can pass a one-off task."
+        ],
+        "dependencies": [
+          "An accessible existing method",
+          "A concrete acceptance check"
+        ],
+        "traits": [
+          "No-build baseline",
+          "Sufficiency test"
+        ],
+        "parents": [],
+        "role": "reframe",
+        "uncertainty": "medium",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Try existing free methods only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "All ten tasks might already be adequately served."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One row gives method, actual result and unmet need, if any."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Require the completed task output and checked acceptance criteria."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 4,
+            "reason": "Completion rebuts necessity for the tested task."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 5,
+            "reason": "Often executable by the proposer without recruiting."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 5,
+            "reason": "A sufficient baseline directly changes the spending decision."
+          }
+        ],
+        "reasoning": "Unlike a preference comparison, this needs no proposed product sample: adequacy alone can end the project.\n\nFailure specificity: Completion rebuts necessity for the tested task.\nThree-test readiness: Often executable by the proposer without recruiting.\nBuild decision relevance: A sufficient baseline directly changes the spending decision.\n\nScored by Jev, a separate judge model.",
+        "status": "born",
+        "id": "e42804cc-afaa-44b2-99d2-27e22b3058fc",
+        "generation": 1,
+        "similarity": 0.13333333333333333,
+        "selection": 1.4666666666666668,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 4,
+          "Three-test readiness": 5,
+          "Build decision relevance": 5
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Score storage bound",
+        "thesis": "Idea 1: Store each raw rubric score as a three-bit unsigned integer, without a lookup table.",
+        "mechanism": "Compare the largest representable value with one actual value the exporter must preserve.",
+        "assumptions": [
+          "The export must preserve raw scores, not just rank order."
+        ],
+        "advantages": [
+          "One field read can rule out a storage format."
+        ],
+        "vulnerabilities": [
+          "The result does not rule out compression with a dictionary."
+        ],
+        "dependencies": [
+          "Supplied active records"
+        ],
+        "traits": [
+          "Capacity bound"
+        ],
+        "parents": [
+          "5b3c780d-89d4-4062-ae39-4e34ff162063"
+        ],
+        "role": "mainstream",
+        "uncertainty": "low",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "No purchase; used the supplied record."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Every proposed format may fail."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One inequality in the result ledger."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "81 is evidence about the stored numeral, not about the quality of the idea it scores."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 5,
+            "reason": "An out-of-range integer rules out literal storage."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 5,
+            "reason": "Both bit width and input are available."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "Settles the format, not whether an exporter is wanted."
+          }
+        ],
+        "reasoning": "Inspection performed: Walk the Handoff → scores → Build decision relevance = 81. Three bits top out at 7. Reject that encoding; retain the test method.\n\nFailure specificity: An out-of-range integer rules out literal storage.\nThree-test readiness: Both bit width and input are available.\nBuild decision relevance: Settles the format, not whether an exporter is wanted.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "46878e6c-c7fe-4ee4-91a3-fcf1ed71d161",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 4.666666666666667,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 5,
+          "Three-test readiness": 5,
+          "Build decision relevance": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Score mirror check",
+        "thesis": "Idea 2: Simplify an importer by reading evaluation entries and discarding the scores map as redundant.",
+        "mechanism": "For a lossless importer, one unequal pair for the same candidate and dimension falsifies interchangeability.",
+        "assumptions": [
+          "Both numeric representations are in scope for the import."
+        ],
+        "advantages": [
+          "Needs neither a prototype nor a representative sample."
+        ],
+        "vulnerabilities": [
+          "Does not determine which field is authoritative."
+        ],
+        "dependencies": [
+          "Supplied paired fields"
+        ],
+        "traits": [
+          "Counterexample"
+        ],
+        "parents": [
+          "ab872967-d160-4da1-a07c-e869a1ed6d6c"
+        ],
+        "role": "contrarian",
+        "uncertainty": "low",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Free inspection."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "No forced winner."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One unequal pair in one row."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "The check compares field contents, not the merits of the candidate."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 5,
+            "reason": "Matched keys remove ambiguity about the comparison."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 5,
+            "reason": "Both fields are in the input."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 5,
+            "reason": "Directly settles whether the field can be dropped losslessly."
+          }
+        ],
+        "reasoning": "Inspection performed: Blind Substitute, Build decision relevance: evaluations entry = 4; scores map = 73. Dropping the map loses information.\n\nFailure specificity: Matched keys remove ambiguity about the comparison.\nThree-test readiness: Both fields are in the input.\nBuild decision relevance: Directly settles whether the field can be dropped losslessly.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "637e5291-937d-4719-a255-9aaefe25828d",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 5,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 5,
+          "Three-test readiness": 5,
+          "Build decision relevance": 5
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Existing lookup",
+        "thesis": "Idea 3: Build a separate index solely to recover one named candidate's ID from this run.",
+        "mechanism": "Attempt the lookup directly in the supplied record; a correct copy in one record visit with no setup defeats the stated need.",
+        "assumptions": [
+          "This is a one-off lookup, not bulk retrieval."
+        ],
+        "advantages": [
+          "Produces the requested output rather than predicting convenience."
+        ],
+        "vulnerabilities": [
+          "Does not measure search time in larger runs."
+        ],
+        "dependencies": [
+          "Named record with an ID"
+        ],
+        "traits": [
+          "No-build baseline"
+        ],
+        "parents": [
+          "e42804cc-afaa-44b2-99d2-27e22b3058fc"
+        ],
+        "role": "reframe",
+        "uncertainty": "low",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Read existing text."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "No build is an allowed decision."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One lookup result."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Returned ID can be checked against the named row."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 4,
+            "reason": "Answers one exact lookup."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 5,
+            "reason": "Needs only the supplied text."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "Eliminates setup for a one-off, not recurring work."
+          }
+        ],
+        "reasoning": "Lookup performed: active → Promise Trial → id = b2bd6b53-396b-4f2d-b033-d9fb4dddc90f. The requested copy exists without building an index.\n\nFailure specificity: Answers one exact lookup.\nThree-test readiness: Needs only the supplied text.\nBuild decision relevance: Eliminates setup for a one-off, not recurring work.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "fc1580d1-2ae3-4ab7-a907-aacbf59e6428",
+        "generation": 2,
+        "similarity": 0.1111111111111111,
+        "selection": 1.6666666666666665,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 4,
+          "Three-test readiness": 5,
+          "Build decision relevance": 4
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Concierge uptake",
+        "thesis": "Ideas 4–5: a weekly shortlist for builders; a reminder service for unresolved tests.",
+        "mechanism": "Offer one free manual delivery to three intended users per service. After confirmed exposure, count submitted briefs or forwarded test dates within 48 hours. Zero actions misses a pilot minimum of one.",
+        "assumptions": [
+          "The pilot needs one immediate participant.",
+          "Recipients can share nonsensitive inputs."
+        ],
+        "advantages": [
+          "Measures a commitment rather than praise."
+        ],
+        "vulnerabilities": [
+          "A miss rejects this offer to this group, not the market."
+        ],
+        "dependencies": [
+          "Three reachable intended users per offer; none identified"
+        ],
+        "traits": [
+          "Behavioral demand"
+        ],
+        "parents": [
+          "b2bd6b53-396b-4f2d-b033-d9fb4dddc90f"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Free messages and volunteer delivery only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Both offers may miss independently."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One count per offer."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Unsent offers remain unrun."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 3,
+            "reason": "Channel and offer can both affect uptake."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "No recipient channel supplied."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "Tests whether a pilot can start."
+          }
+        ],
+        "reasoning": "Do not substitute record inspection for actual demand.\n\nFailure specificity: Channel and offer can both affect uptake.\nThree-test readiness: No recipient channel supplied.\nBuild decision relevance: Tests whether a pilot can start.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "b8550ca3-2525-4e51-977b-518dd8ba23b1",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 3,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 3,
+          "Three-test readiness": 2,
+          "Build decision relevance": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Blind brief comparison",
+        "thesis": "Idea 6: Replace a team's existing decision brief with a shorter action card.",
+        "mechanism": "Give the decision owner unlabeled versions for the same real case in randomized order. If the card omits a required next action the incumbent conveys, reject the replacement for that case.",
+        "assumptions": [
+          "Action completeness is mandatory."
+        ],
+        "advantages": [
+          "Controls for task content."
+        ],
+        "vulnerabilities": [
+          "Formatting may reveal the source."
+        ],
+        "dependencies": [
+          "Team brief, action key and decision owner; not supplied"
+        ],
+        "traits": [
+          "Paired comparison"
+        ],
+        "parents": [
+          "99e22c53-112e-40b6-9031-55852b01a76c"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Manual card and volunteer review only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "The incumbent can remain adequate."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One missed-action row."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Requires owner's answers checked against the key."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 4,
+            "reason": "The same action is checked twice."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "No authorized brief or reviewer."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "A lost action argues against replacement."
+          }
+        ],
+        "reasoning": "Compactness alone does not establish usefulness.\n\nFailure specificity: The same action is checked twice.\nThree-test readiness: No authorized brief or reviewer.\nBuild decision relevance: A lost action argues against replacement.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "d9e3c893-e538-4f9d-b93d-d3d273544d2f",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 26.666666666666668,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 4,
+          "Three-test readiness": 2,
+          "Build decision relevance": 74
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Reuse permission",
+        "thesis": "Idea 7: Publish a searchable gallery of a team's internal test notes verbatim.",
+        "mechanism": "Check the controlling sharing rule for one required collection. An explicit prohibition on publishing it blocks that gallery.",
+        "assumptions": [
+          "That collection is indispensable."
+        ],
+        "advantages": [
+          "A single clause can settle the question."
+        ],
+        "vulnerabilities": [
+          "A permission decision need not apply to anonymized summaries."
+        ],
+        "dependencies": [
+          "Collection owner or current sharing rule; not supplied"
+        ],
+        "traits": [
+          "Authority"
+        ],
+        "parents": [
+          "f94f16f6-0a28-4974-992c-2951a56fd83f"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Free policy lookup or inquiry."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "A denial can stop the design."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One ruling and source pointer."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Missing permission is unknown, not a documented denial."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 5,
+            "reason": "A controlling prohibition isolates the blocker."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "No policy source identified."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 5,
+            "reason": "The specified collection cannot simply be omitted."
+          }
+        ],
+        "reasoning": "Check the rule without uploading or disclosing the notes.\n\nFailure specificity: A controlling prohibition isolates the blocker.\nThree-test readiness: No policy source identified.\nBuild decision relevance: The specified collection cannot simply be omitted.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "4f361067-1cca-45ea-83a3-34fcdf57ade7",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 4,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 5,
+          "Three-test readiness": 2,
+          "Build decision relevance": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Queue audit",
+        "thesis": "Ideas 8–9: a duplicate-brief detector; an overdue-test digest.",
+        "mechanism": "For a pilot justified only by at least two affected items in the team's last complete ten-item batch, count repeated briefs in the brief queue and overdue tests in the dated test queue separately. Fewer than two defeats that pilot trigger.",
+        "assumptions": [
+          "The team accepts the batch trigger.",
+          "The queues capture eligible items completely."
+        ],
+        "advantages": [
+          "Can reject a pilot without recruiting users for interviews."
+        ],
+        "vulnerabilities": [
+          "One batch cannot establish a long-run rate."
+        ],
+        "dependencies": [
+          "Authorized complete queues and due dates; not supplied"
+        ],
+        "traits": [
+          "Incident count"
+        ],
+        "parents": [
+          "7e70bae5-364d-4da3-b31a-3fdbfb328476"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Read existing queues only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Both pilot triggers can fail."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One fraction per queue."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Absent queues produce no count."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 4,
+            "reason": "Complete batches settle the scoped trigger only."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "Neither queue is present."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 3,
+            "reason": "Depends on the owner's threshold."
+          }
+        ],
+        "reasoning": "Confirm the trigger with the owner before inspecting either queue.\n\nFailure specificity: Complete batches settle the scoped trigger only.\nThree-test readiness: Neither queue is present.\nBuild decision relevance: Depends on the owner's threshold.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "445372cd-03bf-40e9-a84a-cbe658165be4",
+        "generation": 2,
+        "similarity": 0,
+        "selection": 3,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 4,
+          "Three-test readiness": 2,
+          "Build decision relevance": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Reviewer handoff",
+        "thesis": "Idea 10: Route a rejected idea to a second reviewer using only its one-line verdict.",
+        "mechanism": "Give one real reviewer a sanitized verdict through the normal channel. If they cannot locate the cited observation without asking the sender, the unassisted handoff fails.",
+        "assumptions": [
+          "Independent retrieval is required.",
+          "Reviewer has normal access."
+        ],
+        "advantages": [
+          "Tests the receiving end of the workflow."
+        ],
+        "vulnerabilities": [
+          "An access outage is not a verdict-format defect."
+        ],
+        "dependencies": [
+          "Sender, reviewer and retrievable observation; not confirmed"
+        ],
+        "traits": [
+          "Operational rehearsal"
+        ],
+        "parents": [
+          "971728c5-d6ba-478a-bd79-37298f738218"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Volunteer roles and existing channel only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Failure need not advance another idea."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One retrieval result."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "Only observed retrieval or request for help counts."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 3,
+            "reason": "Need to distinguish access failure from missing context."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "Neither role is available here."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "Unassisted retrieval is the proposed benefit."
+          }
+        ],
+        "reasoning": "A model reading its own verdict would not rehearse this handoff.\n\nFailure specificity: Need to distinguish access failure from missing context.\nThree-test readiness: Neither role is available here.\nBuild decision relevance: Unassisted retrieval is the proposed benefit.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "4f98ea43-79e1-456c-9cfb-ad5b0c1ee63e",
+        "generation": 2,
+        "similarity": 0.1111111111111111,
+        "selection": 0.3333333333333335,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 3,
+          "Three-test readiness": 2,
+          "Build decision relevance": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Manual shortlist or reminder",
+        "thesis": "Ideas 4 and 5 need separate uptake tests: submitting a brief for a shortlist is not the same commitment as forwarding a date for a reminder.",
+        "mechanism": "Offer one free manual delivery to three intended users per service. After confirmed exposure, count submitted briefs or forwarded test dates within 48 hours. Zero actions misses a pilot minimum of one.",
+        "assumptions": [
+          "One immediate participant is the minimum for the matched pilot."
+        ],
+        "advantages": [
+          "An actual submission lets the pilot start."
+        ],
+        "vulnerabilities": [
+          "An ignored invitation does not establish that the recipient saw the offer."
+        ],
+        "dependencies": [
+          "Start with one willing recipient for the matched offer; three confirmed exposures are needed to interpret zero uptake."
+        ],
+        "traits": [
+          "Behavioral demand"
+        ],
+        "parents": [
+          "b8550ca3-2525-4e51-977b-518dd8ba23b1"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Use free messages and volunteer fulfillment only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Neither offer has to attract a submission."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One actions/exposures row per offer."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "No offer or response is logged as observed."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 3,
+            "reason": "A miss concerns this offer, group and deadline."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "No recipient identified."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "Uptake matters if the pending decision is whether to start a pilot."
+          }
+        ],
+        "reasoning": "Willingness to receive an offer is a prerequisite, not uptake.\n\nFailure specificity: A miss concerns this offer, group and deadline.\nThree-test readiness: No recipient identified.\nBuild decision relevance: Uptake matters if the pending decision is whether to start a pilot.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "6c116504-21c7-4c81-a509-4d42a46baabf",
+        "generation": 3,
+        "similarity": 0.0625,
+        "selection": 1.5,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 3,
+          "Three-test readiness": 2,
+          "Build decision relevance": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Action card versus current brief",
+        "thesis": "Idea 6 should not replace a brief if shortening it loses a required next action.",
+        "mechanism": "Give the decision owner unlabeled versions for the same real case in randomized order. If the card omits a required next action the incumbent conveys, reject the replacement for that case.",
+        "assumptions": [
+          "The owner can specify the required actions before seeing the card."
+        ],
+        "advantages": [
+          "The current brief can win on the exact task the card would replace."
+        ],
+        "vulnerabilities": [
+          "The owner may recognize the incumbent despite removing labels."
+        ],
+        "dependencies": [
+          "Start with one authorized, redacted brief; completion needs the action key and the decision owner's responses."
+        ],
+        "traits": [
+          "Paired comparison"
+        ],
+        "parents": [
+          "d9e3c893-e538-4f9d-b93d-d3d273544d2f"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Manual card and volunteer review only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Keeping the incumbent is allowed."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One row reports the required action and each version's result."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "No owner response is inferred from the proposed formats."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 4,
+            "reason": "A paired omission identifies what the replacement loses."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "No authorized case or reviewer supplied."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "Directly concerns replacement if action completeness is mandatory."
+          }
+        ],
+        "reasoning": "A shorter card is not evidence of a better decision.\n\nFailure specificity: A paired omission identifies what the replacement loses.\nThree-test readiness: No authorized case or reviewer supplied.\nBuild decision relevance: Directly concerns replacement if action completeness is mandatory.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "d43d4bf6-3d6d-477d-9218-f74917cb0a2f",
+        "generation": 3,
+        "similarity": 0.11764705882352941,
+        "selection": 0.5098039215686279,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 4,
+          "Three-test readiness": 2,
+          "Build decision relevance": 4
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Gallery sharing rule",
+        "thesis": "Idea 7 depends on permission to publish a required collection of internal notes verbatim.",
+        "mechanism": "Check the controlling sharing rule for one required collection. An explicit prohibition on publishing it blocks that gallery.",
+        "assumptions": [
+          "The collection is indispensable and the rule covers the intended audience."
+        ],
+        "advantages": [
+          "The rule can be checked without disclosing any notes."
+        ],
+        "vulnerabilities": [
+          "Permission for internal search may not cover publication."
+        ],
+        "dependencies": [
+          "One shareable, current rule passage or attributable owner ruling for the exact use."
+        ],
+        "traits": [
+          "Authority"
+        ],
+        "parents": [
+          "4f361067-1cca-45ea-83a3-34fcdf57ade7"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Use a free rule lookup or owner inquiry only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "A controlling prohibition stops this design without promoting another."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One row for scope, ruling and citation."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "No rule supplied; permission remains unknown."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 5,
+            "reason": "An applicable prohibition isolates the blocked use."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "The controlling source is missing."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 5,
+            "reason": "A denial matters if verbatim publication is indispensable."
+          }
+        ],
+        "reasoning": "Permission would clear only a legal or organizational dependency, not establish demand.\n\nFailure specificity: An applicable prohibition isolates the blocked use.\nThree-test readiness: The controlling source is missing.\nBuild decision relevance: A denial matters if verbatim publication is indispensable.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "b0da78e6-a830-4794-a8a7-ba63da532692",
+        "generation": 3,
+        "similarity": 0,
+        "selection": 4,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 5,
+          "Three-test readiness": 2,
+          "Build decision relevance": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Count incidents before building",
+        "thesis": "Ideas 8 and 9 may address problems too infrequent to trigger a pilot: repeated briefs and overdue tests, respectively.",
+        "mechanism": "For a pilot justified only by at least two affected items in the team's last complete ten-item batch, count repeated briefs in the brief queue and overdue tests in the dated test queue separately. Fewer than two defeats that pilot trigger.",
+        "assumptions": [
+          "The owner accepts the cutoff and incident definition before inspection.",
+          "The matched queue records all eligible items."
+        ],
+        "advantages": [
+          "Tests whether the problem occurred without building the proposed remedy."
+        ],
+        "vulnerabilities": [
+          "A complete batch settles the batch rule, not the long-run rate."
+        ],
+        "dependencies": [
+          "Only the matched queue: one authorized, complete ten-item batch with duplicate identifiers or due dates and completion status as applicable."
+        ],
+        "traits": [
+          "Base-rate test"
+        ],
+        "parents": [
+          "445372cd-03bf-40e9-a84a-cbe658165be4"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Inspect existing authorized records only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Both pilots can independently miss the cutoff."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One count out of ten per tested queue."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "No batch is available; no incident count is reported."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 4,
+            "reason": "A complete denominator makes the agreed trigger checkable."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "No complete queue supplied."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 3,
+            "reason": "An incident count bears on priority, not remedy effectiveness."
+          }
+        ],
+        "reasoning": "A selected list of troublesome items cannot stand in for the last complete batch.\n\nFailure specificity: A complete denominator makes the agreed trigger checkable.\nThree-test readiness: No complete queue supplied.\nBuild decision relevance: An incident count bears on priority, not remedy effectiveness.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "a2d9aa5a-32f5-4dcd-84fb-5796e95c7623",
+        "generation": 3,
+        "similarity": 0.11764705882352941,
+        "selection": 0.17647058823529438,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 4,
+          "Three-test readiness": 2,
+          "Build decision relevance": 3
+        },
+        "selectionReason": "Given another generation to test a different framing or an uncertain, independent mechanism."
+      },
+      {
+        "outcome": null,
+        "name": "Unassisted reviewer lookup",
+        "thesis": "Idea 10 requires a second reviewer to recover the observation behind a one-line verdict.",
+        "mechanism": "Give one real reviewer a sanitized verdict through the normal channel. If they cannot locate the cited observation without asking the sender, the unassisted handoff fails.",
+        "assumptions": [
+          "The reviewer has normal access and independent retrieval is required."
+        ],
+        "advantages": [
+          "Tests the recipient's next action rather than the sender's impression of clarity."
+        ],
+        "vulnerabilities": [
+          "An inaccessible source does not isolate a wording defect."
+        ],
+        "dependencies": [
+          "Start with one willing reviewer; execution needs a sender and an authorized verdict with an accessible source."
+        ],
+        "traits": [
+          "Operational rehearsal"
+        ],
+        "parents": [
+          "4f98ea43-79e1-456c-9cfb-ad5b0c1ee63e"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Volunteer roles and existing channel only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "An unsuccessful handoff need not advance any alternative."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One row records retrieval, help requested or access blocker."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "No reviewer attempt has been observed."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 3,
+            "reason": "Access and missing context must be distinguished."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "No reviewer or live handoff available."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "Independent retrieval is the claimed operational benefit."
+          }
+        ],
+        "reasoning": "Finding an ID in the run record did not test whether another person could follow a verdict.\n\nFailure specificity: Access and missing context must be distinguished.\nThree-test readiness: No reviewer or live handoff available.\nBuild decision relevance: Independent retrieval is the claimed operational benefit.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "bb7b0e2d-e935-4734-bde8-812234f1831f",
+        "generation": 3,
+        "similarity": 0.08333333333333333,
+        "selection": 1,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 3,
+          "Three-test readiness": 2,
+          "Build decision relevance": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ],
+    [
+      {
+        "outcome": null,
+        "name": "Manual shortlist or reminder",
+        "thesis": "For ideas 4 and 5, the pilot needs someone to submit a brief or forward a test date, respectively.",
+        "mechanism": "Offer one free manual delivery to three intended users per service. After confirmed exposure, count submitted briefs or forwarded test dates within 48 hours. Zero actions misses a pilot minimum of one.",
+        "assumptions": [
+          "The pilot needs at least one immediate participant."
+        ],
+        "advantages": [
+          "A submission is enough to start serving a user."
+        ],
+        "vulnerabilities": [
+          "An unopened invitation says nothing about uptake."
+        ],
+        "dependencies": [
+          "A reachable intended recipient for the selected offer; interpreting zero requires three confirmed exposures."
+        ],
+        "traits": [
+          "Behavioral demand"
+        ],
+        "parents": [
+          "6c116504-21c7-4c81-a509-4d42a46baabf"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Free outreach and volunteer delivery only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Both offers may miss independently."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One submissions/exposures row per offer."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "No recipient action is claimed."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 3,
+            "reason": "A miss concerns this audience, offer and deadline."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "No recipient identified."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "Direct if participation determines whether to launch the pilot."
+          }
+        ],
+        "reasoning": "Count each service separately; a reminder request is not demand for a shortlist.\n\nFailure specificity: A miss concerns this audience, offer and deadline.\nThree-test readiness: No recipient identified.\nBuild decision relevance: Direct if participation determines whether to launch the pilot.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "d8ce55e0-fbb7-43dc-8012-778786e93e31",
+        "generation": 4,
+        "similarity": 0,
+        "selection": 3,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 3,
+          "Three-test readiness": 2,
+          "Build decision relevance": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Action card versus current brief",
+        "thesis": "Idea 6 should not replace a brief if the card loses a required next action.",
+        "mechanism": "Give the decision owner unlabeled versions for the same real case in randomized order. If the card omits a required next action the incumbent conveys, reject the replacement for that case.",
+        "assumptions": [
+          "Required actions are fixed before comparison."
+        ],
+        "advantages": [
+          "The current brief can win on the task it already serves."
+        ],
+        "vulnerabilities": [
+          "The owner might recognize the incumbent."
+        ],
+        "dependencies": [
+          "One authorized redacted brief to start; the comparison needs the owner's action key and responses."
+        ],
+        "traits": [
+          "Paired comparison"
+        ],
+        "parents": [
+          "d43d4bf6-3d6d-477d-9218-f74917cb0a2f"
+        ],
+        "role": "contrarian",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Manual card and volunteer review only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Keeping the current brief is allowed."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One row compares the action recovered from each version."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "No owner response is simulated."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 4,
+            "reason": "A paired omission identifies a concrete loss."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "No live case supplied."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "A loss matters if action completeness is mandatory."
+          }
+        ],
+        "reasoning": "A shorter document alone does not establish that a reader knows what to do.\n\nFailure specificity: A paired omission identifies a concrete loss.\nThree-test readiness: No live case supplied.\nBuild decision relevance: A loss matters if action completeness is mandatory.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "05dcc056-4477-4ddd-b4be-a425f2ef4957",
+        "generation": 4,
+        "similarity": 0.1,
+        "selection": 27.53333333333333,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 4,
+          "Three-test readiness": 2,
+          "Build decision relevance": 79
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Gallery sharing rule",
+        "thesis": "Idea 7 needs permission to publish a particular collection of internal notes verbatim.",
+        "mechanism": "Check the controlling sharing rule for one required collection. An explicit prohibition on publishing it blocks that gallery.",
+        "assumptions": [
+          "The collection is indispensable and the rule covers the intended audience."
+        ],
+        "advantages": [
+          "The rule can be checked without exposing any notes."
+        ],
+        "vulnerabilities": [
+          "Internal access rights may not address publication."
+        ],
+        "dependencies": [
+          "One shareable current rule passage or attributable owner ruling covering the proposed publication."
+        ],
+        "traits": [
+          "Authority"
+        ],
+        "parents": [
+          "b0da78e6-a830-4794-a8a7-ba63da532692"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Inspect a freely available ruling only."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "A prohibition can stop the gallery without advancing another idea."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One row for permitted use and citation."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "No ruling supplied; permission remains unknown."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 5,
+            "reason": "An applicable denial identifies the exact blocked use."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "No controlling passage available."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 5,
+            "reason": "A denial stops this design if the collection is indispensable."
+          }
+        ],
+        "reasoning": "Permission would clear one dependency, not prove anyone wants the gallery.\n\nFailure specificity: An applicable denial identifies the exact blocked use.\nThree-test readiness: No controlling passage available.\nBuild decision relevance: A denial stops this design if the collection is indispensable.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "6c991a2a-0290-4442-9e38-954a59a5ca4c",
+        "generation": 4,
+        "similarity": 0,
+        "selection": 4,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 5,
+          "Three-test readiness": 2,
+          "Build decision relevance": 5
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Count incidents before building",
+        "thesis": "Ideas 8 and 9 depend on enough repeated briefs or overdue tests to justify their respective pilots.",
+        "mechanism": "For a pilot justified only by at least two affected items in the team's last complete ten-item batch, count repeated briefs in the brief queue and overdue tests in the dated test queue separately. Fewer than two defeats that pilot trigger.",
+        "assumptions": [
+          "The owner agrees to the cutoff and incident definition before inspection."
+        ],
+        "advantages": [
+          "Needs no prototype or retrospective interview."
+        ],
+        "vulnerabilities": [
+          "A batch does not establish a long-run rate."
+        ],
+        "dependencies": [
+          "One authorized last complete ten-item batch from the matched queue, with identifiers or due dates and completion status as applicable."
+        ],
+        "traits": [
+          "Base-rate test"
+        ],
+        "parents": [
+          "a2d9aa5a-32f5-4dcd-84fb-5796e95c7623"
+        ],
+        "role": "reframe",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Inspect existing records without buying data."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "Both queues can miss their pilot triggers."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One count out of ten per tested queue."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "No batch supplied; no incident count reported."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 4,
+            "reason": "A complete denominator settles the agreed batch rule."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "No complete queue available."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 3,
+            "reason": "Frequency informs pilot priority, not remedy effectiveness."
+          }
+        ],
+        "reasoning": "A list containing only overdue tests cannot establish how often tests are overdue.\n\nFailure specificity: A complete denominator settles the agreed batch rule.\nThree-test readiness: No complete queue available.\nBuild decision relevance: Frequency informs pilot priority, not remedy effectiveness.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "c35f5178-aa0e-4109-bb45-d0a4b5c59107",
+        "generation": 4,
+        "similarity": 0.09090909090909091,
+        "selection": 2.2727272727272725,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 4,
+          "Three-test readiness": 2,
+          "Build decision relevance": 3
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      },
+      {
+        "outcome": null,
+        "name": "Unassisted reviewer lookup",
+        "thesis": "Idea 10 requires a second reviewer to find the observation behind a one-line verdict.",
+        "mechanism": "Give one real reviewer a sanitized verdict through the normal channel. If they cannot locate the cited observation without asking the sender, the unassisted handoff fails.",
+        "assumptions": [
+          "The reviewer has normal access and independent retrieval is required."
+        ],
+        "advantages": [
+          "Checks what the recipient can do, not what the sender thinks is clear."
+        ],
+        "vulnerabilities": [
+          "An access outage does not implicate the verdict's wording."
+        ],
+        "dependencies": [
+          "One willing reviewer to start; execution needs a sender and an authorized verdict pointing to an accessible source."
+        ],
+        "traits": [
+          "Operational rehearsal"
+        ],
+        "parents": [
+          "bb7b0e2d-e935-4734-bde8-812234f1831f"
+        ],
+        "role": "mainstream",
+        "uncertainty": "high",
+        "fatalFlaws": [],
+        "constraintChecks": [
+          {
+            "constraint": "Costs under five dollars per idea",
+            "verdict": "met",
+            "reason": "Use volunteers and the existing channel."
+          },
+          {
+            "constraint": "Can honestly conclude that no idea survived",
+            "verdict": "met",
+            "reason": "An unsuccessful handoff need not advance another idea."
+          },
+          {
+            "constraint": "The result fits on one screen",
+            "verdict": "met",
+            "reason": "One retrieval result with any blocker."
+          },
+          {
+            "constraint": "Never presents model judgments as evidence",
+            "verdict": "met",
+            "reason": "No reviewer attempt observed or inferred."
+          }
+        ],
+        "changes": [],
+        "evaluations": [
+          {
+            "dimension": "Failure specificity",
+            "score": 3,
+            "reason": "Missing context and missing access have different implications."
+          },
+          {
+            "dimension": "Three-test readiness",
+            "score": 2,
+            "reason": "No real reviewer available."
+          },
+          {
+            "dimension": "Build decision relevance",
+            "score": 4,
+            "reason": "Retrieval tests the claimed handoff benefit directly."
+          }
+        ],
+        "reasoning": "The earlier one-off ID lookup was not a second person's handoff attempt.\n\nFailure specificity: Missing context and missing access have different implications.\nThree-test readiness: No real reviewer available.\nBuild decision relevance: Retrieval tests the claimed handoff benefit directly.\n\nScored by Jev, a separate judge model.",
+        "status": "survive",
+        "id": "d070f799-7646-40ed-9861-ef81130d448f",
+        "generation": 4,
+        "similarity": 0.1,
+        "selection": 2.2,
+        "preserved": false,
+        "scores": {
+          "Failure specificity": 3,
+          "Three-test readiness": 2,
+          "Build decision relevance": 4
+        },
+        "selectionReason": "Retained under the current selection heuristic. This is not evidence of real-world validity."
+      }
+    ]
+  ],
+  "events": [
+    {
+      "type": "generation",
+      "title": "Eight ways to earn a no-build decision",
+      "detail": "These are test designs, not findings. No ideas or test artifacts were supplied: 0/10 ideas screened and 0/3 required tests performed.",
+      "generation": 1,
+      "candidateIds": []
+    },
+    {
+      "generation": 1,
+      "type": "plan",
+      "title": "Next: Obtain ten concrete ideas and identify the cheapest feasible disconfirming observation for each; prioritize three that can actually be run.",
+      "detail": "Access to users, artifacts or records—not a better forecast—is the current bottleneck. Preserve independent branches until matched to real claims; do not count a planned test as executed.",
+      "candidateIds": []
+    },
+    {
+      "type": "access_triage",
+      "title": "Ten proposed build ideas; three checks performed on the supplied run",
+      "detail": "The first three need only records already present. Each disconfirmed a narrow build claim. Seven are unrun, not survivors or failures. These are proposed ideas, not a claim that the user wants these products.",
+      "generation": 2,
+      "candidateIds": []
+    },
+    {
+      "generation": 2,
+      "type": "plan",
+      "title": "Next: Ask which proposed ideas match a real pending build. Request the smallest available input for one matched test: a willing recipient, an authorized brief, a sharing rule, or a complete queue.",
+      "detail": "The run record settled three local technical claims. More inspection of that same record cannot establish team demand, permission, incident frequency or handoff quality. Keep those branches separate and log only observations actually obtained.",
+      "candidateIds": []
+    },
+    {
+      "type": "build_match",
+      "title": "Ten ideas listed; three local tests performed",
+      "detail": "The prior tests ruled out literal three-bit storage (81 > 7), lossless field substitution (4 ≠ 73), and the need for a separate index for one completed lookup. No pending build was identified for any of the ten. Ideas 4–10 remain untested, not rejected.",
+      "generation": 3,
+      "candidateIds": []
+    },
+    {
+      "generation": 3,
+      "type": "plan",
+      "title": "Next: Use the user's match to run one authorized test if its prerequisites are present. Otherwise identify the one missing prerequisite; if none match, scope a test for the actual build.",
+      "detail": "The limiting input is a real decision and its relevant source or participant. Rechecking stored fields would not resolve any of the five remaining mechanisms.",
+      "candidateIds": []
+    },
+    {
+      "type": "prerequisite",
+      "title": "No new test ran: the build decision is missing",
+      "detail": "None of the five methods was matched to a decision the user is actually facing. That leaves ideas 4–10 untested, not rejected.",
+      "generation": 4,
+      "candidateIds": []
+    },
+    {
+      "generation": 4,
+      "type": "resolve-next",
+      "title": "The next round resolves the run.",
+      "detail": "Every survivor is blocked by the same unresolved execution prerequisite: no user-confirmed build decision to test. Another round without that input cannot produce a relevant observation.",
+      "candidateIds": []
+    }
+  ],
+  "baseline": "Use a ten-row **kill-test sheet**, not an idea-ranking tool. For each idea, name one assumption that would make building it a waste if false. Test that assumption with the cheapest real-world check that could change your decision.\n\nKeep the sheet to one screen:\n\n`Idea | Must be true | Cheapest check + pass/kill rule | Spend | Observation [source] | Verdict`\n\n1. Fill in all ten rows before collecting results. Set the pass and kill conditions in advance; anything between them is inconclusive. Keep total spend **below $5 per idea**.\n2. Sort by test cost, breaking ties by effort. **Actually run the check for at least three ideas.** For example, if an idea depends on a data source containing a required field, inspect a real sample. If it depends on users committing time, offer a specific manual trial to the intended users and count bookings, not compliments.\n3. Record what happened, with a link to the sample or a dated tally. Mark each row **killed**, **survived this test**, **inconclusive**, or **untested**. A model can suggest checks; its predictions never go in the observation column.\n\nReport counts for all four verdicts. **Zero survivors is valid; there is no forced winner.** If three ideas were killed and seven were untested, say exactly that—not that all ten failed. The key caveat: surviving one cheap check clears one assumption, not the idea as a whole.",
+  "usage": {
+    "calls": 31,
+    "input": 68588,
+    "output": 19405,
+    "cost": 0.973388498
+  },
+  "baselineUsage": {
+    "calls": 1,
+    "input": 131,
+    "output": 325,
+    "cost": 0.014048
+  },
+  "evolutionUsage": {
+    "calls": 30,
+    "input": 68457,
+    "output": 19080,
+    "cost": 0.959340498
+  },
+  "controlUsage": {
+    "calls": 0,
+    "input": 0,
+    "output": 0,
+    "cost": 0
+  },
+  "decision": null,
+  "comparison": null,
+  "conclusion": null,
+  "steering": [],
+  "dimensions": [
+    "Failure specificity",
+    "Three-test readiness",
+    "Build decision relevance"
+  ],
+  "views": [
+    {
+      "intent": "Default view: the model supplied no usable layout for this generation.",
+      "blocks": [
+        {
+          "type": "candidateGrid",
+          "candidateIds": [
+            "b2bd6b53-396b-4f2d-b033-d9fb4dddc90f",
+            "5b3c780d-89d4-4062-ae39-4e34ff162063",
+            "99e22c53-112e-40b6-9031-55852b01a76c",
+            "f94f16f6-0a28-4974-992c-2951a56fd83f",
+            "ab872967-d160-4da1-a07c-e869a1ed6d6c",
+            "7e70bae5-364d-4da3-b31a-3fdbfb328476",
+            "971728c5-d6ba-478a-bd79-37298f738218",
+            "e42804cc-afaa-44b2-99d2-27e22b3058fc"
+          ]
+        },
+        {
+          "type": "constraintMatrix",
+          "candidateIds": [
+            "b2bd6b53-396b-4f2d-b033-d9fb4dddc90f",
+            "5b3c780d-89d4-4062-ae39-4e34ff162063",
+            "99e22c53-112e-40b6-9031-55852b01a76c",
+            "f94f16f6-0a28-4974-992c-2951a56fd83f",
+            "ab872967-d160-4da1-a07c-e869a1ed6d6c",
+            "7e70bae5-364d-4da3-b31a-3fdbfb328476",
+            "971728c5-d6ba-478a-bd79-37298f738218",
+            "e42804cc-afaa-44b2-99d2-27e22b3058fc"
+          ]
+        },
+        {
+          "type": "scoreBars",
+          "candidateIds": [
+            "b2bd6b53-396b-4f2d-b033-d9fb4dddc90f",
+            "5b3c780d-89d4-4062-ae39-4e34ff162063",
+            "99e22c53-112e-40b6-9031-55852b01a76c",
+            "f94f16f6-0a28-4974-992c-2951a56fd83f",
+            "ab872967-d160-4da1-a07c-e869a1ed6d6c",
+            "7e70bae5-364d-4da3-b31a-3fdbfb328476",
+            "971728c5-d6ba-478a-bd79-37298f738218",
+            "e42804cc-afaa-44b2-99d2-27e22b3058fc"
+          ],
+          "dimensions": [
+            "Failure specificity",
+            "Three-test readiness",
+            "Build decision relevance"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "Default view: the model supplied no usable layout for this generation.",
+      "blocks": [
+        {
+          "type": "candidateGrid",
+          "candidateIds": [
+            "46878e6c-c7fe-4ee4-91a3-fcf1ed71d161",
+            "637e5291-937d-4719-a255-9aaefe25828d",
+            "fc1580d1-2ae3-4ab7-a907-aacbf59e6428",
+            "b8550ca3-2525-4e51-977b-518dd8ba23b1",
+            "d9e3c893-e538-4f9d-b93d-d3d273544d2f",
+            "4f361067-1cca-45ea-83a3-34fcdf57ade7",
+            "445372cd-03bf-40e9-a84a-cbe658165be4",
+            "4f98ea43-79e1-456c-9cfb-ad5b0c1ee63e"
+          ]
+        },
+        {
+          "type": "constraintMatrix",
+          "candidateIds": [
+            "46878e6c-c7fe-4ee4-91a3-fcf1ed71d161",
+            "637e5291-937d-4719-a255-9aaefe25828d",
+            "fc1580d1-2ae3-4ab7-a907-aacbf59e6428",
+            "b8550ca3-2525-4e51-977b-518dd8ba23b1",
+            "d9e3c893-e538-4f9d-b93d-d3d273544d2f",
+            "4f361067-1cca-45ea-83a3-34fcdf57ade7",
+            "445372cd-03bf-40e9-a84a-cbe658165be4",
+            "4f98ea43-79e1-456c-9cfb-ad5b0c1ee63e"
+          ]
+        },
+        {
+          "type": "scoreBars",
+          "candidateIds": [
+            "46878e6c-c7fe-4ee4-91a3-fcf1ed71d161",
+            "637e5291-937d-4719-a255-9aaefe25828d",
+            "fc1580d1-2ae3-4ab7-a907-aacbf59e6428",
+            "b8550ca3-2525-4e51-977b-518dd8ba23b1",
+            "d9e3c893-e538-4f9d-b93d-d3d273544d2f",
+            "4f361067-1cca-45ea-83a3-34fcdf57ade7",
+            "445372cd-03bf-40e9-a84a-cbe658165be4",
+            "4f98ea43-79e1-456c-9cfb-ad5b0c1ee63e"
+          ],
+          "dimensions": [
+            "Failure specificity",
+            "Three-test readiness",
+            "Build decision relevance"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "Default view: the model supplied no usable layout for this generation.",
+      "blocks": [
+        {
+          "type": "candidateGrid",
+          "candidateIds": [
+            "6c116504-21c7-4c81-a509-4d42a46baabf",
+            "d43d4bf6-3d6d-477d-9218-f74917cb0a2f",
+            "b0da78e6-a830-4794-a8a7-ba63da532692",
+            "a2d9aa5a-32f5-4dcd-84fb-5796e95c7623",
+            "bb7b0e2d-e935-4734-bde8-812234f1831f"
+          ]
+        },
+        {
+          "type": "constraintMatrix",
+          "candidateIds": [
+            "6c116504-21c7-4c81-a509-4d42a46baabf",
+            "d43d4bf6-3d6d-477d-9218-f74917cb0a2f",
+            "b0da78e6-a830-4794-a8a7-ba63da532692",
+            "a2d9aa5a-32f5-4dcd-84fb-5796e95c7623",
+            "bb7b0e2d-e935-4734-bde8-812234f1831f"
+          ]
+        },
+        {
+          "type": "scoreBars",
+          "candidateIds": [
+            "6c116504-21c7-4c81-a509-4d42a46baabf",
+            "d43d4bf6-3d6d-477d-9218-f74917cb0a2f",
+            "b0da78e6-a830-4794-a8a7-ba63da532692",
+            "a2d9aa5a-32f5-4dcd-84fb-5796e95c7623",
+            "bb7b0e2d-e935-4734-bde8-812234f1831f"
+          ],
+          "dimensions": [
+            "Failure specificity",
+            "Three-test readiness",
+            "Build decision relevance"
+          ]
+        }
+      ]
+    },
+    {
+      "intent": "Default view: the model supplied no usable layout for this generation.",
+      "blocks": [
+        {
+          "type": "candidateGrid",
+          "candidateIds": [
+            "d8ce55e0-fbb7-43dc-8012-778786e93e31",
+            "05dcc056-4477-4ddd-b4be-a425f2ef4957",
+            "6c991a2a-0290-4442-9e38-954a59a5ca4c",
+            "c35f5178-aa0e-4109-bb45-d0a4b5c59107",
+            "d070f799-7646-40ed-9861-ef81130d448f"
+          ]
+        },
+        {
+          "type": "constraintMatrix",
+          "candidateIds": [
+            "d8ce55e0-fbb7-43dc-8012-778786e93e31",
+            "05dcc056-4477-4ddd-b4be-a425f2ef4957",
+            "6c991a2a-0290-4442-9e38-954a59a5ca4c",
+            "c35f5178-aa0e-4109-bb45-d0a4b5c59107",
+            "d070f799-7646-40ed-9861-ef81130d448f"
+          ]
+        },
+        {
+          "type": "scoreBars",
+          "candidateIds": [
+            "d8ce55e0-fbb7-43dc-8012-778786e93e31",
+            "05dcc056-4477-4ddd-b4be-a425f2ef4957",
+            "6c991a2a-0290-4442-9e38-954a59a5ca4c",
+            "c35f5178-aa0e-4109-bb45-d0a4b5c59107",
+            "d070f799-7646-40ed-9861-ef81130d448f"
+          ],
+          "dimensions": [
+            "Failure specificity",
+            "Three-test readiness",
+            "Build decision relevance"
+          ]
+        }
+      ]
+    }
+  ],
+  "plans": [
+    {
+      "generation": 2,
+      "focus": "Obtain ten concrete ideas and identify the cheapest feasible disconfirming observation for each; prioritize three that can actually be run.",
+      "rationale": "Access to users, artifacts or records—not a better forecast—is the current bottleneck. Preserve independent branches until matched to real claims; do not count a planned test as executed.",
+      "shock": false,
+      "target": 8,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": false,
+      "stopReason": "",
+      "stopGranted": false
+    },
+    {
+      "generation": 3,
+      "focus": "Ask which proposed ideas match a real pending build. Request the smallest available input for one matched test: a willing recipient, an authorized brief, a sharing rule, or a complete queue.",
+      "rationale": "The run record settled three local technical claims. More inspection of that same record cannot establish team demand, permission, incident frequency or handoff quality. Keep those branches separate and log only observations actually obtained.",
+      "shock": false,
+      "target": 8,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": false,
+      "stopReason": "",
+      "stopGranted": false
+    },
+    {
+      "generation": 4,
+      "focus": "Use the user's match to run one authorized test if its prerequisites are present. Otherwise identify the one missing prerequisite; if none match, scope a test for the actual build.",
+      "rationale": "The limiting input is a real decision and its relevant source or participant. Rechecking stored fields would not resolve any of the five remaining mechanisms.",
+      "shock": false,
+      "target": 5,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": false,
+      "stopReason": "",
+      "stopGranted": false
+    },
+    {
+      "generation": 5,
+      "focus": "Wait for the actual build decision. On a match, run its cheapest authorized test if ready; otherwise ask only for the first missing source or participant. On a nonmatch, scope a test whose failure wou",
+      "rationale": "The five methods answer different questions. Neither a rubric score nor another inspection of stored fields identifies which question matters to the user.",
+      "shock": false,
+      "target": 5,
+      "addDimensions": [],
+      "retireDimensions": [],
+      "stopRequested": true,
+      "stopReason": "Every survivor is blocked by the same unresolved execution prerequisite: no user-confirmed build decision to test. Another round without that input cannot produce a relevant observation.",
+      "stopGranted": true
+    }
+  ],
+  "finalGeneration": null,
+  "maxRounds": 8
+}
