@@ -11,19 +11,25 @@ if (!live) {
   );
   process.exit(0);
 }
-if (!process.env.OPENAI_API_KEY) {
-  console.error('NOT RUN: OPENAI_API_KEY is missing. No live evidence has been generated.');
+const viaOpenRouter = !!process.env.OPENROUTER_API_KEY;
+if (!viaOpenRouter && !process.env.OPENAI_API_KEY) {
+  console.error('NOT RUN: set OPENROUTER_API_KEY (writer + Jev judge) or OPENAI_API_KEY. No live evidence has been generated.');
   process.exit(2);
 }
 if (!Number.isFinite(maxUsd) || maxUsd <= 0) throw new Error('Use a positive --max-usd ceiling.');
 const e = await loadEvolve();
-const cases = JSON.parse(await fs.readFile('experiments/cases.json', 'utf8')).filter(
+const casesFile = process.argv.find((a) => a.startsWith('--cases='))?.split('=')[1] ?? 'experiments/cases.json';
+const cases = JSON.parse(await fs.readFile(casesFile, 'utf8')).filter(
   (c) => !caseArg || c.id === caseArg,
 );
 if (!cases.length) throw new Error('Unknown case ID.');
 const dir = path.join('experiments', 'results', new Date().toISOString().replace(/[:.]/g, '-'));
 await fs.mkdir(dir, { recursive: true });
-const raw = e.createReasoner(process.env.OPENAI_API_KEY);
+const raw = viaOpenRouter
+  ? e.createOpenRouterReasoner(process.env.OPENROUTER_API_KEY)
+  : e.createReasoner(process.env.OPENAI_API_KEY);
+const judge = viaOpenRouter ? e.createJevJudge(process.env.OPENROUTER_API_KEY) : undefined;
+const skipCompare = process.argv.includes('--no-compare');
 let spent = 0;
 const reason = async (instructions, input, schema, options = {}) => {
   const output = options.maxOutput ?? 12000;
@@ -44,7 +50,7 @@ const reason = async (instructions, input, schema, options = {}) => {
 };
 const manifest = {
   startedAt: new Date().toISOString(),
-  model: 'gpt-6-astra',
+  model: viaOpenRouter ? `${e.WRITER_MODEL} (writer) + ${e.JUDGE_MODEL} (judge)` : 'gpt-6-astra',
   rubric: e.evaluationRubric,
   maxUsd,
   records: [],
@@ -61,22 +67,22 @@ for (const item of cases) {
   let error = null;
   const file = path.join(dir, item.id + '.json');
   try {
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 6 && !run.finalGeneration; i++) {
       run = await e.executeRun(run, 'evolve', reason, (r) => {
         run = structuredClone(r);
-      });
+      }, judge);
       await fs.writeFile(file, JSON.stringify(run, null, 2));
       console.log(
         `${item.id}: generation ${run.generation}, ${run.population.filter((c) => c.status !== 'die').length} retained, ~$${run.usage.cost.toFixed(3)}`,
       );
     }
-    if (run.decision.kind !== 'none') {
+    if (run.decision.kind !== 'none' && !skipCompare) {
       run = await e.executeRun(run, 'compare', reason, (r) => {
         run = structuredClone(r);
-      });
+      }, judge);
       run = await e.executeRun(run, 'review', reason, (r) => {
         run = structuredClone(r);
-      });
+      }, judge);
     }
   } catch (err) {
     error = err.message;

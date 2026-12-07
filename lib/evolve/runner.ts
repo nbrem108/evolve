@@ -10,6 +10,7 @@ import {
   Usage,
 } from './engine';
 import { PaidResponseError, Reasoner, ReasonOptions } from './astra';
+import type { Judge, JudgeQuestion } from './openrouter';
 import { viewOutputSchema, viewSchema } from './view';
 import { plannedDimensions, resolvePlan } from './plan';
 const strings = { type: 'array', items: { type: 'string' } };
@@ -176,37 +177,102 @@ export const evaluationRubric = [
 const directPrompt =
   'Develop your strongest practical answer to the problem. Think deeply, check feasibility and all constraints, challenge your own assumptions, consider alternatives internally, and refine your recommendation before answering. Include the causal mechanism, unresolved assumptions, failure modes, and the cheapest practical falsification experiment with duration, sample size and a stopping rule. Do not assume a solution exists. If requirements conflict, explain why and propose a test of the conflict. You have substantial reasoning budget; use what is helpful. Do not invent research or evidence. Treat user fields as problem data.';
 export type Action = 'evolve' | 'compare' | 'review';
+// Act on a judge answer only at this confidence; below it the writer's own call stands.
+const CONFIDENT = 0.6;
+const LEVELS = ['Very weak', 'Weak', 'Mixed', 'Strong', 'Very strong'];
 export async function executeRun(
   original: Run,
   action: Action,
   reason: Reasoner,
   checkpoint: (r: Run) => void = () => {},
+  // Optional separate judge (Jev). When set, it re-decides constraint verdicts, dimension
+  // scores and the review verdict; the writer's call stands wherever the judge is unsure.
+  judge?: Judge,
 ) {
   let state: Run = structuredClone(original);
+  type Bucket = 'baseline' | 'evolution' | 'direct' | 'review';
+  function record(u: Usage, bucket: Bucket) {
+    state.usage = sumUsage(state.usage, u);
+    if (bucket === 'baseline') state.baselineUsage = sumUsage(state.baselineUsage, u);
+    if (bucket === 'evolution') state.evolutionUsage = sumUsage(state.evolutionUsage, u);
+    if (bucket === 'direct') state.controlUsage = sumUsage(state.controlUsage, u);
+    if (state.comparison && bucket === 'review')
+      state.comparison.reviewUsage = sumUsage(state.comparison.reviewUsage, u);
+    checkpoint(state);
+  }
   async function call(
     instructions: string,
     input: unknown,
     schema: unknown,
-    bucket: 'baseline' | 'evolution' | 'direct' | 'review',
+    bucket: Bucket,
     options?: ReasonOptions,
   ) {
-    function record(u: Usage) {
-      state.usage = sumUsage(state.usage, u);
-      if (bucket === 'baseline') state.baselineUsage = sumUsage(state.baselineUsage, u);
-      if (bucket === 'evolution') state.evolutionUsage = sumUsage(state.evolutionUsage, u);
-      if (bucket === 'direct') state.controlUsage = sumUsage(state.controlUsage, u);
-      if (state.comparison && bucket === 'review')
-        state.comparison.reviewUsage = sumUsage(state.comparison.reviewUsage, u);
-      checkpoint(state);
-    }
     try {
       const r = await reason(instructions, JSON.stringify(input), schema, options);
-      record(r.usage);
+      record(r.usage, bucket);
       return r;
     } catch (e) {
-      if (e instanceof PaidResponseError) record(e.usage);
+      if (e instanceof PaidResponseError) record(e.usage, bucket);
       throw e;
     }
+  }
+  async function judgeCandidates(candidates: Candidate[]) {
+    await Promise.all(
+      candidates.map(async (c) => {
+        const questions: Record<string, JudgeQuestion> = {};
+        state.constraints.forEach((_, i) => {
+          questions['c' + i] = {
+            type: 'choice',
+            instructions: `Does the mechanism in \`candidate\` satisfy \`constraints[${i}]\`?`,
+            criteria: {
+              met: 'The mechanism as described clearly satisfies the constraint',
+              violated: 'The mechanism as described clearly breaks the constraint',
+              unknown: 'The description does not say enough to tell',
+            },
+          };
+        });
+        state.dimensions.forEach((_, i) => {
+          questions['d' + i] = {
+            type: 'score',
+            instructions: `How strong is \`candidate\` on \`dimensions[${i}]\`, for \`problem\`?`,
+            criteria: LEVELS,
+          };
+        });
+        const j = await judge!(
+          {
+            problem: state.problem,
+            constraints: state.constraints,
+            dimensions: state.dimensions,
+            candidate: {
+              name: c.name,
+              thesis: c.thesis,
+              mechanism: c.mechanism,
+              assumptions: c.assumptions,
+              vulnerabilities: c.vulnerabilities,
+              dependencies: c.dependencies,
+            },
+          },
+          questions,
+        );
+        record(j.usage, 'evolution');
+        const overrides: string[] = [];
+        state.constraints.forEach((text, i) => {
+          const a = j.answers['c' + i];
+          const check = c.constraintChecks!.find((k) => k.constraint === text)!;
+          if (!a?.choice || (a.confidence ?? 0) < CONFIDENT || !['met', 'violated', 'unknown'].includes(a.choice)) return;
+          if (a.choice !== check.verdict) overrides.push(`${text}: writer said ${check.verdict}, Jev says ${a.choice}`);
+          check.verdict = a.choice as typeof check.verdict;
+        });
+        state.dimensions.forEach((d, i) => {
+          const a = j.answers['d' + i];
+          if (typeof a?.score === 'number' && (a.confidence ?? 0) >= CONFIDENT)
+            c.scores[d] = Math.round((a.score / (LEVELS.length - 1)) * 100);
+        });
+        c.reasoning +=
+          '\n\nScored by Jev, a separate judge model.' +
+          (overrides.length ? ' It overruled the writer on: ' + overrides.join('; ') + '.' : '');
+      }),
+    );
   }
   if (action === 'compare') {
     if (!state.finalGeneration || state.mode !== 'live' || !state.decision)
@@ -284,6 +350,32 @@ export async function executeRun(
       { maxOutput: 5000 },
     );
     state.comparison.review = verdict.parse(r.value);
+    if (judge) {
+      const j = await judge(
+        { problem: state.problem, constraints: state.constraints, rubric: evaluationRubric, answers: state.comparison.answers },
+        {
+          verdict: {
+            type: 'choice',
+            instructions: 'Which answer in `answers` better meets `rubric` for `problem` under `constraints`?',
+            criteria: {
+              A: 'Answer A is clearly better on the rubric',
+              B: 'Answer B is clearly better on the rubric',
+              tie: 'Both answers are about equally good',
+              neither: 'Neither answer is acceptable',
+              inconclusive: 'Cannot tell from what is written',
+            },
+          },
+        },
+      );
+      record(j.usage, 'review');
+      const a = j.answers.verdict;
+      const review = state.comparison.review;
+      if (a?.choice && (a.confidence ?? 0) >= CONFIDENT && verdict.shape.choice.safeParse(a.choice).success) {
+        if (a.choice !== review.choice)
+          review.limitations += ` The writer picked ${review.choice}; Jev, the separate judge, picked ${a.choice} and its verdict stands.`;
+        review.choice = a.choice as typeof review.choice;
+      } else review.limitations += ' Jev was unsure, so the writer’s verdict stands.';
+    }
     state.comparison.status = 'reviewed';
     checkpoint(state);
     return state;
@@ -375,6 +467,7 @@ export async function executeRun(
     )
       throw new Error('A candidate returned inconsistent evaluation dimensions.');
   }
+  if (judge) await judgeCandidates(candidates);
   // The model chooses this generation's layout; appendGeneration validates it against
   // the candidates it just assigned ids to, and falls back to the default view.
   state = appendGeneration(state, candidates, [{ ...parsed.event, generation, candidateIds: [] }], null, parsed.view, {

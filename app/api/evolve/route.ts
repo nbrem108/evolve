@@ -1,15 +1,24 @@
 import { limitedReasoner, limits, trialAvailable, TrialError } from '@/lib/evolve/trial';
 import { Run, emptyUsage } from '@/lib/evolve/engine';
 import { createReasoner } from '@/lib/evolve/astra';
+import { createJevJudge, createOpenRouterReasoner, JUDGE_MODEL, WRITER_MODEL } from '@/lib/evolve/openrouter';
 import { executeRun, Action } from '@/lib/evolve/runner';
-const key = () => process.env.OPENAI_API_KEY;
+// OpenRouter (writer + Jev judge) wins when its key is set; otherwise the original OpenAI path.
+const openrouter = () => process.env.OPENROUTER_API_KEY;
+const key = () => openrouter() ?? process.env.OPENAI_API_KEY;
+const engine = () => {
+  const k = openrouter();
+  return k
+    ? { reason: createOpenRouterReasoner(k), judge: createJevJudge(k), model: `${WRITER_MODEL} + ${JUDGE_MODEL}` }
+    : { reason: createReasoner(key()!), judge: undefined, model: 'gpt-6-astra' };
+};
 export async function GET() {
   try {
     return Response.json(
       {
         available: !!key() && (await trialAvailable()),
         perVisitor: limits().perVisitor,
-        model: 'gpt-6-astra',
+        model: key() ? engine().model : null,
       },
       { headers: { 'Cache-Control': 'no-store' } },
     );
@@ -59,9 +68,16 @@ export async function POST(req: Request) {
     run.comparison ??= null;
     run.decision ??= null;
     recovery = run;
-    const result = await executeRun(run, action, limitedReasoner(req, key()!, createReasoner(key()!)), (r) => {
-      recovery = r;
-    });
+    const { reason, judge } = engine();
+    const result = await executeRun(
+      run,
+      action,
+      limitedReasoner(req, key()!, reason),
+      (r) => {
+        recovery = r;
+      },
+      judge,
+    );
     return Response.json(result);
   } catch (e) {
     return Response.json(

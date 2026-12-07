@@ -12,20 +12,21 @@ async function transpile(names) {
       .transpileModule(source, {
         compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
       })
-      .outputText.replace(/from '\.\/(engine|astra|runner|view|plan)'/g, "from './$1.mjs'");
+      .outputText.replace(/from '\.\/(engine|astra|runner|view|plan|openrouter)'/g, "from './$1.mjs'");
     await fs.writeFile(path.join(dir, name + '.mjs'), output);
   }
   return dir;
 }
 export async function loadEvolve() {
-  const dir = await transpile(['engine', 'demo', 'astra', 'runner', 'view', 'plan']);
+  const dir = await transpile(['engine', 'demo', 'astra', 'openrouter', 'runner', 'view', 'plan']);
   const engine = await import(pathToFileURL(path.join(dir, 'engine.mjs')));
   const runner = await import(pathToFileURL(path.join(dir, 'runner.mjs')));
   const astra = await import(pathToFileURL(path.join(dir, 'astra.mjs')));
   const demo = await import(pathToFileURL(path.join(dir, 'demo.mjs')));
   const view = await import(pathToFileURL(path.join(dir, 'view.mjs')));
   const plan = await import(pathToFileURL(path.join(dir, 'plan.mjs')));
-  return { ...engine, ...runner, ...astra, ...demo, ...view, ...plan };
+  const openrouter = await import(pathToFileURL(path.join(dir, 'openrouter.mjs')));
+  return { ...engine, ...runner, ...astra, ...demo, ...view, ...plan, ...openrouter };
 }
 export async function loadTrial() {
   return import(pathToFileURL(path.join(await transpile(['trial']), 'trial.mjs')));

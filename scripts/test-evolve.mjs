@@ -516,6 +516,34 @@ test('a dynamic run follows the plan, refuses an early stop, and resolves once',
   });
   assert.equal(after.generation, run.generation);
 });
+test('a confident judge overrules the writer; an unsure one does not', async () => {
+  const run = { ...e.blankRun('problem', ['No ads'], 'success', 'live', -1), baseline: 'first instinct' };
+  const checks = [{ constraint: 'No ads', verdict: 'met', reason: 'writer' }];
+  const seeds = Array.from({ length: 8 }, (_, i) =>
+    base('seed' + i, { role: i === 6 ? 'contrarian' : i === 7 ? 'reframe' : 'mainstream', constraintChecks: checks }),
+  );
+  const judged = [];
+  const judge = async (state, questions) => {
+    judged.push(state.candidate.name);
+    const name = state.candidate.name;
+    const answers = {
+      c0: { choice: name === 'seed0' || name === 'seed1' ? 'violated' : 'met', confidence: name === 'seed1' ? 0.4 : 0.9 },
+    };
+    state.dimensions.forEach((_, i) => (answers['d' + i] = { score: name === 'seed2' ? 0 : 4, confidence: 0.9 }));
+    assert.equal(Object.keys(questions).length, 1 + state.dimensions.length);
+    return { answers, usage: { calls: 1, input: 10, output: 1, cost: 0.0001 } };
+  };
+  const next = await e.executeRun(run, 'evolve', async () => packet(seeds), undefined, judge);
+  const byName = Object.fromEntries(next.history[0].map((c) => [c.name, c]));
+  assert.equal(judged.length, 8, 'every candidate is judged');
+  assert.equal(byName.seed0.constraintChecks[0].verdict, 'violated', 'confident judge overrules');
+  assert.equal(byName.seed0.status, 'die', 'a judged violation still eliminates');
+  assert.equal(byName.seed1.constraintChecks[0].verdict, 'met', 'unsure judge leaves the writer call');
+  assert.equal(byName.seed2.scores.Feasibility, 0);
+  assert.equal(byName.seed3.scores.Feasibility, 100);
+  assert.match(byName.seed0.reasoning, /Jev says violated/);
+  assert.equal(next.usage.calls, 1 + 8, 'judge calls are counted');
+});
 let failed = 0;
 for (const [name, fn] of tests) {
   try {

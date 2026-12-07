@@ -1,0 +1,62 @@
+[
+  {
+    "id": "learning-radar",
+    "problem": "Keep up with useful AI and design videos without doom-scrolling YouTube.",
+    "constraints": [
+      "No more than 30 minutes of my time per week",
+      "Runs unattended on a schedule",
+      "Nothing private from my day job may be published",
+      "Free to host"
+    ],
+    "success": "A four-week trial where I act on at least one surfaced video each week.",
+    "heldOutChallenge": "Half the surfaced videos in week two repeat ideas from week one. What tells you the radar has gone stale, and what changes?"
+  },
+  {
+    "id": "field-guide",
+    "problem": "Help a product owner keep up in engineering conversations about AI systems.",
+    "constraints": [
+      "No account or backend",
+      "Useful in ten-minute sessions",
+      "Built by one person on weekends",
+      "Teaches each term in the situation where it comes up"
+    ],
+    "success": "A two-week pilot measuring which terms are still recalled a week after practice.",
+    "heldOutChallenge": "The learner aces drills but still freezes in a real design review. What does that say about the mechanism?"
+  },
+  {
+    "id": "build-lens",
+    "problem": "Make UI built with coding agents look intentional instead of generic.",
+    "constraints": [
+      "Works with any coding agent",
+      "No paid design tools",
+      "Usable in under five minutes before a build",
+      "Grounded in specific examples, not adjectives"
+    ],
+    "success": "Five before/after builds where a reviewer who did not see the prompt prefers the after.",
+    "heldOutChallenge": "The agent follows every lens and the result is still bland. Which assumption failed?"
+  },
+  {
+    "id": "evolve",
+    "problem": "Stress-test an idea before spending weeks building it.",
+    "constraints": [
+      "Costs under five dollars per idea",
+      "Can honestly conclude that no idea survived",
+      "The result fits on one screen",
+      "Never presents model judgments as evidence"
+    ],
+    "success": "Ten ideas run, with the cheapest falsification test actually performed for at least three.",
+    "heldOutChallenge": "Every run ends in a fork between two plausible options. Is the tool deciding anything?"
+  },
+  {
+    "id": "voice-rack",
+    "problem": "Sound broadcast-quality on Teams calls from a home office.",
+    "constraints": [
+      "Only free plugins",
+      "Under 20 milliseconds of added latency",
+      "One script sets it up on a new machine",
+      "Works with a dynamic microphone and a basic audio interface"
+    ],
+    "success": "Three colleagues, listening blind, prefer the processed voice over the raw one.",
+    "heldOutChallenge": "Teams applies its own noise suppression on top. How do you know your chain still matters?"
+  }
+]
